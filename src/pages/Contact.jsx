@@ -170,6 +170,12 @@ export default function Contact() {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encode({ "form-name": FORM_NAME, ...data }),
       });
+
+      // Track a Meta Lead only after the Netlify form submission succeeds.
+      if (typeof window !== "undefined" && typeof window.fbq === "function") {
+        window.fbq("track", "Lead");
+      }
+
       setSubmitted(true);
     } catch (err) {
       setError(true);
