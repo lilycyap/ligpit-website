@@ -7,279 +7,182 @@
   This file is NOT linked from the site and is not meant to be visited
   by users. The real, interactive form lives in src/pages/Contact.jsx.
 
-  IMPORTANT: if you add, remove, or rename fields in Contact.jsx,
+  IMPORTANT:
+  If you add, remove, or rename submitted fields in Contact.jsx,
   mirror those changes here so Netlify keeps detecting the correct
   field names for form notifications and the submissions table.
 -->
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Ligpit – Form detection (not a real page)</title>
   </head>
+
   <body>
     <form
       name="ligpit-inquiry"
       method="POST"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
+      hidden
     >
-      <input type="hidden" name="form-name" value="ligpit-inquiry" />
-      <input name="bot-field" />
+      <!-- Netlify form identification -->
+      <input
+        type="hidden"
+        name="form-name"
+        value="ligpit-inquiry"
+      />
 
+      <!-- Spam protection -->
+      <input type="text" name="bot-field" />
+
+      <!-- Contact details -->
       <input type="text" name="name" />
       <input type="email" name="email" />
       <input type="tel" name="phone" />
 
       <select name="preferredContactMethod">
-        <option>WhatsApp text</option>
-        <option>WhatsApp call</option>
+        <option>WhatsApp</option>
         <option>Email</option>
-        <option>Phone call</option>
-        <option>No preference</option>
+        <option>Either is fine</option>
       </select>
 
-      <select name="preferredContactTime">
-        <option>Morning</option>
-        <option>Afternoon</option>
-        <option>Evening</option>
-        <option>Flexible</option>
-      </select>
-
-      <select name="inquiryChatPreference">
-        <option>Written form is enough</option>
-        <option>WhatsApp chat preferred</option>
-        <option>Email exchange preferred</option>
-        <option>Short call only if needed</option>
-        <option>Not sure yet</option>
-      </select>
-
-      <input type="date" name="preferredChatDate" />
-      <input type="time" name="preferredChatTime" />
-      <input type="text" name="chatTimingNotes" />
-
-      <input type="text" name="area" />
-
-      <select name="locationFit">
-        <option>Near Hermannplatz</option>
-        <option>Within easy reach of Hermannplatz by public transport</option>
-        <option>Further within Berlin</option>
-        <option>Outside Berlin</option>
-        <option>Not sure</option>
-      </select>
-
+      <!-- Service -->
       <select name="service">
         <option>Ligpit Home Clean</option>
         <option>Ligpit First Reset Clean</option>
-        <option>Ligpit Office Clean</option>
-        <option>Ligpit Light Organizing</option>
-        <option>Add-ons</option>
+        <option>Ligpit Cleaning + Light Organizing</option>
+        <option>Ligpit Office / Workspace Clean</option>
         <option>Not sure yet</option>
       </select>
 
+      <!--
+        This is calculated by the React inquiry wizard.
+        Example: a client choosing "Not sure yet" may receive
+        Ligpit First Reset Clean as the suggested starting service.
+      -->
+      <input type="text" name="suggestedService" />
+
       <select name="spaceType">
         <option>Home</option>
-        <option>Office</option>
-        <option>Studio / treatment room</option>
-        <option>Coworking room</option>
-        <option>Other workspace</option>
+        <option>Office / workspace</option>
       </select>
 
-      <select name="bedrooms">
+      <!-- Location -->
+      <input type="text" name="area" />
+
+      <!-- Space size -->
+      <select name="sizeRange">
+        <option>Under 40 m²</option>
+        <option>40–60 m²</option>
+        <option>61–80 m²</option>
+        <option>81–100 m²</option>
+        <option>101–150 m²</option>
+        <option>More than 150 m²</option>
         <option>Not sure</option>
-        <option>0</option>
-        <option>1</option>
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-        <option>5+</option>
       </select>
 
-      <select name="bathrooms">
-        <option>Not sure</option>
-        <option>0</option>
-        <option>1</option>
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-        <option>5+</option>
-      </select>
+      <!-- Main priorities
+           React submits the selected priorities as one comma-separated value.
+      -->
+      <input type="text" name="mainPriorities" />
 
-      <select name="toilets">
-        <option>Not sure</option>
-        <option>0</option>
-        <option>1</option>
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-        <option>5+</option>
-      </select>
+      <textarea name="priorityOther"></textarea>
 
-      <select name="kitchens">
-        <option>Not sure</option>
-        <option>0</option>
-        <option>1</option>
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-        <option>5+</option>
-      </select>
-
-      <select name="livingRooms">
-        <option>Not sure</option>
-        <option>0</option>
-        <option>1</option>
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-        <option>5+</option>
-      </select>
-
-      <select name="balconies">
-        <option>Not sure</option>
-        <option>0</option>
-        <option>1</option>
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-        <option>5+</option>
-      </select>
-
-      <select name="floorLevel">
-        <option>Ground floor</option>
-        <option>1st floor</option>
-        <option>2nd floor</option>
-        <option>3rd floor</option>
-        <option>4th floor</option>
-        <option>5th floor or higher</option>
-        <option>Not sure / to be confirmed</option>
-      </select>
-
-      <select name="elevator">
-        <option>Yes, elevator available</option>
-        <option>No elevator / walk-up</option>
-        <option>Not sure</option>
-        <option>Not applicable</option>
-      </select>
-
-      <input type="text" name="size" />
-
-      <input type="date" name="preferredCleaningDate" />
-      <input type="time" name="preferredCleaningTime" />
-      <input type="text" name="cleaningTimingNotes" />
-
-      <select name="officeTiming">
-        <option>Before office hours</option>
-        <option>After office hours</option>
-        <option>During office hours, only if quiet or empty</option>
-        <option>Flexible / to be discussed</option>
-        <option>Not applicable</option>
-      </select>
-
+      <!-- Frequency -->
       <select name="frequency">
         <option>One-time</option>
-        <option>First reset</option>
+        <option>First visit / reset</option>
         <option>Weekly</option>
-        <option>Biweekly</option>
+        <option>Every two weeks</option>
         <option>Monthly</option>
         <option>Not sure yet</option>
       </select>
 
-      <input type="checkbox" name="focusAreas" value="Kitchen" />
-      <input type="checkbox" name="focusAreas" value="Bathroom" />
-      <input type="checkbox" name="focusAreas" value="Toilet" />
-      <input type="checkbox" name="focusAreas" value="Living room" />
-      <input type="checkbox" name="focusAreas" value="Bedroom" />
-      <input type="checkbox" name="focusAreas" value="Floors" />
-      <input type="checkbox" name="focusAreas" value="Interior windows" />
-      <input type="checkbox" name="focusAreas" value="Oven" />
-      <input type="checkbox" name="focusAreas" value="Fridge" />
-      <input
-        type="checkbox"
-        name="focusAreas"
-        value="Inside cabinets / drawers"
-      />
-      <input type="checkbox" name="focusAreas" value="Balcony" />
-      <input type="checkbox" name="focusAreas" value="Whole apartment" />
-      <input type="checkbox" name="focusAreas" value="Office / workspace" />
-      <input type="text" name="focusAreasOther" />
-
-      <input type="checkbox" name="mainPriorities" value="General cleaning" />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Deep cleaning / catch-up cleaning"
-      />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Light organizing / resetting"
-      />
-      <input type="checkbox" name="mainPriorities" value="Dusting surfaces" />
-      <input type="checkbox" name="mainPriorities" value="Kitchen grease" />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Bathroom kalk / limescale"
-      />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Vacuuming and mopping floors"
-      />
-      <input type="checkbox" name="mainPriorities" value="Laundry folding" />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Preparing for guests"
-      />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Move-in / move-out reset"
-      />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Recurring maintenance"
-      />
-      <input
-        type="checkbox"
-        name="mainPriorities"
-        value="Not sure yet — I need advice"
-      />
-      <textarea name="mainPrioritiesOther"></textarea>
-
-      <select name="supplies">
-        <option>Yes</option>
-        <option>No</option>
-        <option>Not sure</option>
+      <!-- Scheduling -->
+      <select name="schedulePreference">
+        <option>Preferred date</option>
+        <option>I'm flexible</option>
       </select>
 
-      <input type="radio" name="photoConsent" value="Internal records only" />
       <input
-        type="radio"
-        name="photoConsent"
-        value="Photos/videos may be used for marketing without personal or identifying details"
+        type="date"
+        name="preferredCleaningDate"
       />
-      <input
-        type="radio"
-        name="photoConsent"
-        value="Photos only for internal records"
-      />
-      <input type="radio" name="photoConsent" value="No photos/videos" />
 
-      <select name="shareSpacePhotos">
-        <option>Yes, by WhatsApp</option>
-        <option>Yes, by email</option>
-        <option>No, I prefer not to share photos/videos</option>
+      <input
+        type="time"
+        name="preferredCleaningTime"
+      />
+
+      <input
+        type="text"
+        name="cleaningTimingNotes"
+      />
+
+      <!--
+        Practical considerations are combined into one
+        comma-separated value before submission.
+      -->
+      <input
+        type="text"
+        name="practicalConsiderations"
+      />
+
+      <textarea name="practicalNotes"></textarea>
+
+      <!-- Office / workspace fields -->
+      <input
+        type="text"
+        name="companyName"
+      />
+
+      <select name="officeTiming">
+        <option>Before office hours</option>
+        <option>After office hours</option>
+        <option>During office hours</option>
+        <option>Flexible / to be discussed</option>
+      </select>
+
+      <!-- Invoice -->
+      <select name="invoiceRequired">
+        <option>No</option>
+        <option>Yes</option>
         <option>Not sure yet</option>
       </select>
 
-      <textarea name="message"></textarea>
-      <input type="checkbox" name="contactConsent" />
+      <!-- Lead source -->
+      <select name="leadSource">
+        <option>Facebook</option>
+        <option>Instagram</option>
+        <option>Google Search</option>
+        <option>WhatsApp</option>
+        <option>Referral</option>
+        <option>Returning client</option>
+        <option>Other</option>
+      </select>
 
-      <button type="submit">Send Inquiry</button>
+      <input
+        type="text"
+        name="referredBy"
+      />
+
+      <!-- Additional client message -->
+      <textarea name="message"></textarea>
+
+      <!-- Contact consent -->
+      <input
+        type="checkbox"
+        name="contactConsent"
+        value="Yes"
+      />
+
+      <button type="submit">
+        Send Inquiry
+      </button>
     </form>
   </body>
 </html>
