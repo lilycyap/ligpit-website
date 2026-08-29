@@ -5,86 +5,48 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- ============================================================
-         SEO — UPDATED FOR HOME & OFFICE CLEANING POSITIONING
-         ============================================================ -->
-    <title>Restore Order. Reclaim Calm. | Ligpit – Home & Office Cleaning in Berlin</title>
+    <title>Home & Office Cleaning in Berlin | Ligpit</title>
 
     <meta
       name="description"
-      content="Ligpit is a personal, founder-led home and office cleaning service in Berlin, with light organizing for calmer, more functional spaces. Apartment cleaning, first reset cleans, small office cleaning, and decluttering support — every booking starts with a personal estimate. Restore Order. Reclaim Calm."
-    />
-
-    <meta
-      name="keywords"
-      content="home cleaning Berlin, apartment cleaning Berlin, office cleaning Berlin, small office cleaning, cleaning service Berlin, light organizing, decluttering Berlin, Berlin expat cleaning service, personal cleaner Berlin, Ligpit"
+      content="Personal home and office cleaning in Berlin with light organizing and First Reset support. Clear priorities, personal estimates, and calm, respectful service."
     />
 
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.ligpit.berlin/" />
+
+    <!--
+      Important:
+      This Vite/React app serves the same index.html shell for every route.
+      A static canonical URL here would incorrectly point every page to the
+      same URL, so canonical tags will be added per route in the SEO pass.
+    -->
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ligpit" />
     <meta
       property="og:title"
-      content="Restore Order. Reclaim Calm. | Ligpit – Home & Office Cleaning in Berlin"
+      content="Home & Office Cleaning in Berlin | Ligpit"
     />
     <meta
       property="og:description"
-      content="Practical home and office cleaning support in Berlin, with light organizing for calmer, more functional spaces. Personal, founder-led, and estimate-based — no fixed price lists."
-    />
-    <meta property="og:url" content="https://www.ligpit.berlin/" />
-    <meta
-      property="og:image"
-      content="https://www.ligpit.berlin/og-image.jpg"
+      content="Personal home and office cleaning in Berlin with light organizing and First Reset support. Clear priorities, personal estimates, and calm, respectful service."
     />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Twitter / social sharing -->
+    <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="Restore Order. Reclaim Calm. | Ligpit – Home & Office Cleaning in Berlin"
+      content="Home & Office Cleaning in Berlin | Ligpit"
     />
     <meta
       name="twitter:description"
-      content="Practical home and office cleaning support in Berlin, with light organizing for calmer, more functional spaces. Personal, founder-led, estimate-based."
+      content="Personal home and office cleaning in Berlin with light organizing and First Reset support."
     />
-    <meta
-      name="twitter:image"
-      content="https://www.ligpit.berlin/og-image.jpg"
-    />
-
-    <!-- Fonts: system font stack used (no external font loading) -->
-
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-
-      fbq('init', '2079030082719136');
-      fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
   </head>
 
   <body>
-    <noscript>
-      <img
-        height="1"
-        width="1"
-        style="display:none"
-        src="https://www.facebook.com/tr?id=2079030082719136&ev=PageView&noscript=1"
-      />
-    </noscript>
-
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
