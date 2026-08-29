@@ -1,66 +1,146 @@
 // src/components/Navbar.jsx
+
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  useLocation,
+} from "react-router-dom";
 
 const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
-  { to: "/pricing", label: "Pricing & Estimates" },
-  { to: "/how-it-works", label: "How It Works" },
-  { to: "/about", label: "About" },
-  { to: "/#feedback", label: "Feedback", anchor: true },
-  { to: "/faq", label: "FAQ" },
-  { to: "/contact", label: "Contact" },
+  {
+    to: "/",
+    label: "Home",
+  },
+  {
+    to: "/services",
+    label: "Services",
+  },
+  {
+    to: "/pricing",
+    label: "Pricing & Estimates",
+  },
+  {
+    to: "/how-it-works",
+    label: "How It Works",
+  },
+  {
+    to: "/about",
+    label: "About",
+  },
+  {
+    to: "/#feedback",
+    label: "Feedback",
+    anchor: true,
+  },
+  {
+    to: "/faq",
+    label: "FAQ",
+  },
+  {
+    to: "/contact",
+    label: "Contact",
+  },
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] =
+    useState(false);
+
+  const location =
+    useLocation();
+
+  const isFeedbackActive =
+    location.pathname === "/" &&
+    location.hash === "#feedback";
+
+  function closeMenu() {
+    setOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-olive/15">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2">
+          {/* =========================================================
+              BRAND
+              ========================================================= */}
+          <Link
+            to="/"
+            onClick={closeMenu}
+            aria-label="Ligpit — Back to homepage"
+            className="flex items-center gap-3"
+          >
             <img
               src="/logo.png"
               alt="Ligpit"
-              className="h-8 sm:h-9 w-auto"
+              className="h-9 sm:h-10 w-auto object-contain"
             />
-            <span className="hidden sm:inline text-xs uppercase tracking-widest text-olive">
+
+            <span className="hidden sm:inline text-xs uppercase tracking-[0.18em] text-olive">
               Berlin
             </span>
           </Link>
 
-          {/* Desktop nav */}
+          {/* =========================================================
+              DESKTOP NAV
+              ========================================================= */}
           <nav className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) =>
-              link.anchor ? (
-                <a
-                  key={link.to}
-                  href={link.to}
-                  className="text-sm font-medium transition-colors text-charcoal/80 hover:text-olive"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end
-                  className={({ isActive }) =>
-                    `text-sm font-medium transition-colors ${
-                      isActive
+            {navLinks.map(
+              (link) =>
+                link.anchor ? (
+                  <Link
+                    key={
+                      link.to
+                    }
+                    to={
+                      link.to
+                    }
+                    className={`text-sm font-medium transition-colors ${
+                      isFeedbackActive
                         ? "text-olive"
                         : "text-charcoal/80 hover:text-olive"
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              )
+                    }`}
+                  >
+                    {
+                      link.label
+                    }
+                  </Link>
+                ) : (
+                  <NavLink
+                    key={
+                      link.to
+                    }
+                    to={
+                      link.to
+                    }
+                    end
+                    className={({
+                      isActive,
+                    }) =>
+                      `text-sm font-medium transition-colors ${
+                        isActive &&
+                        !(
+                          link.to ===
+                            "/" &&
+                          isFeedbackActive
+                        )
+                          ? "text-olive"
+                          : "text-charcoal/80 hover:text-olive"
+                      }`
+                    }
+                  >
+                    {
+                      link.label
+                    }
+                  </NavLink>
+                )
             )}
           </nav>
 
+          {/* =========================================================
+              DESKTOP WHATSAPP CTA
+              ========================================================= */}
           <div className="hidden md:block">
             <a
               href="https://wa.me/4915158845018"
@@ -68,16 +148,29 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-olive text-cream px-5 py-2 text-sm font-medium hover:bg-charcoal transition-colors"
             >
-              Request via WhatsApp
+              Request via
+              WhatsApp
             </a>
           </div>
 
-          {/* Mobile menu button */}
+          {/* =========================================================
+              MOBILE MENU BUTTON
+              ========================================================= */}
           <button
+            type="button"
             className="md:hidden text-charcoal"
-            onClick={() => setOpen(!open)}
+            onClick={() =>
+              setOpen(
+                (
+                  current
+                ) =>
+                  !current
+              )
+            }
             aria-label="Toggle menu"
-            aria-expanded={open}
+            aria-expanded={
+              open
+            }
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -90,14 +183,18 @@ export default function Navbar() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
+                  strokeWidth={
+                    2
+                  }
                   d="M6 18L18 6M6 6l12 12"
                 />
               ) : (
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
+                  strokeWidth={
+                    2
+                  }
                   d="M4 6h16M4 12h16M4 18h16"
                 />
               )}
@@ -105,43 +202,79 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile nav */}
+        {/* ===========================================================
+            MOBILE NAV
+            =========================================================== */}
         {open && (
           <nav className="md:hidden pb-4 flex flex-col gap-3">
-            {navLinks.map((link) =>
-              link.anchor ? (
-                <a
-                  key={link.to}
-                  href={link.to}
-                  onClick={() => setOpen(false)}
-                  className="text-sm font-medium text-charcoal/80"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    `text-sm font-medium ${
-                      isActive ? "text-olive" : "text-charcoal/80"
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              )
+            {navLinks.map(
+              (link) =>
+                link.anchor ? (
+                  <Link
+                    key={
+                      link.to
+                    }
+                    to={
+                      link.to
+                    }
+                    onClick={
+                      closeMenu
+                    }
+                    className={`text-sm font-medium ${
+                      isFeedbackActive
+                        ? "text-olive"
+                        : "text-charcoal/80"
+                    }`}
+                  >
+                    {
+                      link.label
+                    }
+                  </Link>
+                ) : (
+                  <NavLink
+                    key={
+                      link.to
+                    }
+                    to={
+                      link.to
+                    }
+                    end
+                    onClick={
+                      closeMenu
+                    }
+                    className={({
+                      isActive,
+                    }) =>
+                      `text-sm font-medium ${
+                        isActive &&
+                        !(
+                          link.to ===
+                            "/" &&
+                          isFeedbackActive
+                        )
+                          ? "text-olive"
+                          : "text-charcoal/80"
+                      }`
+                    }
+                  >
+                    {
+                      link.label
+                    }
+                  </NavLink>
+                )
             )}
 
             <a
               href="https://wa.me/4915158845018"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={
+                closeMenu
+              }
               className="inline-flex items-center justify-center gap-2 rounded-full bg-olive text-cream px-5 py-2 text-sm font-medium mt-2"
             >
-              Request via WhatsApp
+              Request via
+              WhatsApp
             </a>
           </nav>
         )}

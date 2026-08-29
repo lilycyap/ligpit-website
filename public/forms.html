@@ -1,24 +1,28 @@
 <!--
   This file exists only so Netlify's build-time form detection can find
-  the "ligpit-inquiry" form and its fields. Netlify scans plain HTML
-  files in the published output for <form data-netlify="true"> tags —
-  it cannot see forms rendered by React/JSX at runtime.
+  the "ligpit-inquiry" form and all fields submitted by Contact.jsx.
 
-  This file is NOT linked from the site and is not meant to be visited
-  by users. The real, interactive form lives in src/pages/Contact.jsx.
+  This file is NOT linked from the website and is not intended for visitors.
+  The real guided inquiry form lives in src/pages/Contact.jsx.
 
   IMPORTANT:
-  If you add, remove, or rename submitted fields in Contact.jsx,
-  mirror those changes here so Netlify keeps detecting the correct
-  field names for form notifications and the submissions table.
+  If a submitted field is added, removed, or renamed in Contact.jsx,
+  mirror that change here so Netlify continues detecting the form correctly.
 -->
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Ligpit – Form detection (not a real page)</title>
+
+    <meta
+      name="robots"
+      content="noindex, nofollow"
+    />
+
+    <title>
+      Ligpit – Form detection
+    </title>
   </head>
 
   <body>
@@ -29,84 +33,97 @@
       data-netlify-honeypot="bot-field"
       hidden
     >
-      <!-- Netlify form identification -->
+      <!-- Netlify -->
       <input
         type="hidden"
         name="form-name"
         value="ligpit-inquiry"
       />
 
-      <!-- Spam protection -->
-      <input type="text" name="bot-field" />
+      <input
+        type="text"
+        name="bot-field"
+      />
 
-      <!-- Contact details -->
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="tel" name="phone" />
+      <!-- Contact -->
+      <input
+        type="text"
+        name="name"
+      />
 
-      <select name="preferredContactMethod">
-        <option>WhatsApp</option>
-        <option>Email</option>
-        <option>Either is fine</option>
-      </select>
+      <input
+        type="email"
+        name="email"
+      />
+
+      <input
+        type="tel"
+        name="phone"
+      />
+
+      <input
+        type="text"
+        name="preferredContactMethod"
+      />
 
       <!-- Service -->
-      <select name="service">
-        <option>Ligpit Home Clean</option>
-        <option>Ligpit First Reset Clean</option>
-        <option>Ligpit Cleaning + Light Organizing</option>
-        <option>Ligpit Office / Workspace Clean</option>
-        <option>Not sure yet</option>
-      </select>
+      <input
+        type="text"
+        name="service"
+      />
 
-      <!--
-        This is calculated by the React inquiry wizard.
-        Example: a client choosing "Not sure yet" may receive
-        Ligpit First Reset Clean as the suggested starting service.
-      -->
-      <input type="text" name="suggestedService" />
+      <input
+        type="text"
+        name="suggestedService"
+      />
 
-      <select name="spaceType">
-        <option>Home</option>
-        <option>Office / workspace</option>
-      </select>
+      <input
+        type="text"
+        name="spaceType"
+      />
 
-      <!-- Location -->
-      <input type="text" name="area" />
+      <input
+        type="text"
+        name="unsureSpaceType"
+      />
 
-      <!-- Space size -->
-      <select name="sizeRange">
-        <option>Under 40 m²</option>
-        <option>40–60 m²</option>
-        <option>61–80 m²</option>
-        <option>81–100 m²</option>
-        <option>101–150 m²</option>
-        <option>More than 150 m²</option>
-        <option>Not sure</option>
-      </select>
+      <!-- Location and size -->
+      <input
+        type="text"
+        name="area"
+      />
 
-      <!-- Main priorities
-           React submits the selected priorities as one comma-separated value.
-      -->
-      <input type="text" name="mainPriorities" />
+      <input
+        type="text"
+        name="sizeRange"
+      />
 
-      <textarea name="priorityOther"></textarea>
+      <!-- Current condition -->
+      <input
+        type="text"
+        name="currentCondition"
+      />
+
+      <!-- Priorities -->
+      <textarea
+        name="mainPriorities"
+      ></textarea>
+
+      <textarea
+        name="priorityOther"
+      ></textarea>
 
       <!-- Frequency -->
-      <select name="frequency">
-        <option>One-time</option>
-        <option>First visit / reset</option>
-        <option>Weekly</option>
-        <option>Every two weeks</option>
-        <option>Monthly</option>
-        <option>Not sure yet</option>
-      </select>
+      <input
+        type="text"
+        name="frequency"
+      />
 
-      <!-- Scheduling -->
-      <select name="schedulePreference">
-        <option>Preferred date</option>
-        <option>I'm flexible</option>
-      </select>
+      <!-- Timing -->
+      <input
+        type="text"
+        name="schedulePreference"
+      />
 
       <input
         type="date"
@@ -118,66 +135,78 @@
         name="preferredCleaningTime"
       />
 
-      <input
-        type="text"
+      <textarea
         name="cleaningTimingNotes"
-      />
+      ></textarea>
 
-      <!--
-        Practical considerations are combined into one
-        comma-separated value before submission.
-      -->
+      <!-- Practical considerations -->
+      <textarea
+        name="practicalConsiderations"
+      ></textarea>
+
+      <textarea
+        name="practicalNotes"
+      ></textarea>
+
+      <!-- Property / access -->
       <input
         type="text"
-        name="practicalConsiderations"
+        name="propertyType"
       />
 
-      <textarea name="practicalNotes"></textarea>
+      <input
+        type="text"
+        name="floorLevel"
+      />
 
-      <!-- Office / workspace fields -->
+      <input
+        type="text"
+        name="elevator"
+      />
+
+      <!-- Supplies -->
+      <input
+        type="text"
+        name="suppliesAvailable"
+      />
+
+      <!-- Office -->
       <input
         type="text"
         name="companyName"
       />
 
-      <select name="officeTiming">
-        <option>Before office hours</option>
-        <option>After office hours</option>
-        <option>During office hours</option>
-        <option>Flexible / to be discussed</option>
-      </select>
+      <input
+        type="text"
+        name="officeTiming"
+      />
 
       <!-- Invoice -->
-      <select name="invoiceRequired">
-        <option>No</option>
-        <option>Yes</option>
-        <option>Not sure yet</option>
-      </select>
+      <input
+        type="text"
+        name="invoiceRequired"
+      />
 
       <!-- Lead source -->
-      <select name="leadSource">
-        <option>Facebook</option>
-        <option>Instagram</option>
-        <option>Google Search</option>
-        <option>WhatsApp</option>
-        <option>Referral</option>
-        <option>Returning client</option>
-        <option>Other</option>
-      </select>
+      <input
+        type="text"
+        name="leadSource"
+      />
 
       <input
         type="text"
         name="referredBy"
       />
 
-      <!-- Additional client message -->
-      <textarea name="message"></textarea>
+      <!-- Additional message -->
+      <textarea
+        name="message"
+      ></textarea>
 
-      <!-- Contact consent -->
+      <!-- Consent -->
       <input
-        type="checkbox"
+        type="text"
         name="contactConsent"
-        value="Yes"
       />
 
       <button type="submit">

@@ -2,48 +2,57 @@
 //
 // LIGPIT GUIDED INQUIRY
 // ---------------------
-// Multi-step inquiry form designed to reduce form fatigue while still
-// collecting enough information for Lily to review and respond efficiently.
+// Short multi-step inquiry designed to reduce form fatigue while still
+// collecting the information Ligpit needs to review availability,
+// scope, condition, access, travel practicality, and the estimate.
 //
 // NETLIFY FORMS:
 // Keep /public/forms.html synchronized with the field names submitted here.
 
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 
 const FORM_NAME = "ligpit-inquiry";
-const TOTAL_STEPS = 7;
+const TOTAL_STEPS = 10;
+
+const WHATSAPP_URL = "https://wa.me/4915158845018";
 
 const serviceOptions = [
   {
     value: "Ligpit Home Clean",
-    title: "Home Cleaning",
-    description: "Regular cleaning for a home that is already reasonably maintained.",
-    icon: "🏠",
+    title: "Home Clean",
+    description:
+      "Regular or one-time cleaning for a home that is already reasonably manageable.",
+    iconName: "home",
   },
   {
     value: "Ligpit First Reset Clean",
-    title: "First Reset / Catch-up Clean",
-    description: "For a first visit, deeper catch-up, or a space needing more attention.",
-    icon: "✨",
+    title: "First Reset Clean",
+    description:
+      "For a first visit, catch-up cleaning, or a space that needs extra attention.",
+    iconName: "sparkles",
   },
   {
-    value: "Ligpit Cleaning + Light Organizing",
-    title: "Cleaning + Light Organizing",
-    description: "Cleaning together with light resetting and everyday organizing.",
-    icon: "🧺",
+    value: "Ligpit Office Clean",
+    title: "Office Clean",
+    description:
+      "Cleaning support for small offices, studios, treatment rooms, and workspaces.",
+    iconName: "briefcase",
   },
   {
-    value: "Ligpit Office / Workspace Clean",
-    title: "Office / Workspace",
-    description: "Cleaning support for offices, studios, treatment rooms, or workspaces.",
-    icon: "🏢",
+    value: "Ligpit Light Organizing",
+    title: "Light Organizing",
+    description:
+      "Sorting, grouping, folding, arranging, and creating simpler everyday systems.",
+    iconName: "layout-grid",
   },
   {
     value: "Not sure yet",
     title: "I'm not sure",
-    description: "Tell me about the space and I’ll suggest a suitable starting point.",
-    icon: "🤔",
+    description:
+      "Tell Ligpit about the space and your priorities, and a suitable starting point can be suggested.",
+    iconName: "question",
   },
 ];
 
@@ -57,12 +66,39 @@ const sizeOptions = [
   "Not sure",
 ];
 
-const priorityOptions = [
+const conditionOptions = [
+  {
+    value: "Generally maintained",
+    title: "Generally maintained",
+    description:
+      "The space mostly needs regular upkeep and routine attention.",
+  },
+  {
+    value: "Needs some catch-up",
+    title: "Needs some catch-up",
+    description:
+      "Some areas need extra attention beyond routine maintenance.",
+  },
+  {
+    value: "Needs a deeper reset",
+    title: "Needs a deeper reset",
+    description:
+      "Several areas need more time, detailed cleaning, or catch-up work.",
+  },
+  {
+    value: "Not sure",
+    title: "Not sure",
+    description:
+      "That's completely fine. Ligpit can review the other details with you.",
+  },
+];
+
+const homePriorityOptions = [
   "General cleaning",
   "Deep cleaning / catch-up cleaning",
   "Bathroom / limescale",
   "Kitchen / grease",
-  "Vacuuming and mopping",
+  "Floors / vacuuming and mopping",
   "Dusting and surfaces",
   "Light organizing / resetting",
   "Whole-home reset",
@@ -72,35 +108,104 @@ const priorityOptions = [
   "Something else",
 ];
 
-const frequencyOptions = [
+const officePriorityOptions = [
+  "General office cleaning",
+  "Desks and shared surfaces",
+  "Kitchen / pantry",
+  "Bathrooms",
+  "Floors",
+  "Trash / bins",
+  "Catch-up cleaning",
+  "Recurring maintenance",
+  "Light organizing / resetting",
+  "Something else",
+];
+
+const organizingPriorityOptions = [
+  "Sorting and grouping",
+  "Folding and arranging",
+  "Everyday reset / tidying",
+  "Wardrobe or storage area",
+  "Light decluttering with guidance",
+  "Creating simple systems",
+  "Combine with cleaning",
+  "Something else",
+];
+
+const homeFrequencyOptions = [
   "One-time",
-  "First visit / reset",
   "Weekly",
   "Every two weeks",
   "Monthly",
   "Not sure yet",
 ];
 
+const resetFrequencyOptions = [
+  "One-time First Reset",
+  "First Reset, then recurring maintenance",
+  "Not sure yet",
+];
+
+const officeFrequencyOptions = [
+  "One-time",
+  "Weekly",
+  "Every two weeks",
+  "Monthly",
+  "Not sure yet",
+];
+
+const organizingFrequencyOptions = [
+  "One-time",
+  "Recurring organizing support",
+  "Not sure yet",
+];
+
 const homePracticalOptions = [
   "Pets in the home",
-  "No elevator / walk-up",
-  "Special access considerations",
   "Baby or young children at home",
-  "Cleaning supplies are not available",
+  "Special access considerations",
   "I can share space photos privately if needed",
 ];
 
 const officePracticalOptions = [
-  "Cleaning outside office hours preferred",
-  "Cleaning during office hours is possible",
   "Special building access",
   "Security / reception access required",
-  "Cleaning supplies are not available",
+  "Quiet or sensitive work areas",
   "I can share space photos privately if needed",
 ];
 
+const floorOptions = [
+  "Ground floor",
+  "1st floor",
+  "2nd floor",
+  "3rd floor",
+  "4th floor",
+  "5th floor or higher",
+  "Not sure",
+];
+
+const elevatorOptions = [
+  "Yes",
+  "No",
+  "Not sure",
+  "Not applicable",
+];
+
+const propertyTypeOptions = [
+  "Apartment",
+  "House",
+  "Other / not sure",
+];
+
+const suppliesOptions = [
+  "Yes",
+  "No",
+  "Not sure",
+];
+
 const sourceOptions = [
-  "Facebook",
+  "Facebook — Ligpit page / post",
+  "Facebook — group / recommendation",
   "Instagram",
   "Google Search",
   "WhatsApp",
@@ -112,56 +217,90 @@ const sourceOptions = [
 const initialForm = {
   service: "",
   unsureSpaceType: "",
+
   area: "",
   sizeRange: "",
+
+  currentCondition: "",
+
   mainPriorities: [],
   priorityOther: "",
+
   frequency: "",
-  schedulePreference: "Preferred date",
+
+  schedulePreference: "",
   preferredCleaningDate: "",
   preferredCleaningTime: "",
   cleaningTimingNotes: "",
+
   practicalConsiderations: [],
   practicalNotes: "",
+
+  propertyType: "",
+  floorLevel: "",
+  elevator: "",
+  suppliesAvailable: "",
+
   companyName: "",
   officeTiming: "",
+
   name: "",
   email: "",
   phone: "",
-  preferredContactMethod: "WhatsApp",
+  preferredContactMethod: "",
+
+  invoiceRequired: "",
   leadSource: "",
   referredBy: "",
-  invoiceRequired: "No",
   message: "",
+
   contactConsent: false,
 };
+
+function ServiceIcon({ name }) {
+  if (name === "question") {
+    return (
+      <span
+        className="h-10 w-10 rounded-full bg-olive/10 text-olive flex items-center justify-center text-lg font-serif flex-shrink-0"
+        aria-hidden="true"
+      >
+        ?
+      </span>
+    );
+  }
+
+  return (
+    <span className="h-10 w-10 rounded-full bg-olive/10 text-olive flex items-center justify-center flex-shrink-0">
+      <Icon name={name} className="h-5 w-5" />
+    </span>
+  );
+}
 
 function ChoiceCard({
   selected,
   onClick,
   title,
   description,
-  icon,
+  iconName,
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`w-full text-left rounded-2xl border px-4 py-4 transition-all ${
+      aria-pressed={selected}
+      className={`w-full h-full text-left rounded-2xl border px-4 py-4 transition-all ${
         selected
           ? "border-olive bg-olive/10 ring-2 ring-olive/15"
           : "border-olive/15 bg-white hover:border-olive/40 hover:bg-cream/40"
       }`}
     >
       <div className="flex items-start gap-3">
-        {icon && (
-          <span className="text-xl leading-none mt-0.5" aria-hidden="true">
-            {icon}
-          </span>
-        )}
+        {iconName && <ServiceIcon name={iconName} />}
 
         <div>
-          <p className="font-medium text-charcoal">{title}</p>
+          <p className="font-medium text-charcoal">
+            {title}
+          </p>
 
           {description && (
             <p className="mt-1 text-xs sm:text-sm text-charcoal/60 leading-relaxed">
@@ -174,21 +313,104 @@ function ChoiceCard({
   );
 }
 
+function SimpleChoice({
+  selected,
+  onClick,
+  children,
+  disabled = false,
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={selected}
+      className={`rounded-xl border px-4 py-3.5 text-left text-sm transition ${
+        selected
+          ? "border-olive bg-olive/10 text-charcoal ring-1 ring-olive/10"
+          : disabled
+          ? "border-olive/10 text-charcoal/30 cursor-not-allowed"
+          : "border-olive/15 bg-white text-charcoal/75 hover:border-olive/40"
+      }`}
+    >
+      <span className="flex items-center justify-between gap-3">
+        <span>{children}</span>
+
+        {selected && (
+          <Icon
+            name="check"
+            className="h-4 w-4 text-olive flex-shrink-0"
+          />
+        )}
+      </span>
+    </button>
+  );
+}
+
+function SummaryRow({ label, children }) {
+  return (
+    <div className="flex items-start justify-between gap-5 py-2.5 border-b border-olive/10 last:border-b-0">
+      <dt className="text-charcoal/50">
+        {label}
+      </dt>
+
+      <dd className="text-charcoal text-right max-w-[65%]">
+        {children || "—"}
+      </dd>
+    </div>
+  );
+}
+
 export default function Contact() {
   const wizardRef = useRef(null);
+  const consentRef = useRef(null);
 
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+
+  const [submitted, setSubmitted] =
+    useState(false);
+
+  const [submitting, setSubmitting] =
+    useState(false);
+
+  const [errorMessage, setErrorMessage] =
+    useState("");
+
+  const [consentError, setConsentError] =
+    useState("");
 
   const isOffice =
-    form.service === "Ligpit Office / Workspace Clean" ||
+    form.service === "Ligpit Office Clean" ||
     (form.service === "Not sure yet" &&
-      form.unsureSpaceType === "Office / workspace");
+      form.unsureSpaceType ===
+        "Office / workspace");
 
-  const progress = (step / TOTAL_STEPS) * 100;
+  const isLightOrganizing =
+    form.service ===
+    "Ligpit Light Organizing";
+
+  const progress = Math.round(
+    (step / TOTAL_STEPS) * 100
+  );
+
+  const priorities = isOffice
+    ? officePriorityOptions
+    : isLightOrganizing
+    ? organizingPriorityOptions
+    : homePriorityOptions;
+
+  const practicalOptions = isOffice
+    ? officePracticalOptions
+    : homePracticalOptions;
+
+  const suggestedService =
+    getSuggestedService();
+
+  const frequencyOptions =
+    getFrequencyOptions(
+      suggestedService
+    );
 
   function updateField(field, value) {
     setForm((current) => ({
@@ -197,26 +419,147 @@ export default function Contact() {
     }));
 
     setErrorMessage("");
+
+    if (
+      field === "contactConsent" &&
+      value
+    ) {
+      setConsentError("");
+    }
   }
 
-  function toggleArrayField(field, value, max = null) {
-    setForm((current) => {
-      const currentValues = current[field];
+  function selectService(value) {
+    setForm((current) => ({
+      ...current,
 
-      if (currentValues.includes(value)) {
+      service: value,
+      unsureSpaceType: "",
+
+      currentCondition: "",
+
+      mainPriorities: [],
+      priorityOther: "",
+
+      frequency: "",
+
+      practicalConsiderations: [],
+      practicalNotes: "",
+
+      propertyType: "",
+      floorLevel: "",
+      elevator: "",
+      suppliesAvailable: "",
+
+      companyName: "",
+      officeTiming: "",
+    }));
+
+    setErrorMessage("");
+  }
+
+  function selectUnsureSpaceType(value) {
+    setForm((current) => ({
+      ...current,
+
+      unsureSpaceType: value,
+
+      currentCondition: "",
+
+      mainPriorities: [],
+      priorityOther: "",
+
+      frequency: "",
+
+      practicalConsiderations: [],
+      practicalNotes: "",
+
+      propertyType: "",
+      floorLevel: "",
+      elevator: "",
+      suppliesAvailable: "",
+
+      companyName: "",
+      officeTiming: "",
+    }));
+
+    setErrorMessage("");
+  }
+
+  function selectPropertyType(value) {
+    setForm((current) => ({
+      ...current,
+      propertyType: value,
+
+      floorLevel:
+        value === "Apartment"
+          ? current.floorLevel
+          : "",
+
+      elevator:
+        value === "Apartment"
+          ? current.elevator
+          : "",
+    }));
+
+    setErrorMessage("");
+  }
+
+  function selectSchedulePreference(
+    value
+  ) {
+    setForm((current) => ({
+      ...current,
+      schedulePreference: value,
+
+      preferredCleaningDate:
+        value === "Preferred date"
+          ? current.preferredCleaningDate
+          : "",
+
+      preferredCleaningTime:
+        value === "Preferred date"
+          ? current.preferredCleaningTime
+          : "",
+    }));
+
+    setErrorMessage("");
+  }
+
+  function toggleArrayField(
+    field,
+    value,
+    max = null
+  ) {
+    setForm((current) => {
+      const currentValues =
+        current[field];
+
+      if (
+        currentValues.includes(value)
+      ) {
         return {
           ...current,
-          [field]: currentValues.filter((item) => item !== value),
+          [field]:
+            currentValues.filter(
+              (item) =>
+                item !== value
+            ),
         };
       }
 
-      if (max && currentValues.length >= max) {
+      if (
+        max &&
+        currentValues.length >= max
+      ) {
         return current;
       }
 
       return {
         ...current,
-        [field]: [...currentValues, value],
+        [field]: [
+          ...currentValues,
+          value,
+        ],
       };
     });
 
@@ -232,71 +575,321 @@ export default function Contact() {
     }, 50);
   }
 
+  function scrollToConsent() {
+    window.setTimeout(() => {
+      consentRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 50);
+  }
+
+  function getSuggestedService() {
+    if (isOffice) {
+      return "Ligpit Office Clean";
+    }
+
+    if (
+      form.service ===
+      "Ligpit Light Organizing"
+    ) {
+      return "Ligpit Light Organizing";
+    }
+
+    if (
+      form.service ===
+      "Ligpit First Reset Clean"
+    ) {
+      return "Ligpit First Reset Clean";
+    }
+
+    const strongResetSignal =
+      form.currentCondition ===
+        "Needs a deeper reset" ||
+      form.mainPriorities.includes(
+        "Deep cleaning / catch-up cleaning"
+      ) ||
+      form.mainPriorities.includes(
+        "Whole-home reset"
+      ) ||
+      form.mainPriorities.includes(
+        "Move-in / move-out reset"
+      );
+
+    if (strongResetSignal) {
+      return "Ligpit First Reset Clean";
+    }
+
+    if (
+      form.service ===
+      "Not sure yet" &&
+      form.mainPriorities.includes(
+        "Light organizing / resetting"
+      )
+    ) {
+      return "Ligpit Light Organizing";
+    }
+
+    return "Ligpit Home Clean";
+  }
+
+  function getFrequencyOptions(
+    service
+  ) {
+    if (
+      service ===
+      "Ligpit Office Clean"
+    ) {
+      return officeFrequencyOptions;
+    }
+
+    if (
+      service ===
+      "Ligpit First Reset Clean"
+    ) {
+      return resetFrequencyOptions;
+    }
+
+    if (
+      service ===
+      "Ligpit Light Organizing"
+    ) {
+      return organizingFrequencyOptions;
+    }
+
+    return homeFrequencyOptions;
+  }
+
+  function getSpaceType() {
+    if (isOffice) {
+      return "Office / workspace";
+    }
+
+    return "Home";
+  }
+
+  function getTimingSummary() {
+    if (
+      form.schedulePreference ===
+      "I'm flexible"
+    ) {
+      return form.cleaningTimingNotes
+        ? `Flexible — ${form.cleaningTimingNotes}`
+        : "Flexible";
+    }
+
+    if (
+      form.schedulePreference ===
+      "Preferred date"
+    ) {
+      const parts = [];
+
+      if (
+        form.preferredCleaningDate
+      ) {
+        parts.push(
+          form.preferredCleaningDate
+        );
+      }
+
+      if (
+        form.preferredCleaningTime
+      ) {
+        parts.push(
+          form.preferredCleaningTime
+        );
+      }
+
+      if (
+        form.cleaningTimingNotes
+      ) {
+        parts.push(
+          form.cleaningTimingNotes
+        );
+      }
+
+      return (
+        parts.join(" · ") ||
+        "Preferred date"
+      );
+    }
+
+    return "—";
+  }
+
+  function getAccessSummary() {
+    if (isOffice) {
+      const details = [];
+
+      if (form.floorLevel) {
+        details.push(form.floorLevel);
+      }
+
+      if (form.elevator) {
+        details.push(
+          `Elevator: ${form.elevator}`
+        );
+      }
+
+      if (
+        form.practicalConsiderations
+          .length > 0
+      ) {
+        details.push(
+          form.practicalConsiderations.join(
+            ", "
+          )
+        );
+      }
+
+      return details.length
+        ? details.join(" · ")
+        : "No special access noted";
+    }
+
+    if (
+      form.propertyType === "Apartment"
+    ) {
+      return `${form.propertyType} · ${form.floorLevel} · Elevator: ${form.elevator}`;
+    }
+
+    return (
+      form.propertyType || "—"
+    );
+  }
+
   function validateStep(currentStep) {
     if (currentStep === 1) {
       if (!form.service) {
         return "Please choose the option that best describes what you need.";
       }
 
-      if (form.service === "Not sure yet" && !form.unsureSpaceType) {
-        return "Please tell me whether this is for a home or workspace.";
+      if (
+        form.service ===
+          "Not sure yet" &&
+        !form.unsureSpaceType
+      ) {
+        return "Please tell Ligpit whether this is mainly for a home or workspace.";
       }
     }
 
-    if (currentStep === 2 && !form.area.trim()) {
+    if (
+      currentStep === 2 &&
+      !form.area.trim()
+    ) {
       return "Please enter the Berlin postcode or neighbourhood.";
     }
 
-    if (currentStep === 3 && !form.sizeRange) {
+    if (
+      currentStep === 3 &&
+      !form.sizeRange
+    ) {
       return "Please select the approximate size of the space.";
     }
 
-    if (currentStep === 4 && form.mainPriorities.length === 0) {
+    if (
+      currentStep === 4 &&
+      !form.currentCondition
+    ) {
+      return "Please choose the option that best describes the current condition.";
+    }
+
+    if (
+      currentStep === 5 &&
+      form.mainPriorities.length === 0
+    ) {
       return "Please choose at least one main priority.";
     }
 
-    if (currentStep === 5) {
-      if (!form.frequency) {
-        return "Please select how often you are looking for support.";
-      }
-
+    if (currentStep === 6) {
       if (
-        form.schedulePreference === "Preferred date" &&
-        !form.preferredCleaningDate
+        !form.frequency ||
+        !frequencyOptions.includes(
+          form.frequency
+        )
       ) {
-        return "Please select your preferred cleaning date or choose flexible timing.";
+        return "Please select how often you are looking for support.";
       }
     }
 
     if (currentStep === 7) {
+      if (
+        !form.schedulePreference
+      ) {
+        return "Please choose whether you have a preferred date or are flexible.";
+      }
+
+      if (
+        form.schedulePreference ===
+          "Preferred date" &&
+        !form.preferredCleaningDate
+      ) {
+        return "Please select your preferred date or choose flexible timing.";
+      }
+    }
+
+    if (currentStep === 8) {
+      if (!isOffice) {
+        if (!form.propertyType) {
+          return "Please tell Ligpit what type of home this is.";
+        }
+
+        if (
+          form.propertyType ===
+            "Apartment" &&
+          !form.floorLevel
+        ) {
+          return "Please select the floor level or choose Not sure.";
+        }
+
+        if (
+          form.propertyType ===
+            "Apartment" &&
+          !form.elevator
+        ) {
+          return "Please confirm whether an elevator is available or choose Not sure.";
+        }
+      }
+
+      if (!form.suppliesAvailable) {
+        return "Please confirm whether cleaning products and equipment are available.";
+      }
+    }
+
+    if (currentStep === 9) {
       if (!form.name.trim()) {
         return "Please enter your name.";
       }
 
       if (
-        form.preferredContactMethod === "WhatsApp" &&
+        !form.preferredContactMethod
+      ) {
+        return "Please choose how you would prefer Ligpit to reply.";
+      }
+
+      if (
+        form.preferredContactMethod ===
+          "WhatsApp" &&
         !form.phone.trim()
       ) {
         return "Please enter your WhatsApp number.";
       }
 
       if (
-        form.preferredContactMethod === "Email" &&
+        form.preferredContactMethod ===
+          "Email" &&
         !form.email.trim()
       ) {
         return "Please enter your email address.";
       }
 
       if (
-        form.preferredContactMethod === "Either is fine" &&
+        form.preferredContactMethod ===
+          "Either is fine" &&
         !form.email.trim() &&
         !form.phone.trim()
       ) {
         return "Please provide either an email address or WhatsApp number.";
-      }
-
-      if (!form.contactConsent) {
-        return "Please confirm that Ligpit may contact you about this inquiry.";
       }
     }
 
@@ -304,15 +897,21 @@ export default function Contact() {
   }
 
   function nextStep() {
-    const validationError = validateStep(step);
+    const validationError =
+      validateStep(step);
 
     if (validationError) {
-      setErrorMessage(validationError);
+      setErrorMessage(
+        validationError
+      );
       return;
     }
 
     if (step < TOTAL_STEPS) {
-      setStep((current) => current + 1);
+      setStep(
+        (current) => current + 1
+      );
+
       setErrorMessage("");
       scrollToWizard();
     }
@@ -320,8 +919,12 @@ export default function Contact() {
 
   function previousStep() {
     if (step > 1) {
-      setStep((current) => current - 1);
+      setStep(
+        (current) => current - 1
+      );
+
       setErrorMessage("");
+      setConsentError("");
       scrollToWizard();
     }
   }
@@ -332,38 +935,11 @@ export default function Contact() {
         (key) =>
           encodeURIComponent(key) +
           "=" +
-          encodeURIComponent(data[key] ?? "")
+          encodeURIComponent(
+            data[key] ?? ""
+          )
       )
       .join("&");
-  }
-
-  function getSuggestedService() {
-    if (form.service && form.service !== "Not sure yet") {
-      return form.service;
-    }
-
-    if (isOffice) {
-      return "Ligpit Office / Workspace Clean";
-    }
-
-    if (
-      form.mainPriorities.includes("Deep cleaning / catch-up cleaning") ||
-      form.mainPriorities.includes("Whole-home reset") ||
-      form.mainPriorities.includes("Move-in / move-out reset")
-    ) {
-      return "Ligpit First Reset Clean";
-    }
-
-    if (form.mainPriorities.includes("Light organizing / resetting")) {
-      return "Ligpit Cleaning + Light Organizing";
-    }
-
-    return "Ligpit Home Clean";
-  }
-
-  function getSpaceType() {
-    if (isOffice) return "Office / workspace";
-    return "Home";
   }
 
   async function handleSubmit(event) {
@@ -374,10 +950,24 @@ export default function Contact() {
       return;
     }
 
-    const validationError = validateStep(step);
+    if (!form.contactConsent) {
+      setConsentError(
+        "Please confirm that Ligpit may contact you about this inquiry."
+      );
+
+      scrollToConsent();
+      return;
+    }
+
+    setConsentError("");
+
+    const validationError =
+      validateStep(step);
 
     if (validationError) {
-      setErrorMessage(validationError);
+      setErrorMessage(
+        validationError
+      );
       return;
     }
 
@@ -386,67 +976,122 @@ export default function Contact() {
 
     const data = {
       "form-name": FORM_NAME,
+
       name: form.name,
       email: form.email,
       phone: form.phone,
-      preferredContactMethod: form.preferredContactMethod,
+      preferredContactMethod:
+        form.preferredContactMethod,
 
       service: form.service,
-      suggestedService: getSuggestedService(),
+      suggestedService:
+        getSuggestedService(),
       spaceType: getSpaceType(),
+      unsureSpaceType:
+        form.unsureSpaceType,
 
       area: form.area,
       sizeRange: form.sizeRange,
 
-      mainPriorities: form.mainPriorities.join(", "),
-      priorityOther: form.priorityOther,
+      currentCondition:
+        form.currentCondition,
+
+      mainPriorities:
+        form.mainPriorities.join(
+          ", "
+        ),
+
+      priorityOther:
+        form.priorityOther,
 
       frequency: form.frequency,
-      schedulePreference: form.schedulePreference,
+
+      schedulePreference:
+        form.schedulePreference,
+
       preferredCleaningDate:
-        form.schedulePreference === "Preferred date"
+        form.schedulePreference ===
+        "Preferred date"
           ? form.preferredCleaningDate
           : "",
-      preferredCleaningTime: form.preferredCleaningTime,
-      cleaningTimingNotes: form.cleaningTimingNotes,
+
+      preferredCleaningTime:
+        form.schedulePreference ===
+        "Preferred date"
+          ? form.preferredCleaningTime
+          : "",
+
+      cleaningTimingNotes:
+        form.cleaningTimingNotes,
 
       practicalConsiderations:
-        form.practicalConsiderations.join(", "),
-      practicalNotes: form.practicalNotes,
+        form.practicalConsiderations.join(
+          ", "
+        ),
 
-      companyName: isOffice ? form.companyName : "",
-      officeTiming: isOffice ? form.officeTiming : "",
+      practicalNotes:
+        form.practicalNotes,
 
-      invoiceRequired: form.invoiceRequired,
+      propertyType: !isOffice
+        ? form.propertyType
+        : "",
 
-      leadSource: form.leadSource,
+      floorLevel:
+        form.floorLevel,
+
+      elevator:
+        form.elevator,
+
+      suppliesAvailable:
+        form.suppliesAvailable,
+
+      companyName: isOffice
+        ? form.companyName
+        : "",
+
+      officeTiming: isOffice
+        ? form.officeTiming
+        : "",
+
+      invoiceRequired:
+        form.invoiceRequired,
+
+      leadSource:
+        form.leadSource,
+
       referredBy:
-        form.leadSource === "Referral" ? form.referredBy : "",
+        form.leadSource ===
+        "Referral"
+          ? form.referredBy
+          : "",
 
       message: form.message,
-      contactConsent: form.contactConsent ? "Yes" : "No",
+
+      contactConsent:
+        form.contactConsent
+          ? "Yes"
+          : "No",
     };
 
     try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: encode(data),
-      });
+      const response = await fetch(
+        "/",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/x-www-form-urlencoded",
+          },
+
+          body: encode(data),
+        }
+      );
 
       if (!response.ok) {
         throw new Error(
           `Netlify form submission failed: ${response.status}`
         );
-      }
-
-      if (
-        typeof window !== "undefined" &&
-        typeof window.fbq === "function"
-      ) {
-        window.fbq("track", "Lead");
       }
 
       setSubmitted(true);
@@ -462,35 +1107,42 @@ export default function Contact() {
     }
   }
 
-  const suggestedService = getSuggestedService();
-
   return (
     <div className="bg-cream min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        {/* INTRO */}
         <div className="text-center max-w-2xl mx-auto mb-8">
           <p className="text-sm uppercase tracking-[0.2em] text-gold font-medium mb-3">
             Request availability
           </p>
 
           <h1 className="font-serif text-3xl sm:text-4xl text-charcoal">
-            Tell me what your space needs
+            Tell Ligpit about your
+            space
           </h1>
 
           <p className="mt-3 text-sm sm:text-base text-charcoal/70 leading-relaxed">
-            A few quick questions help me understand the space before
-            getting back to you. You&apos;ll only see what is relevant
-            to your inquiry.
+            Answer a few short
+            questions one at a time.
+            You&apos;ll only see
+            details relevant to your
+            request.
           </p>
 
-          <p className="mt-2 text-xs text-charcoal/50">
-            No instant booking — every request is personally reviewed
-            before the scope, availability, and estimate are confirmed.
+          <p className="mt-2 text-xs text-charcoal/50 leading-relaxed">
+            This is an inquiry, not an
+            instant booking.
+            Availability, scope, and
+            the estimate are reviewed
+            before anything is
+            confirmed.
           </p>
         </div>
 
+        {/* WIZARD */}
         <div
           ref={wizardRef}
-          className="scroll-mt-6 bg-white rounded-3xl border border-olive/15 shadow-sm overflow-hidden"
+          className="scroll-mt-24 bg-white rounded-3xl border border-olive/15 shadow-sm overflow-hidden"
         >
           {!submitted ? (
             <form
@@ -508,27 +1160,31 @@ export default function Contact() {
 
               <p className="hidden">
                 <label>
-                  Don&apos;t fill this out if you&apos;re human:
+                  Don&apos;t fill this
+                  out if you&apos;re
+                  human:
                   <input name="bot-field" />
                 </label>
               </p>
 
-              {/* Progress */}
+              {/* PROGRESS */}
               <div className="border-b border-olive/10 px-5 sm:px-8 pt-5 pb-4">
                 <div className="flex items-center justify-between gap-4 mb-2">
-                  <p className="text-xs uppercase tracking-wide text-charcoal/50">
-                    Step {step} of {TOTAL_STEPS}
+                  <p className="text-xs uppercase tracking-[0.14em] text-charcoal/45">
+                    Your request
                   </p>
 
                   <p className="text-xs text-charcoal/50">
-                    About 2 minutes
+                    {progress}% complete
                   </p>
                 </div>
 
                 <div className="h-1.5 rounded-full bg-olive/10 overflow-hidden">
                   <div
                     className="h-full bg-olive transition-all duration-300"
-                    style={{ width: `${progress}%` }}
+                    style={{
+                      width: `${progress}%`,
+                    }}
                   />
                 </div>
               </div>
@@ -548,59 +1204,91 @@ export default function Contact() {
                 {step === 1 && (
                   <section>
                     <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
-                      First things first
+                      Starting point
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      What can Ligpit help you with?
+                      What can Ligpit
+                      help you with?
                     </h2>
 
                     <p className="mt-2 text-sm text-charcoal/60">
-                      Choose the closest match. It does not need to be
-                      perfect — I&apos;ll review the final scope with you.
+                      Choose the closest
+                      match. You do not
+                      need to choose
+                      perfectly.
                     </p>
 
                     <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {serviceOptions.map((option) => (
-                        <ChoiceCard
-                          key={option.value}
-                          selected={form.service === option.value}
-                          onClick={() =>
-                            updateField("service", option.value)
-                          }
-                          title={option.title}
-                          description={option.description}
-                          icon={option.icon}
-                        />
-                      ))}
+                      {serviceOptions.map(
+                        (option) => (
+                          <div
+                            key={
+                              option.value
+                            }
+                            className={
+                              option.value ===
+                              "Not sure yet"
+                                ? "sm:col-span-2"
+                                : ""
+                            }
+                          >
+                            <ChoiceCard
+                              selected={
+                                form.service ===
+                                option.value
+                              }
+                              onClick={() =>
+                                selectService(
+                                  option.value
+                                )
+                              }
+                              title={
+                                option.title
+                              }
+                              description={
+                                option.description
+                              }
+                              iconName={
+                                option.iconName
+                              }
+                            />
+                          </div>
+                        )
+                      )}
                     </div>
 
-                    {form.service === "Not sure yet" && (
+                    {form.service ===
+                      "Not sure yet" && (
                       <div className="mt-6 rounded-2xl border border-olive/15 bg-cream/40 p-5">
                         <p className="text-sm font-medium text-charcoal">
-                          Is the space mainly a home or workspace?
+                          Is this mainly
+                          for a home or a
+                          workspace?
                         </p>
 
-                        <div className="grid grid-cols-2 gap-3 mt-3">
-                          {["Home", "Office / workspace"].map(
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                          {[
+                            "Home",
+                            "Office / workspace",
+                          ].map(
                             (option) => (
-                              <button
-                                key={option}
-                                type="button"
+                              <SimpleChoice
+                                key={
+                                  option
+                                }
+                                selected={
+                                  form.unsureSpaceType ===
+                                  option
+                                }
                                 onClick={() =>
-                                  updateField(
-                                    "unsureSpaceType",
+                                  selectUnsureSpaceType(
                                     option
                                   )
                                 }
-                                className={`rounded-xl border px-4 py-3 text-sm transition ${
-                                  form.unsureSpaceType === option
-                                    ? "border-olive bg-olive/10 text-charcoal"
-                                    : "border-olive/15 text-charcoal/70 hover:border-olive/40"
-                                }`}
                               >
                                 {option}
-                              </button>
+                              </SimpleChoice>
                             )
                           )}
                         </div>
@@ -617,28 +1305,39 @@ export default function Contact() {
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      Where is the space?
+                      Where is the
+                      space?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
-                      A postcode or neighbourhood is enough for the
-                      initial inquiry. Please don&apos;t enter a full
-                      private address yet.
+                    <p className="mt-2 text-sm text-charcoal/60 leading-relaxed">
+                      A postcode or
+                      neighbourhood is
+                      enough. Please
+                      don&apos;t enter
+                      your full private
+                      address yet.
                     </p>
 
                     <label
                       htmlFor="area"
                       className="block text-sm font-medium text-charcoal mt-7 mb-2"
                     >
-                      Berlin postcode or neighbourhood
+                      Berlin postcode or
+                      neighbourhood
                     </label>
 
                     <input
                       id="area"
                       type="text"
                       value={form.area}
-                      onChange={(event) =>
-                        updateField("area", event.target.value)
+                      onChange={(
+                        event
+                      ) =>
+                        updateField(
+                          "area",
+                          event.target
+                            .value
+                        )
                       }
                       placeholder="e.g. 12043 Neukölln"
                       autoComplete="postal-code"
@@ -646,9 +1345,12 @@ export default function Contact() {
                     />
 
                     <p className="mt-3 text-xs text-charcoal/50 leading-relaxed">
-                      Ligpit currently serves Berlin. Travel or unusual
-                      access requirements, if applicable, are reviewed
-                      before the booking is confirmed.
+                      Location and travel
+                      practicality are
+                      reviewed before
+                      availability and
+                      the estimate are
+                      confirmed.
                     </p>
                   </section>
                 )}
@@ -661,30 +1363,35 @@ export default function Contact() {
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      Approximately how large is the space?
+                      Approximately how
+                      large is it?
                     </h2>
 
                     <p className="mt-2 text-sm text-charcoal/60">
-                      A rough estimate is completely fine.
+                      A rough estimate
+                      is completely fine.
                     </p>
 
                     <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {sizeOptions.map((option) => (
-                        <button
-                          key={option}
-                          type="button"
-                          onClick={() =>
-                            updateField("sizeRange", option)
-                          }
-                          className={`rounded-xl border px-4 py-4 text-left text-sm transition ${
-                            form.sizeRange === option
-                              ? "border-olive bg-olive/10 ring-2 ring-olive/10 text-charcoal"
-                              : "border-olive/15 text-charcoal/75 hover:border-olive/40"
-                          }`}
-                        >
-                          {option}
-                        </button>
-                      ))}
+                      {sizeOptions.map(
+                        (option) => (
+                          <SimpleChoice
+                            key={option}
+                            selected={
+                              form.sizeRange ===
+                              option
+                            }
+                            onClick={() =>
+                              updateField(
+                                "sizeRange",
+                                option
+                              )
+                            }
+                          >
+                            {option}
+                          </SimpleChoice>
+                        )
+                      )}
                     </div>
                   </section>
                 )}
@@ -693,61 +1400,128 @@ export default function Contact() {
                 {step === 4 && (
                   <section>
                     <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                      Current condition
+                    </p>
+
+                    <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                      How would you
+                      describe the space
+                      right now?
+                    </h2>
+
+                    <p className="mt-2 text-sm text-charcoal/60">
+                      No judgment — this
+                      simply helps
+                      estimate the time
+                      realistically
+                      needed.
+                    </p>
+
+                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {conditionOptions.map(
+                        (option) => (
+                          <ChoiceCard
+                            key={
+                              option.value
+                            }
+                            selected={
+                              form.currentCondition ===
+                              option.value
+                            }
+                            onClick={() => {
+                              updateField(
+                                "currentCondition",
+                                option.value
+                              );
+
+                              setForm(
+                                (
+                                  current
+                                ) => ({
+                                  ...current,
+                                  frequency:
+                                    "",
+                                })
+                              );
+                            }}
+                            title={
+                              option.title
+                            }
+                            description={
+                              option.description
+                            }
+                          />
+                        )
+                      )}
+                    </div>
+                  </section>
+                )}
+
+                {/* STEP 5 */}
+                {step === 5 && (
+                  <section>
+                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
                       Priorities
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      What would make the biggest difference?
+                      What matters most
+                      right now?
                     </h2>
 
                     <p className="mt-2 text-sm text-charcoal/60">
-                      Choose up to 3 priorities.
+                      Choose up to 3
+                      priorities.
                     </p>
 
                     <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {priorityOptions.map((option) => {
-                        const selected =
-                          form.mainPriorities.includes(option);
+                      {priorities.map(
+                        (option) => {
+                          const selected =
+                            form.mainPriorities.includes(
+                              option
+                            );
 
-                        const reachedLimit =
-                          form.mainPriorities.length >= 3 &&
-                          !selected;
+                          const reachedLimit =
+                            form
+                              .mainPriorities
+                              .length >= 3 &&
+                            !selected;
 
-                        return (
-                          <button
-                            key={option}
-                            type="button"
-                            disabled={reachedLimit}
-                            onClick={() =>
-                              toggleArrayField(
-                                "mainPriorities",
-                                option,
-                                3
-                              )
-                            }
-                            className={`rounded-xl border px-4 py-3.5 text-left text-sm transition ${
-                              selected
-                                ? "border-olive bg-olive/10 text-charcoal"
-                                : reachedLimit
-                                ? "border-olive/10 text-charcoal/30 cursor-not-allowed"
-                                : "border-olive/15 text-charcoal/75 hover:border-olive/40"
-                            }`}
-                          >
-                            <span className="flex items-center justify-between gap-3">
-                              <span>{option}</span>
+                          return (
+                            <SimpleChoice
+                              key={
+                                option
+                              }
+                              selected={
+                                selected
+                              }
+                              disabled={
+                                reachedLimit
+                              }
+                              onClick={() => {
+                                toggleArrayField(
+                                  "mainPriorities",
+                                  option,
+                                  3
+                                );
 
-                              {selected && (
-                                <span
-                                  className="text-olive"
-                                  aria-hidden="true"
-                                >
-                                  ✓
-                                </span>
-                              )}
-                            </span>
-                          </button>
-                        );
-                      })}
+                                setForm(
+                                  (
+                                    current
+                                  ) => ({
+                                    ...current,
+                                    frequency:
+                                      "",
+                                  })
+                                );
+                              }}
+                            >
+                              {option}
+                            </SimpleChoice>
+                          );
+                        }
+                      )}
                     </div>
 
                     {form.mainPriorities.includes(
@@ -758,17 +1532,24 @@ export default function Contact() {
                           htmlFor="priorityOther"
                           className="block text-sm font-medium text-charcoal mb-2"
                         >
-                          Tell me briefly what matters most
+                          Tell Ligpit
+                          briefly what
+                          matters most
                         </label>
 
                         <textarea
                           id="priorityOther"
                           rows={3}
-                          value={form.priorityOther}
-                          onChange={(event) =>
+                          value={
+                            form.priorityOther
+                          }
+                          onChange={(
+                            event
+                          ) =>
                             updateField(
                               "priorityOther",
-                              event.target.value
+                              event.target
+                                .value
                             )
                           }
                           placeholder="e.g. hallway, storage area, specific room..."
@@ -778,101 +1559,127 @@ export default function Contact() {
                     )}
 
                     <p className="mt-4 text-xs text-charcoal/50">
-                      {form.mainPriorities.length}/3 selected
+                      {
+                        form.mainPriorities
+                          .length
+                      }
+                      /3 selected
                     </p>
                   </section>
                 )}
 
-                {/* STEP 5 */}
-                {step === 5 && (
+                {/* STEP 6 */}
+                {step === 6 && (
+                  <section>
+                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                      Frequency
+                    </p>
+
+                    <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                      How often would
+                      you like support?
+                    </h2>
+
+                    {suggestedService ===
+                      "Ligpit First Reset Clean" && (
+                      <p className="mt-2 text-sm text-charcoal/60 leading-relaxed">
+                        Based on the
+                        service, condition,
+                        or priorities you
+                        selected, a First
+                        Reset may be the
+                        better starting
+                        point.
+                      </p>
+                    )}
+
+                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {frequencyOptions.map(
+                        (option) => (
+                          <SimpleChoice
+                            key={option}
+                            selected={
+                              form.frequency ===
+                              option
+                            }
+                            onClick={() =>
+                              updateField(
+                                "frequency",
+                                option
+                              )
+                            }
+                          >
+                            {option}
+                          </SimpleChoice>
+                        )
+                      )}
+                    </div>
+                  </section>
+                )}
+
+                {/* STEP 7 */}
+                {step === 7 && (
                   <section>
                     <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
                       Timing
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      When would you like support?
+                      Do you already
+                      have a preferred
+                      date?
                     </h2>
 
-                    <div className="mt-6">
-                      <label
-                        htmlFor="frequency"
-                        className="block text-sm font-medium text-charcoal mb-2"
-                      >
-                        How often are you looking for cleaning?
-                      </label>
-
-                      <select
-                        id="frequency"
-                        value={form.frequency}
-                        onChange={(event) =>
-                          updateField(
-                            "frequency",
-                            event.target.value
-                          )
-                        }
-                        className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
-                      >
-                        <option value="">Choose one</option>
-
-                        {frequencyOptions.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="mt-6">
-                      <p className="block text-sm font-medium text-charcoal mb-3">
-                        Do you already have a preferred date?
-                      </p>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {[
-                          "Preferred date",
-                          "I'm flexible",
-                        ].map((option) => (
-                          <button
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+                      {[
+                        "Preferred date",
+                        "I'm flexible",
+                      ].map(
+                        (option) => (
+                          <SimpleChoice
                             key={option}
-                            type="button"
+                            selected={
+                              form.schedulePreference ===
+                              option
+                            }
                             onClick={() =>
-                              updateField(
-                                "schedulePreference",
+                              selectSchedulePreference(
                                 option
                               )
                             }
-                            className={`rounded-xl border px-4 py-3 text-sm transition ${
-                              form.schedulePreference === option
-                                ? "border-olive bg-olive/10 text-charcoal"
-                                : "border-olive/15 text-charcoal/70 hover:border-olive/40"
-                            }`}
                           >
                             {option}
-                          </button>
-                        ))}
-                      </div>
+                          </SimpleChoice>
+                        )
+                      )}
                     </div>
 
                     {form.schedulePreference ===
                       "Preferred date" && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                         <div>
                           <label
                             htmlFor="preferredCleaningDate"
                             className="block text-sm font-medium text-charcoal mb-2"
                           >
-                            Preferred date
+                            Preferred
+                            date
                           </label>
 
                           <input
                             id="preferredCleaningDate"
                             type="date"
-                            value={form.preferredCleaningDate}
-                            onChange={(event) =>
+                            value={
+                              form.preferredCleaningDate
+                            }
+                            onChange={(
+                              event
+                            ) =>
                               updateField(
                                 "preferredCleaningDate",
-                                event.target.value
+                                event
+                                  .target
+                                  .value
                               )
                             }
                             className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
@@ -884,17 +1691,27 @@ export default function Contact() {
                             htmlFor="preferredCleaningTime"
                             className="block text-sm font-medium text-charcoal mb-2"
                           >
-                            Preferred start time
+                            Preferred
+                            start time{" "}
+                            <span className="font-normal text-charcoal/40">
+                              optional
+                            </span>
                           </label>
 
                           <input
                             id="preferredCleaningTime"
                             type="time"
-                            value={form.preferredCleaningTime}
-                            onChange={(event) =>
+                            value={
+                              form.preferredCleaningTime
+                            }
+                            onChange={(
+                              event
+                            ) =>
                               updateField(
                                 "preferredCleaningTime",
-                                event.target.value
+                                event
+                                  .target
+                                  .value
                               )
                             }
                             className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
@@ -917,11 +1734,16 @@ export default function Contact() {
                       <input
                         id="cleaningTimingNotes"
                         type="text"
-                        value={form.cleaningTimingNotes}
-                        onChange={(event) =>
+                        value={
+                          form.cleaningTimingNotes
+                        }
+                        onChange={(
+                          event
+                        ) =>
                           updateField(
                             "cleaningTimingNotes",
-                            event.target.value
+                            event.target
+                              .value
                           )
                         }
                         placeholder="e.g. weekday mornings, after 18:00, next week"
@@ -931,70 +1753,183 @@ export default function Contact() {
                   </section>
                 )}
 
-                {/* STEP 6 */}
-                {step === 6 && (
+                {/* STEP 8 */}
+                {step === 8 && (
                   <section>
                     <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
-                      Practical details
+                      Access &amp;
+                      supplies
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      Anything I should plan for?
+                      Anything Ligpit
+                      should plan for?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
-                      Select anything that applies. You can also skip
-                      this step if there is nothing unusual.
+                    <p className="mt-2 text-sm text-charcoal/60 leading-relaxed">
+                      These details help
+                      avoid unnecessary
+                      follow-up and make
+                      the estimate more
+                      realistic.
                     </p>
 
-                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {(isOffice
-                        ? officePracticalOptions
-                        : homePracticalOptions
-                      ).map((option) => {
-                        const selected =
-                          form.practicalConsiderations.includes(
-                            option
-                          );
+                    {!isOffice && (
+                      <div className="mt-6">
+                        <p className="text-sm font-medium text-charcoal mb-3">
+                          What type of
+                          home is it?
+                        </p>
 
-                        return (
-                          <button
-                            key={option}
-                            type="button"
-                            onClick={() =>
-                              toggleArrayField(
-                                "practicalConsiderations",
-                                option
-                              )
-                            }
-                            className={`rounded-xl border px-4 py-3.5 text-left text-sm transition ${
-                              selected
-                                ? "border-olive bg-olive/10 text-charcoal"
-                                : "border-olive/15 text-charcoal/75 hover:border-olive/40"
-                            }`}
-                          >
-                            <span className="flex items-center justify-between gap-3">
-                              <span>{option}</span>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          {propertyTypeOptions.map(
+                            (option) => (
+                              <SimpleChoice
+                                key={
+                                  option
+                                }
+                                selected={
+                                  form.propertyType ===
+                                  option
+                                }
+                                onClick={() =>
+                                  selectPropertyType(
+                                    option
+                                  )
+                                }
+                              >
+                                {option}
+                              </SimpleChoice>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    )}
 
-                              {selected && (
-                                <span className="text-olive">
-                                  ✓
-                                </span>
-                              )}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                    {!isOffice &&
+                      form.propertyType ===
+                        "Apartment" && (
+                        <div className="mt-5 rounded-2xl border border-olive/15 bg-cream/35 p-5">
+                          <p className="text-sm font-medium text-charcoal">
+                            Apartment
+                            access
+                          </p>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                            <div>
+                              <label
+                                htmlFor="floorLevel"
+                                className="block text-xs text-charcoal/55 mb-2"
+                              >
+                                Floor
+                                level
+                              </label>
+
+                              <select
+                                id="floorLevel"
+                                value={
+                                  form.floorLevel
+                                }
+                                onChange={(
+                                  event
+                                ) =>
+                                  updateField(
+                                    "floorLevel",
+                                    event
+                                      .target
+                                      .value
+                                  )
+                                }
+                                className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                              >
+                                <option value="">
+                                  Select
+                                </option>
+
+                                {floorOptions.map(
+                                  (
+                                    option
+                                  ) => (
+                                    <option
+                                      key={
+                                        option
+                                      }
+                                      value={
+                                        option
+                                      }
+                                    >
+                                      {
+                                        option
+                                      }
+                                    </option>
+                                  )
+                                )}
+                              </select>
+                            </div>
+
+                            <div>
+                              <label
+                                htmlFor="elevator"
+                                className="block text-xs text-charcoal/55 mb-2"
+                              >
+                                Elevator
+                              </label>
+
+                              <select
+                                id="elevator"
+                                value={
+                                  form.elevator
+                                }
+                                onChange={(
+                                  event
+                                ) =>
+                                  updateField(
+                                    "elevator",
+                                    event
+                                      .target
+                                      .value
+                                  )
+                                }
+                                className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                              >
+                                <option value="">
+                                  Select
+                                </option>
+
+                                {elevatorOptions.map(
+                                  (
+                                    option
+                                  ) => (
+                                    <option
+                                      key={
+                                        option
+                                      }
+                                      value={
+                                        option
+                                      }
+                                    >
+                                      {
+                                        option
+                                      }
+                                    </option>
+                                  )
+                                )}
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      )}
 
                     {isOffice && (
-                      <div className="mt-6 rounded-2xl border border-olive/15 bg-cream/30 p-5">
+                      <div className="mt-6 rounded-2xl border border-olive/15 bg-cream/35 p-5">
                         <div>
                           <label
                             htmlFor="companyName"
                             className="block text-sm font-medium text-charcoal mb-2"
                           >
-                            Company or workspace name{" "}
+                            Company or
+                            workspace
+                            name{" "}
                             <span className="font-normal text-charcoal/40">
                               optional
                             </span>
@@ -1003,11 +1938,17 @@ export default function Contact() {
                           <input
                             id="companyName"
                             type="text"
-                            value={form.companyName}
-                            onChange={(event) =>
+                            value={
+                              form.companyName
+                            }
+                            onChange={(
+                              event
+                            ) =>
                               updateField(
                                 "companyName",
-                                event.target.value
+                                event
+                                  .target
+                                  .value
                               )
                             }
                             className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
@@ -1019,46 +1960,252 @@ export default function Contact() {
                             htmlFor="officeTiming"
                             className="block text-sm font-medium text-charcoal mb-2"
                           >
-                            Preferred office cleaning period
+                            Preferred
+                            office
+                            cleaning
+                            period{" "}
+                            <span className="font-normal text-charcoal/40">
+                              optional
+                            </span>
                           </label>
 
                           <select
                             id="officeTiming"
-                            value={form.officeTiming}
-                            onChange={(event) =>
+                            value={
+                              form.officeTiming
+                            }
+                            onChange={(
+                              event
+                            ) =>
                               updateField(
                                 "officeTiming",
-                                event.target.value
+                                event
+                                  .target
+                                  .value
                               )
                             }
                             className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                           >
                             <option value="">
-                              No preference yet
+                              No
+                              preference
+                              yet
                             </option>
+
                             <option>
-                              Before office hours
+                              Before
+                              office
+                              hours
                             </option>
+
                             <option>
-                              After office hours
+                              After
+                              office
+                              hours
                             </option>
+
                             <option>
-                              During office hours
+                              During
+                              office
+                              hours
                             </option>
+
                             <option>
-                              Flexible / to be discussed
+                              Flexible /
+                              to be
+                              discussed
                             </option>
                           </select>
                         </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                          <div>
+                            <label
+                              htmlFor="officeFloorLevel"
+                              className="block text-xs text-charcoal/55 mb-2"
+                            >
+                              Floor
+                              level{" "}
+                              <span className="text-charcoal/35">
+                                optional
+                              </span>
+                            </label>
+
+                            <select
+                              id="officeFloorLevel"
+                              value={
+                                form.floorLevel
+                              }
+                              onChange={(
+                                event
+                              ) =>
+                                updateField(
+                                  "floorLevel",
+                                  event
+                                    .target
+                                    .value
+                                )
+                              }
+                              className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                            >
+                              <option value="">
+                                Select if
+                                relevant
+                              </option>
+
+                              {floorOptions.map(
+                                (
+                                  option
+                                ) => (
+                                  <option
+                                    key={
+                                      option
+                                    }
+                                    value={
+                                      option
+                                    }
+                                  >
+                                    {
+                                      option
+                                    }
+                                  </option>
+                                )
+                              )}
+                            </select>
+                          </div>
+
+                          <div>
+                            <label
+                              htmlFor="officeElevator"
+                              className="block text-xs text-charcoal/55 mb-2"
+                            >
+                              Elevator{" "}
+                              <span className="text-charcoal/35">
+                                optional
+                              </span>
+                            </label>
+
+                            <select
+                              id="officeElevator"
+                              value={
+                                form.elevator
+                              }
+                              onChange={(
+                                event
+                              ) =>
+                                updateField(
+                                  "elevator",
+                                  event
+                                    .target
+                                    .value
+                                )
+                              }
+                              className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                            >
+                              <option value="">
+                                Select if
+                                relevant
+                              </option>
+
+                              {elevatorOptions.map(
+                                (
+                                  option
+                                ) => (
+                                  <option
+                                    key={
+                                      option
+                                    }
+                                    value={
+                                      option
+                                    }
+                                  >
+                                    {
+                                      option
+                                    }
+                                  </option>
+                                )
+                              )}
+                            </select>
+                          </div>
+                        </div>
                       </div>
                     )}
+
+                    <div className="mt-6">
+                      <p className="text-sm font-medium text-charcoal mb-3">
+                        Are cleaning
+                        products and
+                        equipment
+                        available at the
+                        space?
+                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {suppliesOptions.map(
+                          (option) => (
+                            <SimpleChoice
+                              key={
+                                option
+                              }
+                              selected={
+                                form.suppliesAvailable ===
+                                option
+                              }
+                              onClick={() =>
+                                updateField(
+                                  "suppliesAvailable",
+                                  option
+                                )
+                              }
+                            >
+                              {option}
+                            </SimpleChoice>
+                          )
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-6">
+                      <p className="text-sm font-medium text-charcoal mb-3">
+                        Anything else
+                        relevant?{" "}
+                        <span className="font-normal text-charcoal/40">
+                          optional
+                        </span>
+                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {practicalOptions.map(
+                          (option) => (
+                            <SimpleChoice
+                              key={
+                                option
+                              }
+                              selected={form.practicalConsiderations.includes(
+                                option
+                              )}
+                              onClick={() =>
+                                toggleArrayField(
+                                  "practicalConsiderations",
+                                  option
+                                )
+                              }
+                            >
+                              {option}
+                            </SimpleChoice>
+                          )
+                        )}
+                      </div>
+                    </div>
 
                     <div className="mt-5">
                       <label
                         htmlFor="practicalNotes"
                         className="block text-sm font-medium text-charcoal mb-2"
                       >
-                        Anything else about access or the space?{" "}
+                        Anything else
+                        about access or
+                        the space?{" "}
                         <span className="font-normal text-charcoal/40">
                           optional
                         </span>
@@ -1067,115 +2214,56 @@ export default function Contact() {
                       <textarea
                         id="practicalNotes"
                         rows={3}
-                        value={form.practicalNotes}
-                        onChange={(event) =>
+                        value={
+                          form.practicalNotes
+                        }
+                        onChange={(
+                          event
+                        ) =>
                           updateField(
                             "practicalNotes",
-                            event.target.value
+                            event.target
+                              .value
                           )
                         }
-                        placeholder="e.g. shoes off, call on arrival, quiet hours..."
+                        placeholder="e.g. call on arrival, quiet hours, special building access..."
                         className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       />
 
-                      <p className="mt-2 text-xs text-charcoal/45">
-                        Please don&apos;t enter door codes, key
-                        locations, alarm information, or other sensitive
-                        security details here.
+                      <p className="mt-2 text-xs text-charcoal/45 leading-relaxed">
+                        Please
+                        don&apos;t enter
+                        door codes, key
+                        locations, alarm
+                        information, or
+                        other sensitive
+                        security details
+                        here.
                       </p>
                     </div>
                   </section>
                 )}
 
-                {/* STEP 7 */}
-                {step === 7 && (
+                {/* STEP 9 */}
+                {step === 9 && (
                   <section>
                     <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
-                      Almost done
+                      Contact
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      Where should I reply?
+                      How should Ligpit
+                      reply?
                     </h2>
 
                     <p className="mt-2 text-sm text-charcoal/60">
-                      I&apos;ll personally review your request before
-                      confirming availability or pricing.
+                      Only the contact
+                      detail needed for
+                      your preferred
+                      method is required.
                     </p>
 
-                    {/* Suggested service */}
-                    <div className="mt-6 rounded-2xl border border-olive/20 bg-cream/50 p-5">
-                      <p className="text-xs uppercase tracking-wide text-olive font-medium">
-                        Suggested starting point
-                      </p>
-
-                      <p className="mt-1 font-serif text-xl text-charcoal">
-                        {suggestedService}
-                      </p>
-
-                      <p className="mt-2 text-xs text-charcoal/55 leading-relaxed">
-                        This is an initial guide based on your answers.
-                        Final scope, timing, and estimate will be
-                        confirmed after review.
-                      </p>
-                    </div>
-
-                    {/* Inquiry summary */}
-                    <div className="mt-5 rounded-2xl border border-olive/10 p-5">
-                      <p className="text-sm font-medium text-charcoal mb-4">
-                        Your inquiry
-                      </p>
-
-                      <dl className="space-y-3 text-sm">
-                        <div className="flex justify-between gap-5">
-                          <dt className="text-charcoal/50">
-                            Space
-                          </dt>
-                          <dd className="text-charcoal text-right">
-                            {getSpaceType()}
-                          </dd>
-                        </div>
-
-                        <div className="flex justify-between gap-5">
-                          <dt className="text-charcoal/50">
-                            Area
-                          </dt>
-                          <dd className="text-charcoal text-right">
-                            {form.area}
-                          </dd>
-                        </div>
-
-                        <div className="flex justify-between gap-5">
-                          <dt className="text-charcoal/50">
-                            Size
-                          </dt>
-                          <dd className="text-charcoal text-right">
-                            {form.sizeRange}
-                          </dd>
-                        </div>
-
-                        <div className="flex justify-between gap-5">
-                          <dt className="text-charcoal/50">
-                            Frequency
-                          </dt>
-                          <dd className="text-charcoal text-right">
-                            {form.frequency}
-                          </dd>
-                        </div>
-
-                        <div className="pt-2 border-t border-olive/10">
-                          <dt className="text-charcoal/50 mb-1">
-                            Priorities
-                          </dt>
-                          <dd className="text-charcoal">
-                            {form.mainPriorities.join(", ")}
-                          </dd>
-                        </div>
-                      </dl>
-                    </div>
-
-                    {/* Contact details */}
-                    <div className="mt-7">
+                    <div className="mt-6">
                       <label
                         htmlFor="name"
                         className="block text-sm font-medium text-charcoal mb-2"
@@ -1188,8 +2276,14 @@ export default function Contact() {
                         type="text"
                         autoComplete="name"
                         value={form.name}
-                        onChange={(event) =>
-                          updateField("name", event.target.value)
+                        onChange={(
+                          event
+                        ) =>
+                          updateField(
+                            "name",
+                            event.target
+                              .value
+                          )
                         }
                         className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       />
@@ -1197,7 +2291,8 @@ export default function Contact() {
 
                     <div className="mt-5">
                       <p className="block text-sm font-medium text-charcoal mb-3">
-                        How would you prefer I reply?
+                        Preferred reply
+                        method
                       </p>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1205,29 +2300,32 @@ export default function Contact() {
                           "WhatsApp",
                           "Email",
                           "Either is fine",
-                        ].map((option) => (
-                          <button
-                            key={option}
-                            type="button"
-                            onClick={() =>
-                              updateField(
-                                "preferredContactMethod",
+                        ].map(
+                          (option) => (
+                            <SimpleChoice
+                              key={
                                 option
-                              )
-                            }
-                            className={`rounded-xl border px-4 py-3 text-sm transition ${
-                              form.preferredContactMethod === option
-                                ? "border-olive bg-olive/10 text-charcoal"
-                                : "border-olive/15 text-charcoal/70 hover:border-olive/40"
-                            }`}
-                          >
-                            {option}
-                          </button>
-                        ))}
+                              }
+                              selected={
+                                form.preferredContactMethod ===
+                                option
+                              }
+                              onClick={() =>
+                                updateField(
+                                  "preferredContactMethod",
+                                  option
+                                )
+                              }
+                            >
+                              {option}
+                            </SimpleChoice>
+                          )
+                        )}
                       </div>
                     </div>
 
-                    {(form.preferredContactMethod === "WhatsApp" ||
+                    {(form.preferredContactMethod ===
+                      "WhatsApp" ||
                       form.preferredContactMethod ===
                         "Either is fine") && (
                       <div className="mt-5">
@@ -1235,12 +2333,16 @@ export default function Contact() {
                           htmlFor="phone"
                           className="block text-sm font-medium text-charcoal mb-2"
                         >
-                          WhatsApp number
+                          WhatsApp
+                          number
                           {form.preferredContactMethod ===
                             "Either is fine" && (
                             <span className="font-normal text-charcoal/40">
                               {" "}
-                              optional if email is provided
+                              optional
+                              if email
+                              is
+                              provided
                             </span>
                           )}
                         </label>
@@ -1249,11 +2351,16 @@ export default function Contact() {
                           id="phone"
                           type="tel"
                           autoComplete="tel"
-                          value={form.phone}
-                          onChange={(event) =>
+                          value={
+                            form.phone
+                          }
+                          onChange={(
+                            event
+                          ) =>
                             updateField(
                               "phone",
-                              event.target.value
+                              event.target
+                                .value
                             )
                           }
                           placeholder="+49..."
@@ -1262,7 +2369,8 @@ export default function Contact() {
                       </div>
                     )}
 
-                    {(form.preferredContactMethod === "Email" ||
+                    {(form.preferredContactMethod ===
+                      "Email" ||
                       form.preferredContactMethod ===
                         "Either is fine") && (
                       <div className="mt-5">
@@ -1270,12 +2378,17 @@ export default function Contact() {
                           htmlFor="email"
                           className="block text-sm font-medium text-charcoal mb-2"
                         >
-                          Email address
+                          Email
+                          address
                           {form.preferredContactMethod ===
                             "Either is fine" && (
                             <span className="font-normal text-charcoal/40">
                               {" "}
-                              optional if WhatsApp is provided
+                              optional
+                              if
+                              WhatsApp
+                              is
+                              provided
                             </span>
                           )}
                         </label>
@@ -1284,115 +2397,246 @@ export default function Contact() {
                           id="email"
                           type="email"
                           autoComplete="email"
-                          value={form.email}
-                          onChange={(event) =>
+                          value={
+                            form.email
+                          }
+                          onChange={(
+                            event
+                          ) =>
                             updateField(
                               "email",
-                              event.target.value
+                              event.target
+                                .value
                             )
                           }
                           className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                         />
                       </div>
                     )}
+                  </section>
+                )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-                      <div>
-                        <label
-                          htmlFor="invoiceRequired"
-                          className="block text-sm font-medium text-charcoal mb-2"
-                        >
-                          Will you need an invoice?
-                        </label>
+                {/* STEP 10 */}
+                {step === 10 && (
+                  <section>
+                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                      Review
+                    </p>
 
-                        <select
-                          id="invoiceRequired"
-                          value={form.invoiceRequired}
-                          onChange={(event) =>
-                            updateField(
-                              "invoiceRequired",
-                              event.target.value
-                            )
-                          }
-                          className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
-                        >
-                          <option>No</option>
-                          <option>Yes</option>
-                          <option>Not sure yet</option>
-                        </select>
-                      </div>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                      Check your request
+                    </h2>
 
-                      <div>
-                        <label
-                          htmlFor="leadSource"
-                          className="block text-sm font-medium text-charcoal mb-2"
-                        >
-                          How did you find Ligpit?{" "}
-                          <span className="font-normal text-charcoal/40">
-                            optional
-                          </span>
-                        </label>
+                    <p className="mt-2 text-sm text-charcoal/60">
+                      Nothing is booked
+                      yet. Ligpit will
+                      review this before
+                      confirming
+                      availability or an
+                      estimate.
+                    </p>
 
-                        <select
-                          id="leadSource"
-                          value={form.leadSource}
-                          onChange={(event) =>
-                            updateField(
-                              "leadSource",
-                              event.target.value
-                            )
-                          }
-                          className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
-                        >
-                          <option value="">
-                            Choose one
-                          </option>
+                    {/* SUGGESTION */}
+                    <div className="mt-6 rounded-2xl border border-olive/20 bg-cream/50 p-5">
+                      <p className="text-xs uppercase tracking-[0.14em] text-olive font-medium">
+                        Suggested
+                        starting point
+                      </p>
 
-                          {sourceOptions.map((option) => (
-                            <option
-                              key={option}
-                              value={option}
-                            >
-                              {option}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                      <p className="mt-1 font-serif text-xl text-charcoal">
+                        {suggestedService}
+                      </p>
+
+                      {form.service !==
+                        "Not sure yet" &&
+                        suggestedService !==
+                          form.service && (
+                          <p className="mt-2 text-sm text-charcoal/65 leading-relaxed">
+                            You initially
+                            selected{" "}
+                            <strong>
+                              {
+                                form.service
+                              }
+                            </strong>
+                            . Based on
+                            the condition
+                            and
+                            priorities
+                            you shared,
+                            Ligpit may
+                            recommend{" "}
+                            <strong>
+                              {
+                                suggestedService
+                              }
+                            </strong>{" "}
+                            as the
+                            better
+                            starting
+                            point.
+                          </p>
+                        )}
+
+                      <p className="mt-2 text-xs text-charcoal/55 leading-relaxed">
+                        This is an
+                        initial guide
+                        based on your
+                        answers. Final
+                        scope, timing,
+                        and estimate are
+                        confirmed after
+                        review.
+                      </p>
                     </div>
 
-                    {form.leadSource === "Referral" && (
-                      <div className="mt-4">
-                        <label
-                          htmlFor="referredBy"
-                          className="block text-sm font-medium text-charcoal mb-2"
-                        >
-                          Who referred you?{" "}
-                          <span className="font-normal text-charcoal/40">
-                            optional
-                          </span>
-                        </label>
+                    {/* SUMMARY */}
+                    <div className="mt-5 rounded-2xl border border-olive/15 p-5">
+                      <p className="text-sm font-medium text-charcoal mb-2">
+                        Your inquiry
+                      </p>
 
-                        <input
-                          id="referredBy"
-                          type="text"
-                          value={form.referredBy}
-                          onChange={(event) =>
-                            updateField(
-                              "referredBy",
-                              event.target.value
-                            )
+                      <dl className="text-sm">
+                        <SummaryRow label="Selected">
+                          {form.service ===
+                          "Not sure yet"
+                            ? "Not sure yet"
+                            : form.service}
+                        </SummaryRow>
+
+                        <SummaryRow label="Space">
+                          {getSpaceType()}
+                        </SummaryRow>
+
+                        <SummaryRow label="Area">
+                          {form.area}
+                        </SummaryRow>
+
+                        <SummaryRow label="Size">
+                          {
+                            form.sizeRange
                           }
-                          className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
-                        />
-                      </div>
-                    )}
+                        </SummaryRow>
 
+                        <SummaryRow label="Condition">
+                          {
+                            form.currentCondition
+                          }
+                        </SummaryRow>
+
+                        <SummaryRow label="Priorities">
+                          {form.mainPriorities.join(
+                            ", "
+                          )}
+                        </SummaryRow>
+
+                        <SummaryRow label="Frequency">
+                          {
+                            form.frequency
+                          }
+                        </SummaryRow>
+
+                        <SummaryRow label="Timing">
+                          {getTimingSummary()}
+                        </SummaryRow>
+
+                        <SummaryRow label="Access">
+                          {getAccessSummary()}
+                        </SummaryRow>
+
+                        <SummaryRow label="Supplies">
+                          {
+                            form.suppliesAvailable
+                          }
+                        </SummaryRow>
+
+                        <SummaryRow label="Reply by">
+                          {
+                            form.preferredContactMethod
+                          }
+                        </SummaryRow>
+                      </dl>
+                    </div>
+
+                    {/* INVOICE */}
+                    <div className="mt-6">
+                      <label
+                        htmlFor="invoiceRequired"
+                        className="block text-sm font-medium text-charcoal mb-2"
+                      >
+                        Will you need an
+                        invoice?{" "}
+                        <span className="font-normal text-charcoal/40">
+                          optional
+                        </span>
+                      </label>
+
+                      <select
+                        id="invoiceRequired"
+                        value={
+                          form.invoiceRequired
+                        }
+                        onChange={(
+                          event
+                        ) =>
+                          updateField(
+                            "invoiceRequired",
+                            event.target
+                              .value
+                          )
+                        }
+                        className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                      >
+                        <option value="">
+                          Choose if
+                          relevant
+                        </option>
+
+                        <option>
+                          Yes
+                        </option>
+
+                        <option>
+                          No
+                        </option>
+
+                        <option>
+                          Not sure yet
+                        </option>
+                      </select>
+
+                      <p className="mt-2 text-xs text-charcoal/50 leading-relaxed">
+                        Ligpit can issue
+                        invoices.
+                        Information
+                        about possible
+                        tax benefits for
+                        qualifying
+                        private
+                        household
+                        services is
+                        available on
+                        the{" "}
+                        <Link
+                          to="/pricing"
+                          className="text-olive font-medium hover:text-charcoal"
+                        >
+                          Pricing &amp;
+                          Estimates
+                        </Link>{" "}
+                        page.
+                      </p>
+                    </div>
+
+                    {/* EXTRA MESSAGE */}
                     <div className="mt-5">
                       <label
                         htmlFor="message"
                         className="block text-sm font-medium text-charcoal mb-2"
                       >
-                        Anything else you&apos;d like me to know?{" "}
+                        Anything else
+                        Ligpit should
+                        know?{" "}
                         <span className="font-normal text-charcoal/40">
                           optional
                         </span>
@@ -1401,44 +2645,160 @@ export default function Contact() {
                       <textarea
                         id="message"
                         rows={3}
-                        value={form.message}
-                        onChange={(event) =>
+                        value={
+                          form.message
+                        }
+                        onChange={(
+                          event
+                        ) =>
                           updateField(
                             "message",
-                            event.target.value
+                            event.target
+                              .value
                           )
                         }
+                        placeholder="Add anything that wasn't covered in the questions above."
                         className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       />
                     </div>
 
-                    <label className="flex items-start gap-3 mt-6 text-sm text-charcoal/75">
-                      <input
-                        type="checkbox"
-                        checked={form.contactConsent}
-                        onChange={(event) =>
+                    {/* LEAD SOURCE — intentionally secondary */}
+                    <div className="mt-5 max-w-md">
+                      <label
+                        htmlFor="leadSource"
+                        className="block text-xs font-medium text-charcoal/65 mb-2"
+                      >
+                        How did you find
+                        Ligpit?{" "}
+                        <span className="font-normal text-charcoal/40">
+                          optional
+                        </span>
+                      </label>
+
+                      <select
+                        id="leadSource"
+                        value={
+                          form.leadSource
+                        }
+                        onChange={(
+                          event
+                        ) =>
                           updateField(
-                            "contactConsent",
-                            event.target.checked
+                            "leadSource",
+                            event.target
+                              .value
                           )
                         }
-                        className="mt-1 accent-olive"
-                      />
+                        className="w-full rounded-xl border border-olive/20 bg-white px-4 py-2.5 text-sm text-charcoal/70 focus:outline-none focus:ring-2 focus:ring-olive/30"
+                      >
+                        <option value="">
+                          Choose one
+                        </option>
 
-                      <span>
-                        I agree that Ligpit may contact me about
-                        this inquiry.
-                      </span>
-                    </label>
+                        {sourceOptions.map(
+                          (option) => (
+                            <option
+                              key={
+                                option
+                              }
+                              value={
+                                option
+                              }
+                            >
+                              {option}
+                            </option>
+                          )
+                        )}
+                      </select>
+                    </div>
+
+                    {form.leadSource ===
+                      "Referral" && (
+                      <div className="mt-4 max-w-md">
+                        <label
+                          htmlFor="referredBy"
+                          className="block text-xs font-medium text-charcoal/65 mb-2"
+                        >
+                          Who referred
+                          you?{" "}
+                          <span className="font-normal text-charcoal/40">
+                            optional
+                          </span>
+                        </label>
+
+                        <input
+                          id="referredBy"
+                          type="text"
+                          value={
+                            form.referredBy
+                          }
+                          onChange={(
+                            event
+                          ) =>
+                            updateField(
+                              "referredBy",
+                              event.target
+                                .value
+                            )
+                          }
+                          className="w-full rounded-xl border border-olive/20 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                        />
+                      </div>
+                    )}
+
+                    {/* CONSENT */}
+                    <div
+                      ref={consentRef}
+                      className="mt-7 scroll-mt-28"
+                    >
+                      <label className="flex items-start gap-3 text-sm text-charcoal/75">
+                        <input
+                          type="checkbox"
+                          checked={
+                            form.contactConsent
+                          }
+                          onChange={(
+                            event
+                          ) =>
+                            updateField(
+                              "contactConsent",
+                              event
+                                .target
+                                .checked
+                            )
+                          }
+                          className="mt-1 accent-olive"
+                        />
+
+                        <span>
+                          I agree that
+                          Ligpit may
+                          contact me
+                          about this
+                          inquiry.
+                        </span>
+                      </label>
+
+                      {consentError && (
+                        <p
+                          role="alert"
+                          className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                        >
+                          {consentError}
+                        </p>
+                      )}
+                    </div>
                   </section>
                 )}
 
-                {/* Navigation */}
+                {/* NAVIGATION */}
                 <div className="mt-9 pt-6 border-t border-olive/10 flex items-center justify-between gap-3">
                   {step > 1 ? (
                     <button
                       type="button"
-                      onClick={previousStep}
+                      onClick={
+                        previousStep
+                      }
                       className="rounded-full border border-olive/25 px-5 py-2.5 text-sm font-medium text-charcoal/70 hover:border-olive hover:text-olive transition"
                     >
                       ← Back
@@ -1447,7 +2807,8 @@ export default function Contact() {
                     <span />
                   )}
 
-                  {step < TOTAL_STEPS ? (
+                  {step <
+                  TOTAL_STEPS ? (
                     <button
                       type="button"
                       onClick={nextStep}
@@ -1458,21 +2819,27 @@ export default function Contact() {
                   ) : (
                     <button
                       type="submit"
-                      disabled={submitting}
+                      disabled={
+                        submitting
+                      }
                       className="rounded-full bg-charcoal text-cream px-6 py-3 text-sm font-medium hover:bg-olive transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting
                         ? "Sending..."
-                        : "Request availability"}
+                        : "Send inquiry"}
                     </button>
                   )}
                 </div>
               </div>
             </form>
           ) : (
+            /* SUCCESS */
             <div className="px-5 sm:px-8 lg:px-10 py-12 sm:py-16 text-center">
-              <div className="mx-auto h-12 w-12 rounded-full bg-olive/10 flex items-center justify-center text-olive text-xl mb-5">
-                ✓
+              <div className="mx-auto h-12 w-12 rounded-full bg-olive/10 flex items-center justify-center text-olive mb-5">
+                <Icon
+                  name="check"
+                  className="h-6 w-6"
+                />
               </div>
 
               <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
@@ -1484,78 +2851,68 @@ export default function Contact() {
               </h2>
 
               <p className="mt-3 max-w-lg mx-auto text-sm sm:text-base text-charcoal/65 leading-relaxed">
-                I&apos;ll review the space, priorities, timing, and
-                practical details you shared and contact you through
-                your preferred method.
+                Ligpit will review the
+                space, condition,
+                priorities, timing,
+                travel practicality,
+                access, supplies, and
+                other details you
+                shared before replying
+                through your preferred
+                contact method.
               </p>
 
               <div className="mt-6 max-w-md mx-auto rounded-2xl border border-olive/15 bg-cream/40 p-5 text-left">
                 <p className="text-xs uppercase tracking-wide text-charcoal/40">
-                  Suggested starting point
+                  Suggested starting
+                  point
                 </p>
 
                 <p className="font-serif text-lg text-charcoal mt-1">
                   {suggestedService}
                 </p>
 
-                <p className="mt-2 text-xs text-charcoal/55">
-                  Final scope, availability, and estimate will be
-                  confirmed personally.
+                <p className="mt-2 text-xs text-charcoal/55 leading-relaxed">
+                  Final scope,
+                  availability,
+                  timing, and estimate
+                  will be confirmed
+                  after review.
                 </p>
               </div>
             </div>
           )}
         </div>
 
-        {/* Direct contact */}
+        {/* DIRECT CONTACT */}
         <div className="text-center mt-8">
           <p className="text-sm text-charcoal/55 mb-3">
-            Prefer to message directly?
+            Prefer to ask something
+            directly?
           </p>
 
           <a
-            href="https://wa.me/4915158845018"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-olive text-olive px-6 py-2.5 text-sm font-medium hover:bg-olive hover:text-cream transition-colors"
           >
-            <Icon name="whatsapp" className="h-4 w-4" />
-            WhatsApp Ligpit
+            <Icon
+              name="whatsapp"
+              className="h-4 w-4"
+            />
+            Message Ligpit
           </a>
 
-          <div className="mt-6">
-            <p className="text-xs uppercase tracking-wide text-charcoal/40 mb-3">
-              Or find Ligpit here
-            </p>
-
-            <div className="flex items-center justify-center gap-5">
-              <a
-                href="https://www.instagram.com/ligpit.berlin"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Ligpit on Instagram"
-                className="text-charcoal/50 hover:text-olive transition-colors"
-              >
-                <Icon
-                  name="instagram"
-                  className="h-5 w-5"
-                />
-              </a>
-
-              <a
-                href="https://www.facebook.com/ligpit.berlin/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Ligpit on Facebook"
-                className="text-charcoal/50 hover:text-olive transition-colors"
-              >
-                <Icon
-                  name="facebook"
-                  className="h-5 w-5"
-                />
-              </a>
-            </div>
-          </div>
+          <p className="mt-4 text-xs text-charcoal/45">
+            Or email{" "}
+            <a
+              href="mailto:hello@ligpit.com"
+              className="text-olive hover:text-charcoal font-medium"
+            >
+              hello@ligpit.com
+            </a>
+          </p>
         </div>
       </div>
     </div>

@@ -1,30 +1,42 @@
 // src/pages/legal/Impressum.jsx
 //
-// Impressum required under German law (§ 5 DDG — Digitale-Dienste-Gesetz).
-// German version is primary; English notes are provided for convenience
-// only.
+// Impressum / Legal Notice
+// German version is primary.
+// Business identifier verified against the BZSt W-IdNr. notice dated 16.07.2026.
 
 export default function Impressum() {
   return (
     <div className="bg-cream">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <h1 className="font-serif text-4xl text-charcoal mb-6">Impressum</h1>
+        <div className="mb-8">
+          <p className="text-sm uppercase tracking-[0.18em] text-gold font-medium mb-3">
+            Legal notice
+          </p>
 
-        <div className="bg-white rounded-2xl border border-olive/15 p-6 sm:p-8 space-y-6 text-sm text-charcoal/80 leading-relaxed">
-          <div>
-            <h2 className="font-semibold text-charcoal mb-1">
+          <h1 className="font-serif text-4xl text-charcoal">
+            Impressum
+          </h1>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-olive/15 p-6 sm:p-8 space-y-7 text-sm text-charcoal/80 leading-relaxed">
+          <section>
+            <h2 className="font-semibold text-charcoal mb-2">
               Angaben gemäß § 5 DDG
             </h2>
+
             <p>Ligpit</p>
             <p>Inh. Lily Yap</p>
             <p>Kottbusser Damm 29-30</p>
             <p>c/o Maier, Hinterhaus 1. OG</p>
             <p>10967 Berlin</p>
-            <p>Germany</p>
-          </div>
+            <p>Deutschland</p>
+          </section>
 
-          <div>
-            <h2 className="font-semibold text-charcoal mb-1">Kontakt</h2>
+          <section>
+            <h2 className="font-semibold text-charcoal mb-2">
+              Kontakt
+            </h2>
+
             <p>
               Telefon / WhatsApp:{" "}
               <a
@@ -34,6 +46,7 @@ export default function Impressum() {
                 +49 151 58845018
               </a>
             </p>
+
             <p>
               E-Mail:{" "}
               <a
@@ -43,71 +56,36 @@ export default function Impressum() {
                 hello@ligpit.com
               </a>
             </p>
-          </div>
+          </section>
 
-          <div>
-            <h2 className="font-semibold text-charcoal mb-1">
+          <section>
+            <h2 className="font-semibold text-charcoal mb-2">
               Wirtschafts-Identifikationsnummer
             </h2>
-            <p>Wirtschafts-Identifikationsnummer gemäß § 5 DDG:</p>
-            <p>DE463733967</p>
-          </div>
 
-          <div>
-            <h2 className="font-semibold text-charcoal mb-1">
-              Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
-            </h2>
-            <p>Lily Yap</p>
-            <p>Kottbusser Damm 29-30</p>
-            <p>c/o Maier, Hinterhaus 1. OG</p>
-            <p>10967 Berlin</p>
-            <p>Germany</p>
-          </div>
-
-          <div>
-            <h2 className="font-semibold text-charcoal mb-1">Versicherung</h2>
-            <p className="mb-2">
-              Ligpit verfügt über eine Gewerbe-Haftpflichtversicherung bei:
-            </p>
-            <p>ERGO Versicherung AG</p>
-            <p>ERGO-Platz 1</p>
-            <p>40477 Düsseldorf</p>
-            <p>Germany</p>
-            <p className="mt-2">
-              <span className="font-medium text-charcoal">
-                Art der Versicherung:
-              </span>{" "}
-              Gewerbe-Haftpflichtversicherung
-            </p>
             <p>
-              <span className="font-medium text-charcoal">
-                Versichertes Risiko:
-              </span>{" "}
-              Haushaltshilfendienst
+              Wirtschafts-Identifikationsnummer (W-IdNr.) gemäß § 139c AO:
             </p>
-            <p className="mt-2">
-              Der Versicherungsschutz richtet sich nach den Bedingungen des
-              Versicherungsvertrags. Weitere Informationen können auf Anfrage
-              bereitgestellt werden.
-            </p>
-          </div>
+            <p>DE463733967-00001</p>
+          </section>
 
-          <div>
-            <h2 className="font-semibold text-charcoal mb-1">
+          <section>
+            <h2 className="font-semibold text-charcoal mb-2">
               Verbraucherstreitbeilegung
             </h2>
+
             <p>
               Wir sind nicht verpflichtet und nicht bereit, an
-              Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
-              teilzunehmen.
+              Streitbeilegungsverfahren vor einer
+              Verbraucherschlichtungsstelle teilzunehmen.
             </p>
-          </div>
+          </section>
 
-          <div className="border-t border-olive/15 pt-4">
-            <p className="text-xs text-charcoal/60">
-              English note: This Impressum (legal notice) is provided in
-              accordance with German law (§ 5 DDG and § 18 Abs. 2 MStV). The
-              German version above is the legally binding version.
+          <div className="border-t border-olive/15 pt-5">
+            <p className="text-xs text-charcoal/55 leading-relaxed">
+              English note: This legal notice is provided primarily in
+              German. The German information above is the authoritative
+              version.
             </p>
           </div>
         </div>

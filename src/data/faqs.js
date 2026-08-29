@@ -1,305 +1,315 @@
 // src/data/faqs.js
 //
-// FAQ content for Ligpit, organized into ecommerce-style help-center
-// categories. Used by the FAQ page (category tabs + accordions).
+// FAQ content for Ligpit.
+// Keep answers concise and practical.
+// The FAQ page supports category filtering and keyword search.
 
 export const faqCategories = [
   "Booking & Availability",
   "Services & Scope",
-  "Pricing & Estimates",
+  "Pricing, Invoices & Payment",
   "Office Cleaning",
   "Supplies & Equipment",
-  "Privacy, Photos & Trust",
-  "Payment, Cancellation & Aftercare",
-  "Limits & Safety",
+  "Privacy & Trust",
+  "Changes, Safety & Limits",
 ];
 
 export const faqs = [
-  // ── CATEGORY 1: Booking & Availability ──────────────────────────
+  // ==========================================================================
+  // BOOKING & AVAILABILITY
+  // ==========================================================================
   {
     category: "Booking & Availability",
-    question: "How do I book a session?",
+    question: "How do I request a session?",
     answer:
-      "Send an inquiry through the contact form or WhatsApp. Lily will review your request, clarify the scope and priorities, and provide an estimate before confirming the booking.",
+      "Send an inquiry through the website or WhatsApp. Ligpit reviews your space, priorities, preferred timing, and any practical details before confirming availability and an estimate.",
   },
   {
     category: "Booking & Availability",
     question: "Is booking instant?",
     answer:
-      "No. Booking is not instant yet. Every inquiry is reviewed personally so the service can match your space, priorities, and expected time needed.",
+      "No. Your inquiry is a request first. Availability, scope, timing, and the estimate are reviewed before a session is confirmed.",
   },
   {
     category: "Booking & Availability",
     question: "How quickly will I receive a reply?",
     answer:
-      "Ligpit usually replies within 1-2 business days. For time-sensitive requests, please mention your preferred date or timing in your inquiry. Because every request is reviewed personally, booking is not instant - but you will receive a clear response before anything is confirmed.",
-  },
-  {
-    category: "Booking & Availability",
-    question: "Can we discuss my inquiry by call?",
-    answer:
-      "Yes. If a short call would help clarify the space, priorities, timing, or office-cleaning details, Lily can arrange a WhatsApp or phone call after reviewing your inquiry. Text or email is also fine if you prefer that.",
-  },
-  {
-    category: "Booking & Availability",
-    question: "Can I book a session for someone else?",
-    answer:
-      "Yes, in some cases. Please make sure the person receiving the service knows about the booking and agrees to it. Access, priorities, payment, and any photo/video consent must be clear before the session is confirmed.",
+      "Ligpit aims to reply as soon as possible, usually within 1–2 business days. If your request is time-sensitive, include your preferred date or timing in the inquiry.",
   },
   {
     category: "Booking & Availability",
     question: "What areas of Berlin do you serve?",
     answer:
-      "Ligpit currently serves Berlin, with focus on central and reachable areas. Please mention your neighborhood when sending an inquiry.",
+      "Ligpit serves homes and workspaces in Berlin. Travel time, route practicality, location, and access are reviewed before availability is confirmed, so please include your postal code or area in your inquiry.",
+  },
+  {
+    category: "Booking & Availability",
+    question: "Can I request recurring cleaning?",
+    answer:
+      "Yes. Recurring cleaning may be available depending on location, schedule, and the needs of the space. A first session can help establish realistic priorities and maintenance needs.",
+  },
+  {
+    category: "Booking & Availability",
+    question: "Can we discuss my inquiry by phone or WhatsApp call?",
+    answer:
+      "Yes. If a short call would help clarify the space, priorities, access, timing, or office requirements, this can be arranged after the initial inquiry. Written communication is also completely fine.",
   },
   {
     category: "Booking & Availability",
     question: "Do you work on weekends?",
     answer:
-      "Weekend availability may be limited and depends on the schedule. Please mention your preferred date when sending your inquiry.",
-  },
-  {
-    category: "Booking & Availability",
-    question: "Can I book recurring service?",
-    answer:
-      "Yes, recurring support may be possible after the first session. The first session helps establish the condition of the space, priorities, and realistic maintenance needs.",
+      "Weekend availability may be possible depending on the schedule and location. Include your preferred date or timing when sending your request.",
   },
 
-  // ── CATEGORY 2: Services & Scope ────────────────────────────────
+  // ==========================================================================
+  // SERVICES & SCOPE
+  // ==========================================================================
   {
     category: "Services & Scope",
     question: "What services does Ligpit offer?",
     answer:
-      "Ligpit offers Home Clean, First Reset Clean, Office Clean, Light Organizing, and selected add-ons such as oven, fridge, microwave, interior windows, balcony, inside cabinets, laundry folding, and extra organizing support.",
+      "Ligpit offers Home Clean, First Reset Clean, Office Clean, Light Organizing, and selected add-ons such as oven, fridge, microwave, interior windows, balcony, inside cabinets, laundry folding, and extra organizing time.",
   },
   {
     category: "Services & Scope",
     question: "What is the difference between Home Clean and First Reset Clean?",
     answer:
-      "Home Clean is for regular or one-time cleaning when the space is already manageable. First Reset Clean is for first sessions, catch-up cleaning, neglected areas, or homes that need extra time before regular maintenance.",
+      "Home Clean is generally suited to spaces that are already manageable and need regular or one-time cleaning. First Reset Clean is intended for first visits, catch-up cleaning, or spaces that need more time and attention before regular maintenance.",
   },
   {
     category: "Services & Scope",
-    question: "What if not everything fits in the booked time?",
+    question: "What happens if everything does not fit into the planned time?",
     answer:
-      "Priorities are agreed before the session starts. The most important areas are handled first. If more time is needed, Lily will communicate honestly so you can decide whether to extend, adjust priorities, or plan a follow-up session.",
+      "Priorities are agreed first so the most important areas are handled before lower-priority tasks. If more time is realistically needed, Ligpit will discuss the options with you before extending the scope or planning a follow-up.",
   },
   {
     category: "Services & Scope",
-    question: "Can I combine cleaning and light organizing?",
+    question: "Can I combine cleaning and Light Organizing?",
     answer:
-      "Yes. Light organizing can be combined with a cleaning session or requested separately, depending on the scope and time needed.",
+      "Yes. Light Organizing can be requested on its own or combined with cleaning when the scope and available time make sense.",
+  },
+  {
+    category: "Services & Scope",
+    question: "What add-ons are available?",
+    answer:
+      "Depending on the main service and the space, add-ons can include oven, fridge, microwave, interior windows, balcony, inside cabinets, laundry folding, or extra organizing time. Add-ons should be requested in advance so enough time can be considered.",
   },
   {
     category: "Services & Scope",
     question: "Do you clean windows?",
     answer:
-      "Interior window cleaning may be possible as an add-on, depending on the window type, access, safety, and time available. Please mention it when booking.",
-  },
-  {
-    category: "Services & Scope",
-    question: "Do you offer oven or fridge cleaning?",
-    answer:
-      "Yes, oven, fridge, and microwave cleaning can be requested as add-ons. These should be mentioned before booking so enough time can be planned.",
+      "Interior window cleaning may be available as an add-on depending on the type of window, safe access, scope, and time needed. High-risk or unsafe window cleaning is not accepted.",
   },
   {
     category: "Services & Scope",
     question: "What if the service I need is not listed?",
     answer:
-      "If your request is not listed, you can still send an inquiry and describe what you need. Lily will review whether it fits within Ligpit's cleaning and light organizing scope. If the request is outside the service scope, unsafe, or requires a specialist, Lily will let you know honestly before anything is confirmed.",
+      "You can still describe what you need in the inquiry. Ligpit will review whether it fits within the cleaning and light organizing scope and will tell you before booking if specialist support would be more appropriate.",
+  },
+  {
+    category: "Services & Scope",
+    question: "Do I need to tidy up before the session?",
+    answer:
+      "No perfect preparation is expected. If possible, keep important documents, valuables, medications, and sensitive personal items safely aside. The session will focus on the priorities agreed with you.",
   },
   {
     category: "Services & Scope",
     question: "How long does a session usually take?",
     answer:
-      "The time needed depends on the size, condition, priorities, and type of service. First reset sessions usually take longer than regular maintenance cleaning. Before confirming, Lily will review your request and give an honest estimate of the time likely needed.",
-  },
-  {
-    category: "Services & Scope",
-    question: "Do I need to tidy up before you arrive?",
-    answer:
-      "No perfect preparation is needed. If possible, please make sure important personal items, documents, or valuables are kept safely aside. The session will focus on the priorities agreed in advance.",
-  },
-  {
-    category: "Services & Scope",
-    question: "Can you help organize paperwork?",
-    answer:
-      "Light paperwork sorting may be possible, such as grouping papers, creating simple categories, or helping make an area easier to manage. Ligpit does not make legal, financial, tax, or personal decisions about documents, and nothing is thrown away without your consent.",
+      "There is no single standard duration. The time depends on the size and condition of the space, access, agreed priorities, service type, and any add-ons. The expected time is considered when your estimate is prepared.",
   },
 
-  // ── CATEGORY 3: Pricing & Estimates ──────────────────────────────
+  // ==========================================================================
+  // PRICING, INVOICES & PAYMENT
+  // ==========================================================================
   {
-    category: "Pricing & Estimates",
-    question: "Why are prices not listed publicly?",
+    category: "Pricing, Invoices & Payment",
+    question: "Why are fixed prices not listed publicly?",
     answer:
-      "Every home, office, and reset need is different. Ligpit provides a clear estimate after reviewing the space, priorities, service type, condition, frequency, access, supplies, and any add-ons. This helps avoid unclear expectations and keeps the service fair for both sides.",
+      "Every request is different. Ligpit reviews the space, condition, priorities, travel, access, service type, frequency, supplies, add-ons, and time realistically needed before confirming an estimate.",
   },
   {
-    category: "Pricing & Estimates",
-    question: "Will I know the price before confirming?",
-    answer: "Yes. You will receive a clear estimate before your booking is confirmed.",
+    category: "Pricing, Invoices & Payment",
+    question: "Will I know the estimate before booking?",
+    answer:
+      "Yes. The estimate is confirmed before your session is booked.",
   },
   {
-    category: "Pricing & Estimates",
-    question: "What affects the estimate?",
+    category: "Pricing, Invoices & Payment",
+    question: "What affects my estimate?",
     answer:
-      "The estimate depends on the service type, space size, current condition, priorities, access, supplies and equipment, cleaning frequency, add-ons, and expected time needed.",
+      "The main factors are location and travel, access, space size and condition, agreed scope and extras, frequency and preferred timing, and any relevant supplies or special requirements.",
   },
   {
-    category: "Pricing & Estimates",
-    question: "Does it matter if there is no elevator?",
+    category: "Pricing, Invoices & Payment",
+    question: "Do travel distance, stairs, or lack of an elevator matter?",
     answer:
-      "Yes. Please mention if the space is in a walk-up building, which floor it is on, and whether there is an elevator. Stairs, building access, parking, and how much equipment needs to be carried can affect the time, energy, and estimate. For higher floors without an elevator, the session may need lighter equipment or a more focused scope.",
+      "They can. Travel time, route practicality, floor level, stairs, elevator availability, building access, and equipment that needs to be carried help determine whether the request is practical and how much time should be allowed. They do not automatically mean a surcharge.",
   },
   {
-    category: "Pricing & Estimates",
-    question: "Are add-ons included automatically?",
+    category: "Pricing, Invoices & Payment",
+    question: "Can Ligpit issue an invoice?",
     answer:
-      "No. Add-ons are estimated separately and should be mentioned before booking so time can be planned properly.",
+      "Yes. Ligpit can issue an invoice for completed cleaning and organizing services.",
+  },
+  {
+    category: "Pricing, Invoices & Payment",
+    question: "Can home cleaning qualify for a tax benefit in Germany?",
+    answer:
+      "Qualifying household-related services may be eligible for a German income-tax reduction under §35a EStG. In qualifying cases, the reduction can be 20% of eligible costs up to the statutory annual limit of €4,000. An invoice and payment to the service provider's account are required. Eligibility depends on your individual tax situation, so please check with your tax adviser or Finanzamt if you are unsure.",
+  },
+  {
+    category: "Pricing, Invoices & Payment",
+    question: "How can I pay?",
+    answer:
+      "Payment is normally made after the session by bank transfer or cash unless another arrangement is agreed. If you intend to claim a possible §35a household-services tax benefit, use a qualifying cashless payment to the service provider's account rather than cash.",
+  },
+  {
+    category: "Pricing, Invoices & Payment",
+    question: "Are add-ons included in the estimate automatically?",
+    answer:
+      "No. Requested add-ons are reviewed separately and should be mentioned before booking so the scope and time can be included in the estimate.",
   },
 
-  // ── CATEGORY 4: Office Cleaning ───────────────────────────────────
+  // ==========================================================================
+  // OFFICE CLEANING
+  // ==========================================================================
   {
     category: "Office Cleaning",
-    question: "Do you clean offices?",
+    question: "What types of workplaces does Ligpit clean?",
     answer:
-      "Yes. Ligpit Office Clean is available for small offices, studios, treatment rooms, coworking rooms, and private workspaces in Berlin.",
+      "Ligpit Office Clean is intended for small offices, studios, treatment rooms, coworking rooms, and private workspaces in Berlin.",
   },
   {
     category: "Office Cleaning",
-    question: "Is office cleaning the same price as home cleaning?",
+    question: "What can Office Clean include?",
     answer:
-      "No. Office cleaning is quoted separately because it may involve different access arrangements, business requirements, supplies, cleaning frequency, insurance considerations, and scope.",
+      "Depending on the agreed scope, Office Clean can include desks and shared surfaces, kitchen or pantry areas, bathrooms, floors, trash handling, and a general workspace reset.",
   },
   {
     category: "Office Cleaning",
-    question: "What is included in Ligpit Office Clean?",
+    question: "Why is Office Clean quoted separately?",
     answer:
-      "Office Clean can include desks and surfaces, shared kitchen or pantry areas, bathroom cleaning, floors, trash handling, and general workspace reset. The exact scope is agreed in advance.",
+      "Workspaces can have different access arrangements, cleaning schedules, security requirements, supplies, insurance considerations, frequency, and operational needs. The request is therefore reviewed individually.",
   },
   {
     category: "Office Cleaning",
-    question: "Can office cleaning happen outside business hours?",
+    question: "Can cleaning happen outside normal office hours?",
     answer:
-      "Yes, depending on location, access, safety, and schedule. Many office cleanings are planned before office hours or after office hours. Cleaning during office hours may be possible if the space is quiet, empty, or the task is limited.",
+      "Potentially, yes. Timing depends on location, access, safety, building rules, and availability. Before-hours, after-hours, or suitable quiet periods can be discussed.",
+  },
+  {
+    category: "Office Cleaning",
+    question: "Can routine shared-area tasks be included?",
+    answer:
+      "Yes, when agreed in the scope. Depending on the workplace, this may include shared kitchen surfaces, dishwasher loading or unloading, light coffee-machine care, or refilling basic supplies provided by the client.",
   },
 
-  // ── CATEGORY 5: Supplies & Equipment ─────────────────────────────
+  // ==========================================================================
+  // SUPPLIES & EQUIPMENT
+  // ==========================================================================
   {
     category: "Supplies & Equipment",
-    question: "Do I need to provide cleaning supplies?",
+    question: "Do I need to provide cleaning supplies and equipment?",
     answer:
-      "Clients usually provide basic cleaning supplies and equipment such as vacuum, mop, cloths, and standard cleaning products unless agreed otherwise in advance. This keeps the products familiar to your own space.",
+      "Clients usually provide the basic products and equipment needed for their space, such as a vacuum, mop, cloths, and standard cleaning products, unless another arrangement is agreed in advance.",
   },
   {
     category: "Supplies & Equipment",
     question: "What if I do not have the right supplies?",
     answer:
-      "Mention this during the inquiry. Lily can advise what is needed or discuss whether another arrangement is possible.",
+      "Mention this in your inquiry. Ligpit can clarify what will be needed before the session and whether another arrangement is practical.",
   },
   {
     category: "Supplies & Equipment",
-    question: "Why do clients usually provide supplies?",
+    question: "Why are client-provided products usually preferred?",
     answer:
-      "Homes and offices often have different surfaces, preferences, sensitivities, and product requirements. Using your own supplies helps avoid damage, allergic reactions, or product mismatch.",
+      "Homes and workplaces can have different surfaces, sensitivities, preferences, and product requirements. Using products intended for your own space helps reduce the risk of product mismatch or surface damage.",
   },
 
-  // ── CATEGORY 6: Privacy, Photos & Trust ──────────────────────────
+  // ==========================================================================
+  // PRIVACY & TRUST
+  // ==========================================================================
   {
-    category: "Privacy, Photos & Trust",
+    category: "Privacy & Trust",
     question: "Do you take before-and-after photos or videos?",
     answer:
-      "Only with your explicit permission. Nothing is shared publicly without your direct approval.",
+      "Only with permission. Photos or videos are not shared publicly without explicit approval.",
   },
   {
-    category: "Privacy, Photos & Trust",
-    question: "What are the photo/video consent options?",
+    category: "Privacy & Trust",
+    question: "Can I send photos of my space before booking?",
     answer:
-      "Before any photos or videos are used beyond internal planning, Lily will ask for clear permission. You can choose whether photos or videos are for internal reference only, whether they may be used for marketing without identifying details, or whether you prefer no photos or videos at all.",
+      "Yes, if you are comfortable doing so. Photos can help clarify the condition, priorities, and scope. Please avoid including faces, children, personal documents, valuables, or other sensitive information whenever possible.",
   },
   {
-    category: "Privacy, Photos & Trust",
-    question: "Will you judge my home or office?",
+    category: "Privacy & Trust",
+    question: "Can I upload photos directly through the website?",
     answer:
-      "No. Real spaces get messy. Every session is handled calmly and respectfully, whatever the starting condition.",
+      "Not currently. If photos are helpful, they can be shared after the initial inquiry by WhatsApp or email.",
   },
   {
-    category: "Privacy, Photos & Trust",
-    question: "Is your service confidential?",
+    category: "Privacy & Trust",
+    question: "Can I stay home while the cleaning is happening?",
     answer:
-      "Yes. Your home, office, personal belongings, and private details are treated with care and discretion.",
+      "Yes. You can remain in the space during the session. Some clients prefer to explain priorities at the beginning and then continue with their day.",
   },
   {
-    category: "Privacy, Photos & Trust",
-    question: "Will you throw away my things?",
-    answer: "No. Nothing is discarded without your consent.",
-  },
-  {
-    category: "Privacy, Photos & Trust",
-    question: "Can I be home while you work?",
+    category: "Privacy & Trust",
+    question: "Will anything be thrown away or reorganized without asking me?",
     answer:
-      "Yes. You can be home during the session if that feels more comfortable. Some clients prefer to be present at the start to explain priorities, then continue with their day while the work is done.",
+      "No. Items are not intentionally discarded or substantially reorganized without your agreement.",
   },
   {
-    category: "Privacy, Photos & Trust",
-    question: "What if I feel embarrassed about my space?",
+    category: "Privacy & Trust",
+    question: "How is my privacy handled?",
     answer:
-      "You do not need to feel embarrassed. Real homes and workspaces get messy, especially during busy or difficult seasons. Ligpit focuses on practical help, clear priorities, and respectful support — not judgment.",
+      "Homes, workspaces, belongings, access details, and information shared during an inquiry are treated with care and discretion. Public photos or identifying details are not shared without permission.",
   },
   {
-    category: "Privacy, Photos & Trust",
-    question: "Can I send photos or videos of my space before booking?",
+    category: "Privacy & Trust",
+    question: "What if I feel embarrassed about the condition of my space?",
     answer:
-      "Yes, if you feel comfortable. Photos or videos can help Lily understand the space, priorities, and estimated time needed. You can send them later by WhatsApp or email after your inquiry. Please avoid including personal documents, faces, children, valuables, or sensitive private details whenever possible. Nothing is shared publicly without your explicit permission.",
-  },
-  {
-    category: "Privacy, Photos & Trust",
-    question: "Can I upload photos or videos through the website?",
-    answer:
-      "Not at the moment. To keep things simple and privacy-conscious, photos or videos can be shared after the first inquiry by WhatsApp or email if needed. They are used only to understand the space, priorities, and estimated time, and are not published without clear permission.",
-  },
-  // ── CATEGORY 7: Payment, Cancellation & Aftercare ────────────────
-  {
-    category: "Payment, Cancellation & Aftercare",
-    question: "How do I pay?",
-    answer:
-      "Payment is made after the session, usually by cash or bank transfer, unless another arrangement is agreed in advance.",
-  },
-  {
-    category: "Payment, Cancellation & Aftercare",
-    question: "What if I need to cancel or reschedule?",
-    answer:
-      "Please give at least 24 hours' notice whenever possible. If something changes, communicate as early as you can so the slot can be adjusted.",
-  },
-  {
-    category: "Payment, Cancellation & Aftercare",
-    question: "What happens after the session?",
-    answer:
-      "After the session, you can share feedback and discuss whether you would like a follow-up or recurring support.",
+      "You do not need to present a perfect space. Ligpit focuses on practical support, agreed priorities, and respectful service rather than judgment.",
   },
 
-  // ── CATEGORY 8: Limits & Safety ───────────────────────────────────
+  // ==========================================================================
+  // CHANGES, SAFETY & LIMITS
+  // ==========================================================================
   {
-    category: "Limits & Safety",
-    question: "Are you insured?",
+    category: "Changes, Safety & Limits",
+    question: "What if I need to cancel or reschedule?",
     answer:
-      "Ligpit holds business liability insurance with ERGO Versicherung AG. Coverage is subject to the terms and conditions of the insurance policy. Further details can be provided upon request.",
+      "Please tell Ligpit as early as possible if your plans change. Any applicable cancellation or rescheduling terms will be communicated before the booking is confirmed.",
   },
   {
-    category: "Limits & Safety",
-    question: "Do you handle pest control or hazardous waste?",
+    category: "Changes, Safety & Limits",
+    question: "What happens after the session?",
     answer:
-      "No. Ligpit does not handle pest control, hazardous waste, mold remediation, biohazards, or unsafe cleaning conditions.",
+      "You can share feedback, clarify anything about the completed work, and discuss whether a follow-up or recurring service would be useful.",
   },
   {
-    category: "Limits & Safety",
-    question: "Do you clean exterior windows or high-risk areas?",
+    category: "Changes, Safety & Limits",
+    question: "Is Ligpit insured?",
     answer:
-      "No high-risk tasks are accepted. Work depends on safe access, proper equipment, and reasonable conditions.",
+      "Ligpit holds business liability insurance. Coverage is subject to the terms of the policy, and further information can be provided when relevant.",
   },
   {
-    category: "Limits & Safety",
-    question: "Do you provide medical care, childcare, or pet care?",
-    answer: "No. Ligpit provides cleaning and light organizing support only.",
+    category: "Changes, Safety & Limits",
+    question: "Do you handle pest control, mold, hazardous waste, or biohazards?",
+    answer:
+      "No. Ligpit does not provide pest control, mold remediation, hazardous-waste handling, biohazard cleaning, or work in unsafe conditions. Specialist services should be used for these situations.",
+  },
+  {
+    category: "Changes, Safety & Limits",
+    question: "Do you clean high-risk or unsafe areas?",
+    answer:
+      "No. Work depends on safe access, appropriate equipment, and reasonable working conditions. High-risk exterior windows, unsafe heights, or tasks requiring specialist equipment are not accepted.",
+  },
+  {
+    category: "Changes, Safety & Limits",
+    question: "Do you provide childcare, medical care, or pet care?",
+    answer:
+      "No. Ligpit provides cleaning and light organizing support. Childcare, medical care, and pet-care services are outside the service scope.",
   },
 ];
