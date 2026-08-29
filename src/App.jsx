@@ -1,6 +1,7 @@
 // src/App.jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import SEO from "./components/SEO";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -18,8 +19,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="flex flex-col min-h-screen">
+        <SEO />
         <ScrollToTop />
         <Navbar />
+
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -34,6 +37,7 @@ export default function App() {
             <Route path="/legal/privacy" element={<Privacy />} />
           </Routes>
         </main>
+
         <Footer />
       </div>
     </BrowserRouter>
