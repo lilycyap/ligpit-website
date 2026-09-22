@@ -12,45 +12,53 @@ const SITE_URL = "https://ligpit.com";
 
 const pageMeta = {
   "/": {
-    title: "Home & Office Cleaning in Berlin | Ligpit",
+    title: "Cleaning Service Berlin | Home & Office Cleaning | Ligpit",
     description:
-      "Personal home and office cleaning in Berlin with light organizing and First Reset support. Clear priorities, personal estimates, and calm, respectful service.",
+      "English-speaking home and office cleaning in Berlin, with light organizing, clear priorities and personal estimates before booking.",
   },
+
   "/services": {
-    title: "Cleaning & Organizing Services Berlin | Ligpit",
+    title: "Cleaning Services Berlin | Home, Office & Organizing | Ligpit",
     description:
-      "Explore Ligpit Home Clean, First Reset Clean, Office Clean and Light Organizing in Berlin, with optional add-ons and personal estimates before booking.",
+      "Explore Ligpit home cleaning, First Reset, office cleaning and light organizing in Berlin, with optional add-ons and personal estimates.",
   },
+
   "/pricing": {
-    title: "Cleaning Pricing & Estimates Berlin | Ligpit",
+    title: "Cleaning Estimates Berlin | Pricing Factors | Ligpit",
     description:
-      "See how Ligpit prepares personal cleaning estimates in Berlin. Pricing considers space, condition, scope, access, frequency, timing, supplies and travel practicality.",
+      "See how Ligpit prepares cleaning estimates in Berlin based on space, condition, scope, access, timing, frequency, supplies and travel.",
   },
+
   "/how-it-works": {
-    title: "How Ligpit Works | Cleaning Service Berlin",
+    title: "How Ligpit Cleaning Works | Berlin Cleaning Service",
     description:
-      "See how a Ligpit cleaning request works in Berlin, from inquiry and estimate review to confirmed priorities, the session and follow-up.",
+      "See how a Ligpit cleaning request works in Berlin, from inquiry and estimate review to confirmed priorities, session day and follow-up.",
   },
+
   "/about": {
-    title: "About Ligpit | Cleaning & Organizing Berlin",
+    title: "About Ligpit | Personal Cleaning Service Berlin",
     description:
-      "Meet the founder of Ligpit and learn the meaning behind the name, the calm and practical approach, and the values guiding home and office cleaning in Berlin.",
+      "Meet Lily, founder of Ligpit, and learn the practical, respectful approach behind personal home and office cleaning in Berlin.",
   },
+
   "/faq": {
-    title: "Cleaning Service FAQ Berlin | Ligpit",
+    title: "Cleaning Service Berlin FAQ | Ligpit",
     description:
-      "Answers about Ligpit cleaning in Berlin: services, estimates, invoices, supplies, access, offices, privacy, scheduling and what to expect before booking.",
+      "Answers about Ligpit cleaning in Berlin, including services, estimates, invoices, supplies, access, privacy, scheduling and office cleaning.",
   },
+
   "/contact": {
-    title: "Request Cleaning Availability | Ligpit Berlin",
+    title: "Request Cleaning in Berlin | Ligpit Availability",
     description:
-      "Request Ligpit cleaning availability in Berlin. Share your space, priorities, timing and access details so Ligpit can review scope and prepare a personal estimate.",
+      "Request Ligpit cleaning availability in Berlin. Share your space, priorities, timing and access details for a personal estimate.",
   },
+
   "/legal/impressum": {
     title: "Impressum | Ligpit Berlin",
     description:
       "Legal notice and business information for Ligpit, a home and office cleaning and light organizing service in Berlin.",
   },
+
   "/legal/privacy": {
     title: "Privacy Policy | Ligpit Berlin",
     description:
@@ -60,24 +68,27 @@ const pageMeta = {
 
 const serviceMeta = {
   "home-clean": {
-    title: "Home Cleaning in Berlin | Ligpit",
+    title: "Home Cleaning Berlin | Regular & One-Time Cleaning | Ligpit",
     description:
-      "Home cleaning in Berlin for apartments and houses that need regular or one-time support. Agree priorities first and receive a personal estimate before booking.",
+      "English-speaking home cleaning in Berlin for apartments and houses. Regular or one-time support, clear priorities and a personal estimate before booking.",
   },
+
   "first-reset-clean": {
-    title: "First Reset Cleaning in Berlin | Ligpit",
+    title: "First Reset Cleaning Berlin | Catch-Up Home Cleaning | Ligpit",
     description:
-      "First Reset cleaning in Berlin for first visits, catch-up cleaning and homes needing extra attention before regular maintenance. Personal estimate before booking.",
+      "First Reset cleaning in Berlin for first visits, catch-up cleaning and homes needing extra attention before regular maintenance.",
   },
+
   "office-clean": {
-    title: "Office Cleaning in Berlin | Ligpit",
+    title: "Office Cleaning Berlin | Small Offices & Workspaces | Ligpit",
     description:
-      "Office cleaning in Berlin for small offices, studios and workspaces. Scope, access, frequency and timing are reviewed before a custom quote is confirmed.",
+      "Office cleaning in Berlin for small offices, studios and workspaces. Scope, access, frequency and timing are reviewed before a custom quote.",
   },
+
   "light-organizing": {
-    title: "Light Organizing in Berlin | Ligpit",
+    title: "Home Organizing Berlin | Light Organizing Support | Ligpit",
     description:
-      "Light organizing in Berlin for sorting, grouping, folding and creating practical everyday systems. Book alone or combine with home cleaning.",
+      "Light home organizing in Berlin for sorting, grouping, folding and practical everyday systems. Book alone or combine with cleaning.",
   },
 };
 
@@ -172,7 +183,7 @@ function setHomepageStructuredData(enabled) {
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo.png`,
     description:
-      "Personal home and office cleaning in Berlin with light organizing and First Reset support.",
+      "English-speaking home and office cleaning in Berlin with light organizing and First Reset support.",
     telephone: "+4915158845018",
     email: "hello@ligpit.com",
     founder: {
