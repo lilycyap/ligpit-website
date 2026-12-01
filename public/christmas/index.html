@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  LIGPIT CHRISTMAS LANDING PAGE (December 2026)
+  - Standalone static page served at https://ligpit.com/christmas/
+  - It does NOT change any other page of the website.
+  - It has its own Netlify form called "christmas-2026".
+  - To remove it after Christmas: delete the folder public/christmas/
+  - Prices and dates: edit the CONFIG block in the <script> at the bottom
+    AND the visible text marked "EDIT PRICE" below.
+-->
+<title>Christmas Cleaning in Berlin | €22/hour | Ligpit</title>
+<meta name="description" content="Get your Berlin home Christmas-ready. English-speaking home cleaning near Hermannplatz: €22/hour within 5 km, minimum 3 hours. December mornings, Monday to Friday, until 23 December.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ligpit.com/christmas/">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<!-- Link previews (Facebook, Instagram, WhatsApp, ChatGPT) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ligpit">
+<meta property="og:title" content="Christmas Cleaning in Berlin | Ligpit">
+<meta property="og:description" content="€22/hour within 5 km of Hermannplatz, minimum 3 hours. December mornings, Monday to Friday, until 23 December. Neukölln, Kreuzberg, Treptow & nearby.">
+<meta property="og:url" content="https://ligpit.com/christmas/">
+<meta property="og:image" content="https://ligpit.com/christmas/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Search engines and AI assistants: structured offer -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Christmas home cleaning in Berlin",
+  "serviceType": "Home cleaning",
+  "url": "https://ligpit.com/christmas/",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Ligpit",
+    "url": "https://ligpit.com/",
+    "telephone": "+4915158845018",
+    "email": "hello@ligpit.com",
+    "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "postalCode": "10967", "addressCountry": "DE"}
+  },
+  "areaServed": {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 52.4869, "longitude": 13.4245}, "geoRadius": "5000"},
+  "availableLanguage": "English",
+  "offers": {
+    "@type": "Offer",
+    "price": "22.00",
+    "priceCurrency": "EUR",
+    "unitText": "per hour, minimum 3 hours, within 5 km of Hermannplatz"
+  }
+}
+</script>
+
+<style>
+/*
+  VOICE   calm, warm, practical: one person, one clear offer
+  IDEA    a quiet December notice card, like a handwritten note on a fridge
+  PICTURE the Christmas poster, framed like a photo on the wall
+  COLOUR  Ligpit cream, charcoal ink, olive buttons, one gold line
+  TYPE    Georgia headings (as on ligpit.com), system sans for text; no external fonts (GDPR)
+*/
+:root{--cream:#FAF7F2;--beige:#F2EFEA;--sand:#E8E1D6;--ink:#2B2B2B;--muted:#5E5A54;--olive:#6F7A63;--olive-dk:#58614E;--olive-soft:#E6E9E0;--gold:#B8965A;--line:#E3DDD2;--white:#fff;--berry:#8E2F2F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px)}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.kicker{font-size:15px;font-weight:600;color:var(--olive)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-olive{background:var(--olive);color:#fff}.btn-olive:hover{background:var(--olive-dk)}
+.btn-line{background:var(--white);color:var(--ink);border:1px solid var(--line)}.btn-line:hover{border-color:var(--olive)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo img{height:40px;width:auto}
+.hlinks{display:flex;align-items:center;gap:10px}
+.hlinks .home{font-size:15px;color:var(--muted);text-decoration:none;padding:8px}
+.hlinks .home:hover{color:var(--ink);text-decoration:underline}
+.hlinks .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* closed notice (shown automatically after the end date) */
+.closed{display:none;background:var(--ink);color:#fff;text-align:center;padding:14px 18px;font-size:15px}
+.closed a{color:#fff;font-weight:600}
+body.is-closed .closed{display:block}
+body.is-closed .open-only{display:none!important}
+
+/* hero */
+.hero{padding:56px 0 64px;background:linear-gradient(180deg,var(--beige),var(--cream))}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1 em{font-style:italic;color:var(--olive-dk)}
+.lead{margin-top:18px;font-size:19px;color:var(--muted);max-width:540px}
+.rate{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px 24px;max-width:540px;box-shadow:0 12px 36px rgba(80,60,40,.06)}
+.rate b{font-family:Georgia,serif;font-weight:400;font-size:clamp(46px,6vw,60px);line-height:1}
+.rate b small{font-size:.38em;color:var(--muted);margin-left:2px}
+.rate .rt{flex:1 1 220px;font-size:15px;color:var(--muted);line-height:1.45}
+.rate .rt strong{display:block;color:var(--ink);font-size:16px}
+.ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.poster{position:relative;justify-self:end;max-width:440px;width:100%}
+.poster img{border-radius:22px;box-shadow:0 24px 60px rgba(60,40,20,.18);aspect-ratio:1122/1402;object-fit:cover;width:100%;height:auto;background:var(--sand)}
+.poster figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+
+/* sections */
+section.band{padding:72px 0}
+.bg-white{background:var(--white)}
+.bg-beige{background:var(--beige)}
+.head{text-align:center;max-width:640px;margin:0 auto 36px}
+.head p.sub{margin-top:12px;color:var(--muted)}
+
+/* price table */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center}
+.pc .size{font-weight:600}
+.pc .hrs{color:var(--muted);font-size:15px;margin-top:2px}
+.pc .eur{font-family:Georgia,serif;font-size:44px;line-height:1;margin-top:14px;white-space:nowrap}
+.note{margin-top:18px;text-align:center;font-size:15px;color:var(--muted)}
+.deep{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;background:var(--olive-soft);border-radius:18px;padding:18px 22px;font-size:15px}
+.deep strong{font-size:16px}
+
+/* included */
+.inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list svg{flex:none;width:24px;height:24px;margin-top:2px}
+.list.yes svg{stroke:var(--olive)}
+.list.no svg{stroke:#9b948a}
+.list.no li{color:var(--muted)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tc{background:var(--white);border-radius:20px;padding:22px}
+.tc h3{font-family:inherit;font-size:16px;font-weight:600;margin:12px 0 4px}
+.tc p{font-size:15px;color:var(--muted)}
+.tc .ic{width:42px;height:42px;border-radius:12px;background:var(--olive-soft);display:grid;place-items:center}
+.tc .ic svg{width:22px;height:22px;stroke:var(--olive-dk);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* form */
+.req{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.req-intro p{margin-top:12px;color:var(--muted)}
+.req-intro .wa{margin-top:22px}
+form{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:30px;display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+label .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--cream)}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:15px;font-weight:600;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--cream);font-size:15px}
+.chip input:checked+span{background:var(--olive);border-color:var(--olive);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400;color:var(--muted)}
+.check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--olive)}
+.hint{font-size:14px;color:var(--muted);margin-top:6px}
+.err{display:none;color:var(--berry);font-size:14px;font-weight:600}
+.err.show{display:block}
+.hidden{display:none}
+.thanks{display:none;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:34px;text-align:center}
+.thanks h3{font-size:30px}
+.thanks p{margin-top:10px;color:var(--muted)}
+.sent form{display:none}.sent .thanks{display:block}
+
+/* footer */
+footer{background:var(--ink);color:#d9d3c8;padding:36px 0;font-size:15px}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+.fbar nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:#efeae1}
+.credit{margin-top:14px;font-size:13px;color:#a69f93}
+
+@media(max-width:900px){
+  .hero-grid,.req,.inc{grid-template-columns:1fr;gap:36px}
+  .poster{justify-self:center;max-width:380px}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .hlinks .home{display:none}
+  .hero{padding-top:36px}
+  .prices{grid-template-columns:1fr}
+  .pc{display:flex;justify-content:space-between;align-items:center;text-align:left}
+  .pc .eur{margin-top:0;font-size:36px}
+  .trust{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  form{padding:22px}
+  .ctas .btn{width:100%}
+  section.band{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="closed" role="status">Christmas bookings are closed. Regular cleaning continues in the new year: <a href="/">see ligpit.com</a>.</div>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="/" aria-label="Ligpit home"><img src="/logo.png" alt="Ligpit" width="160" height="40"></a>
+    <div class="hlinks">
+      <a class="home" href="/">← ligpit.com</a>
+      <a class="btn btn-olive open-only" href="#request">Check my date</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Christmas 2026 · Berlin · English-speaking</p>
+      <h1 style="margin-top:12px">Get your home <em>Christmas-ready.</em></h1>
+      <p class="lead">Between work, shopping and guests, cleaning is the last thing you need. I'll clean, so you can enjoy the season.</p>
+      <!-- EDIT PRICE: keep in line with the CONFIG block at the bottom -->
+      <div class="rate">
+        <b>€22<small>/hour</small></b>
+        <div class="rt"><strong>Within 5 km of Hermannplatz</strong>Minimum 3 hours · final price, no VAT added · further away: travel added, quoted first</div>
+      </div>
+      <div class="ctas open-only">
+        <a class="btn btn-olive" href="#request">Check my December date</a>
+        <a class="btn btn-line" id="waTop" href="https://wa.me/4915158845018">WhatsApp Lily</a>
+      </div>
+      <p class="hint" style="margin-top:14px">Mornings, Monday to Friday · December dates until 23 December · Neukölln, Kreuzberg, Treptow &amp; nearby.</p>
+    </div>
+    <figure class="poster" style="margin:0">
+      <img src="poster.jpg" alt="Ligpit Christmas cleaning poster: a calm Berlin living room with candles and a view of the TV tower" width="1122" height="1402">
+      <figcaption>Illustration, not a client's home.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band bg-white" id="prices">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Your price</p>
+      <h2 style="margin-top:8px">Simple, before you book</h2>
+      <p class="sub">Typical times for a maintenance clean at €22/hour, within 5 km of Hermannplatz.</p>
+    </div>
+    <div class="prices">
+      <div class="pc"><div><div class="size">Studio or 1 room</div><div class="hrs">about 3 hours</div></div><div class="eur">€66</div></div>
+      <div class="pc"><div><div class="size">2 rooms</div><div class="hrs">about 3.5 hours</div></div><div class="eur">€77</div></div>
+      <div class="pc"><div><div class="size">3 rooms</div><div class="hrs">about 4.5 hours</div></div><div class="eur">€99</div></div>
+    </div>
+    <p class="note">I confirm your time and price before you book. If more time is needed, I ask you first. Further than 5 km? Travel is added and quoted first.</p>
+    <div class="deep">
+      <span><strong>Not cleaned for a while, or need the oven and fridge inside?</strong><br>That's a deep clean, quoted separately before you book.</span>
+      <a class="btn btn-line open-only" href="#request">Ask for a quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="band bg-beige">
+  <div class="wrap inc">
+    <div>
+      <p class="kicker">What's included</p>
+      <h2 style="margin-top:8px">Ready for your guests</h2>
+      <ul class="list yes">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Kitchen and bathroom cleaning</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Dusting, vacuuming and mopping</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Guest-room preparation</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Light organizing</li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Good to know</p>
+      <h2 style="margin-top:8px">Not included</h2>
+      <ul class="list no">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Inside the oven or fridge (deep clean)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Rubbish removal or carrying heavy items</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Outside windows</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Evenings, weekends and 24 to 26 December</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band bg-white">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Who's coming</p>
+      <h2 style="margin-top:8px">One person you can trust</h2>
+    </div>
+    <div class="trust">
+      <div class="tc"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><h3>Lily, every visit</h3><p>I do every clean myself. No app, no strangers.</p></div>
+      <div class="tc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Insured</h3><p>Business liability insurance for accidental damage.</p></div>
+      <div class="tc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span><h3>Registered business</h3><p>Registered in Berlin, with an official invoice for every visit.</p></div>
+      <div class="tc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><h3>20% off your income tax</h3><p>20% of the cost can be deducted under §35a EStG. Pay by bank transfer to keep it eligible.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band bg-beige" id="request">
+  <div class="wrap req">
+    <div class="req-intro">
+      <p class="kicker">December dates</p>
+      <h2 style="margin-top:8px">Check your date</h2>
+      <p>December mornings are limited, because I do every visit myself. Tell me your date and I'll confirm the time and price, usually within 1 business day.</p>
+      <p class="open-only">Prefer to chat? Message me directly.</p>
+      <a class="btn btn-line wa open-only" id="waForm" href="https://wa.me/4915158845018">WhatsApp +49 151 58845018</a>
+    </div>
+
+    <div id="formWrap" class="open-only">
+      <!-- Netlify detects this form at deploy time because of data-netlify="true" -->
+      <form name="christmas-2026" method="POST" action="/christmas/?sent=1" data-netlify="true" netlify-honeypot="bot-field" id="xform" novalidate>
+        <input type="hidden" name="form-name" value="christmas-2026">
+        <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+        <input type="hidden" name="leadSource" id="leadSource" value="">
+        <input type="hidden" name="services" id="servicesField" value="">
+
+        <div class="row2">
+          <div><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+          <div><label for="postcode">Postcode</label><input type="text" id="postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 12047" required></div>
+        </div>
+
+        <div class="row2">
+          <div><label for="phone">WhatsApp / phone <span class="opt">(or email)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+49 …"></div>
+          <div><label for="email">Email <span class="opt">(or phone)</span></label><input type="email" id="email" name="email" autocomplete="email"></div>
+        </div>
+        <p class="err" id="errContact">Please add a phone number or an email, so I can reply.</p>
+
+        <div class="row2">
+          <div>
+            <label for="size">Home size</label>
+            <select id="size" name="size" required>
+              <option value="">Choose…</option>
+              <option>Studio or 1 room (about 3 h, €66)</option>
+              <option>2 rooms (about 3.5 h, €77)</option>
+              <option>3 rooms (about 4.5 h, €99)</option>
+              <option>Bigger, or not sure</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" name="preferredDate" min="2026-12-01" max="2026-12-23" required>
+            <p class="hint">Monday to Friday, mornings from 8:00</p>
+          </div>
+        </div>
+        <p class="err" id="errDate">Please choose a weekday between today and 23 December.</p>
+
+        <fieldset>
+          <legend>What do you need? <span class="opt" style="font-weight:400;color:var(--muted)">(choose any)</span></legend>
+          <div class="chips">
+            <label class="chip" style="margin:0;font-weight:400"><input type="checkbox" value="Kitchen and bathroom"><span>Kitchen &amp; bathroom</span></label>
+            <label class="chip" style="margin:0;font-weight:400"><input type="checkbox" value="Dusting, vacuuming, mopping"><span>Dusting, vacuuming, mopping</span></label>
+            <label class="chip" style="margin:0;font-weight:400"><input type="checkbox" value="Guest room"><span>Guest room</span></label>
+            <label class="chip" style="margin:0;font-weight:400"><input type="checkbox" value="Light organizing"><span>Light organizing</span></label>
+            <label class="chip" style="margin:0;font-weight:400"><input type="checkbox" value="Deep clean quote"><span>Deep clean quote</span></label>
+          </div>
+        </fieldset>
+
+        <div><label for="message">Anything I should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="e.g. guests arrive on 20 December, cat at home, 4th floor without lift"></textarea></div>
+
+        <label class="check"><input type="checkbox" name="consent" value="yes" id="consent" required><span>I agree that Ligpit uses my details to reply to this request. See the <a href="/legal/privacy">privacy policy</a>.</span></label>
+        <p class="err" id="errConsent">Please tick the box so I'm allowed to reply.</p>
+
+        <button class="btn btn-olive" type="submit" id="sendBtn">Send my request</button>
+        <p class="err" id="errSend">Sorry, that didn't send. Please try again or message me on WhatsApp.</p>
+      </form>
+      <div class="thanks" role="status" aria-live="polite">
+        <h3>Thank you!</h3>
+        <p>I'll reply on WhatsApp or by email, usually within 1 business day, to confirm your date and price.</p>
+        <p style="margin-top:16px"><a href="/">Back to ligpit.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbar">
+      <span>© 2026 Ligpit · Lily Yap · Berlin · <a href="mailto:hello@ligpit.com">hello@ligpit.com</a></span>
+      <nav aria-label="Legal">
+        <a href="/legal/impressum">Impressum</a>
+        <a href="/legal/privacy">Datenschutz / Privacy Policy</a>
+      </nav>
+    </div>
+    <p class="credit">Restore Order. Reclaim Calm. · Poster image is an illustration, not a client's home.</p>
+  </div>
+</footer>
+
+<script>
+{
+  /* ===== CONFIG: change here if dates or the phone number change ===== */
+  const CONFIG = {
+    lastDay: "2026-12-23",            // last cleaning day of the Christmas offer
+    whatsapp: "4915158845018",
+    waText: "Hi Lily, I'd like a Christmas cleaning in December. My postcode is "
+  };
+  /* ==================================================================== */
+
+  const pad = n => String(n).padStart(2, "0");
+  const now = new Date();
+  const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+  // 1) After the last day: hide booking parts and show the "closed" notice
+  if (today > CONFIG.lastDay) document.body.classList.add("is-closed");
+
+  // 2) WhatsApp links with a ready-made first message
+  const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.waText);
+  for (const id of ["waTop", "waForm"]) { const a = document.getElementById(id); if (a) a.href = wa; }
+
+  // 3) Where did this visitor come from? (utm_source, e.g. chatgpt / instagram / facebook)
+  const params = new URLSearchParams(location.search);
+  let source = params.get("utm_source") || "";
+  if (!source && document.referrer) { try { source = "referrer: " + new URL(document.referrer).hostname; } catch (e) {} }
+  const campaign = params.get("utm_campaign");
+  document.getElementById("leadSource").value = (source || "direct") + (campaign ? " / " + campaign : "");
+
+  // 4) Date picker: from today (or 1 Dec) until the last day
+  const dateEl = document.getElementById("date");
+  dateEl.min = today > "2026-12-01" ? today : "2026-12-01";
+  dateEl.max = CONFIG.lastDay;
+
+  // 5) Already sent (no-JavaScript fallback redirect)?
+  const wrap = document.getElementById("formWrap");
+  if (params.get("sent") === "1") wrap.classList.add("sent");
+
+  // 6) Check and send the form
+  const form = document.getElementById("xform");
+  const show = (id, on) => document.getElementById(id).classList.toggle("show", on);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const phone = form.phone.value.trim(), email = form.email.value.trim();
+    const d = dateEl.value;
+    const day = d ? new Date(d + "T12:00:00").getDay() : -1;
+    const okContact = !!(phone || email);
+    const okDate = !!d && d >= dateEl.min && d <= dateEl.max && day > 0 && day < 6;
+    const okConsent = form.consent.checked;
+    show("errContact", !okContact); show("errDate", !okDate); show("errConsent", !okConsent);
+    if (!form.name.value.trim() || !form.postcode.value.trim() || !form.size.value) { form.reportValidity(); return; }
+    if (!okContact || !okDate || !okConsent) return;
+
+    const picked = [...form.querySelectorAll(".chips input:checked")].map(i => i.value);
+    document.getElementById("servicesField").value = picked.join(", ") || "not specified";
+
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true; btn.textContent = "Sending…"; show("errSend", false);
+    try {
+      const body = new URLSearchParams(new FormData(form)).toString();
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      if (!res.ok) throw new Error(res.status);
+      wrap.classList.add("sent");
+      wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (err) {
+      show("errSend", true);
+      btn.disabled = false; btn.textContent = "Send my request";
+    }
+  });
+}
+</script>
+</body>
+</html>
