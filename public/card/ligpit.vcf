@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Yap;Lily;;;
+FN:Lily Yap
+ORG:Ligpit
+TITLE:Founder
+TEL;TYPE=CELL,VOICE,PREF:+4915158845018
+EMAIL;TYPE=INTERNET,WORK,PREF:hello@ligpit.com
+ADR;TYPE=WORK:;;;Berlin;;;Germany
+URL:https://ligpit.com
+item1.URL:https://www.instagram.com/ligpit.berlin/
+item1.X-ABLabel:Instagram
+item2.URL:https://www.facebook.com/ligpit.berlin/
+item2.X-ABLabel:Facebook
+END:VCARD
