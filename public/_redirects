@@ -1,3 +1,9 @@
+# ligpit.de always goes to ligpit.com
+http://ligpit.de/*         https://ligpit.com/:splat    301!
+https://ligpit.de/*        https://ligpit.com/:splat    301!
+http://www.ligpit.de/*     https://ligpit.com/:splat    301!
+https://www.ligpit.de/*    https://ligpit.com/:splat    301!
+
 /christmas    /    301!
 /christmas/*  /    301!
 /*    /app.html   200
