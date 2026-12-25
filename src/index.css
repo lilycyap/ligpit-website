@@ -1,3 +1,6 @@
+@font-face { font-family: Cormorant; font-weight: 500; font-display: swap; src: url("/fonts/cormorant-500.woff2") format("woff2"); }
+@font-face { font-family: Montserrat; font-weight: 100 900; font-display: swap; src: url("/fonts/montserrat.woff2") format("woff2"); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,11 +10,13 @@ html {
 }
 
 body {
-  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Montserrat, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: #2B2B2B;
-  background-color: #FAF7F2;
+  background-color: #F2EFEA;
 }
 
 h1, h2, h3, h4 {
-  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-family: Cormorant, Georgia, "Iowan Old Style", "Times New Roman", serif;
 }
+
+h1, h2, h3, h4 { font-weight: 500; }

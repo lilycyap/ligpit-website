@@ -4,21 +4,14 @@
 // German version is primary.
 // Business identifier verified against the BZSt W-IdNr. notice dated 16.07.2026.
 
+import { Hero } from "../../components/Design";
+
 export default function Impressum() {
   return (
-    <div className="bg-cream">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div className="mb-8">
-          <p className="text-sm uppercase tracking-[0.18em] text-gold font-medium mb-3">
-            Legal notice
-          </p>
-
-          <h1 className="font-serif text-4xl text-charcoal">
-            Impressum
-          </h1>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-olive/15 p-6 sm:p-8 space-y-7 text-sm text-charcoal/80 leading-relaxed">
+    <div className="l-legal">
+      <Hero loc="Legal notice" title={<>Impressum.</>}  />
+      <div className="l-wrap l-sec" style={{ paddingInline: "clamp(20px,4vw,40px)" }}>
+        <div className="max-w-3xl space-y-7 text-[15px] text-charcoal/80 leading-relaxed">
           <section>
             <h2 className="font-semibold text-charcoal mb-2">
               Angaben gemäß § 5 DDG
@@ -41,7 +34,7 @@ export default function Impressum() {
               Telefon / WhatsApp:{" "}
               <a
                 href="tel:+4915158845018"
-                className="text-olive hover:text-charcoal"
+                className="text-teal underline underline-offset-4 hover:text-charcoal"
               >
                 +49 151 58845018
               </a>
@@ -51,7 +44,7 @@ export default function Impressum() {
               E-Mail:{" "}
               <a
                 href="mailto:hello@ligpit.com"
-                className="text-olive hover:text-charcoal"
+                className="text-teal underline underline-offset-4 hover:text-charcoal"
               >
                 hello@ligpit.com
               </a>
@@ -81,8 +74,8 @@ export default function Impressum() {
             </p>
           </section>
 
-          <div className="border-t border-olive/15 pt-5">
-            <p className="text-xs text-charcoal/55 leading-relaxed">
+          <div className="border-t border-[#d6d1c7] pt-5">
+            <p className="text-[13px] text-charcoal/75 leading-relaxed">
               English note: This legal notice is provided primarily in
               German. The German information above is the authoritative
               version.

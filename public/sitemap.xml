@@ -1,59 +1,227 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ligpit.com/</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/"/>
   </url>
   <url>
     <loc>https://ligpit.com/services</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services"/>
   </url>
   <url>
-    <loc>https://ligpit.com/services/home-clean</loc>
-    <lastmod>2026-08-29</lastmod>
+    <loc>https://ligpit.com/de/services</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/services/one-time-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/one-time-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/one-time-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/one-time-clean"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/services/one-time-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/one-time-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/one-time-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/one-time-clean"/>
   </url>
   <url>
     <loc>https://ligpit.com/services/first-reset-clean</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/first-reset-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/first-reset-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/first-reset-clean"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/services/first-reset-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/first-reset-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/first-reset-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/first-reset-clean"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/services/move-out-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/move-out-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/move-out-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/move-out-clean"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/services/move-out-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/move-out-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/move-out-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/move-out-clean"/>
   </url>
   <url>
     <loc>https://ligpit.com/services/office-clean</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/office-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/office-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/office-clean"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/services/office-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/office-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/office-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/office-clean"/>
   </url>
   <url>
     <loc>https://ligpit.com/services/light-organizing</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/light-organizing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/light-organizing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/light-organizing"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/services/light-organizing</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/light-organizing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/light-organizing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/light-organizing"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/services/home-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/home-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/home-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/home-clean"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/services/home-clean</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/home-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/home-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/home-clean"/>
   </url>
   <url>
     <loc>https://ligpit.com/pricing</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/pricing"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/pricing</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/pricing"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/feedback</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/feedback"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/feedback"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/feedback"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/feedback</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/feedback"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/feedback"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/feedback"/>
   </url>
   <url>
     <loc>https://ligpit.com/how-it-works</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/how-it-works</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/how-it-works"/>
   </url>
   <url>
     <loc>https://ligpit.com/about</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/about"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/about</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/about"/>
   </url>
   <url>
     <loc>https://ligpit.com/faq</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/faq"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/faq</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/faq"/>
   </url>
   <url>
     <loc>https://ligpit.com/contact</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/contact"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/contact</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/contact"/>
   </url>
   <url>
     <loc>https://ligpit.com/legal/impressum</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/legal/impressum"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/legal/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/legal/impressum"/>
+  </url>
+  <url>
+    <loc>https://ligpit.com/de/legal/impressum</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/legal/impressum"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/legal/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/legal/impressum"/>
   </url>
   <url>
     <loc>https://ligpit.com/legal/privacy</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/legal/privacy"/>
   </url>
   <url>
-    <loc>https://ligpit.com/christmas/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://ligpit.com/de/legal/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/legal/privacy"/>
   </url>
 </urlset>

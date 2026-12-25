@@ -1,36 +1,16 @@
 // src/components/ScrollToTop.jsx
-
-import { useEffect } from "react";
+// Every menu click opens the page at the top, also when you are already on that page.
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { key, hash } = useLocation();
 
-  useEffect(() => {
-    // If the URL contains a section anchor such as #feedback,
-    // wait for the page to render and scroll to that section.
-    if (hash) {
-      const timer = window.setTimeout(() => {
-        const element = document.querySelector(hash);
-
-        if (element) {
-          element.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
-      }, 100);
-
-      return () => window.clearTimeout(timer);
-    }
-
-    // Normal route change → go to top
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "auto",
-    });
-  }, [pathname, hash]);
+  useLayoutEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [key, hash]);
 
   return null;
 }

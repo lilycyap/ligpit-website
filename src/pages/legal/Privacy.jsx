@@ -19,9 +19,11 @@
 //
 // Last updated: 29 August 2026
 
+import { Hero } from "../../components/Design";
+
 function Section({ n, deTitle, children }) {
   return (
-    <div className="border-b border-olive/15 pb-6 mb-6 last:border-b-0 last:mb-0 last:pb-0">
+    <div className="border-b border-[#d6d1c7] pb-6 mb-6 last:border-b-0 last:mb-0 last:pb-0">
       <h2 className="font-serif text-xl text-charcoal mb-3">
         {n}. {deTitle}
       </h2>
@@ -33,8 +35,8 @@ function Section({ n, deTitle, children }) {
 
 function EN({ children }) {
   return (
-    <div className="mt-3 rounded-xl bg-cream/45 px-4 py-3 text-xs text-charcoal/55 leading-relaxed">
-      <span className="font-medium text-charcoal/65">
+    <div className="mt-3 rounded-md bg-cream px-4 py-3 text-[13px] text-charcoal/75 leading-relaxed">
+      <span className="font-medium text-charcoal/75">
         English:{" "}
       </span>
       {children}
@@ -44,29 +46,10 @@ function EN({ children }) {
 
 export default function Privacy() {
   return (
-    <div className="bg-cream">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        {/* HEADER */}
-        <div className="mb-8">
-          <p className="text-sm uppercase tracking-[0.18em] text-gold font-medium mb-3">
-            Legal &amp; Privacy
-          </p>
-
-          <h1 className="font-serif text-4xl sm:text-5xl text-charcoal">
-            Datenschutzerklärung
-          </h1>
-
-          <p className="mt-3 text-sm text-charcoal/60 leading-relaxed">
-            Privacy Policy — Die deutsche Fassung ist maßgeblich.
-            Englische Erläuterungen dienen der besseren Verständlichkeit.
-          </p>
-
-          <p className="mt-2 text-xs text-charcoal/45">
-            Stand: 29. August 2026
-          </p>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-olive/15 p-6 sm:p-8 text-sm text-charcoal/80 leading-relaxed">
+    <div className="l-legal">
+      <Hero loc="Legal and privacy" title={<>Datenschutzerklärung.</>} sub="Privacy Policy — Die deutsche Fassung ist maßgeblich. Englische Erläuterungen dienen der besseren Verständlichkeit. Stand: 29. August 2026" />
+      <div className="l-wrap l-sec" style={{ paddingInline: "clamp(20px,4vw,40px)" }}>
+        <div className="max-w-3xl text-[15px] text-charcoal/80 leading-relaxed">
           {/* =========================================================
               1
               ========================================================= */}
@@ -132,7 +115,7 @@ export default function Privacy() {
                 E-Mail:{" "}
                 <a
                   href="mailto:hello@ligpit.com"
-                  className="text-olive hover:text-charcoal"
+                  className="text-teal underline underline-offset-4 hover:text-charcoal"
                 >
                   hello@ligpit.com
                 </a>
@@ -142,7 +125,7 @@ export default function Privacy() {
                 Telefon / WhatsApp:{" "}
                 <a
                   href="tel:+4915158845018"
-                  className="text-olive hover:text-charcoal"
+                  className="text-teal underline underline-offset-4 hover:text-charcoal"
                 >
                   +49 151 58845018
                 </a>
@@ -265,7 +248,7 @@ export default function Privacy() {
               </li>
             </ul>
 
-            <p className="mt-3 text-charcoal/60">
+            <p className="mt-3 text-charcoal/75">
               Bitte geben Sie im Anfrageformular keine Türcodes,
               Alarmdaten, Schlüsselorte, Passwörter oder andere
               besonders sensible Zugangsinformationen an.
@@ -433,7 +416,7 @@ export default function Privacy() {
               bearbeitet werden kann.
             </p>
 
-            <p className="mt-3 text-charcoal/60">
+            <p className="mt-3 text-charcoal/75">
               Anbieter: Netlify, Inc. und/oder verbundene
               Unternehmen. Die Datenverarbeitung richtet sich
               zusätzlich nach den jeweils geltenden Vereinbarungen
@@ -468,7 +451,7 @@ export default function Privacy() {
               oder per E-Mail kontaktieren.
             </p>
 
-            <p className="mt-3 text-charcoal/60">
+            <p className="mt-3 text-charcoal/75">
               Für die Verarbeitung durch WhatsApp / Meta gelten
               zusätzlich deren eigene Datenschutzbestimmungen.
             </p>
@@ -496,7 +479,7 @@ export default function Privacy() {
               und verarbeitet.
             </p>
 
-            <p className="mt-3 text-charcoal/60">
+            <p className="mt-3 text-charcoal/75">
               Für die geschäftliche E-Mail-Kommunikation wird
               derzeit Namecheap Private Email verwendet.
             </p>
@@ -854,7 +837,7 @@ export default function Privacy() {
               Ligpit unter{" "}
               <a
                 href="mailto:hello@ligpit.com"
-                className="text-olive hover:text-charcoal"
+                className="text-teal underline underline-offset-4 hover:text-charcoal"
               >
                 hello@ligpit.com
               </a>{" "}
@@ -901,7 +884,7 @@ export default function Privacy() {
                 E-Mail:{" "}
                 <a
                   href="mailto:mailbox@datenschutz-berlin.de"
-                  className="text-olive hover:text-charcoal"
+                  className="text-teal underline underline-offset-4 hover:text-charcoal"
                 >
                   mailbox@datenschutz-berlin.de
                 </a>
@@ -913,7 +896,7 @@ export default function Privacy() {
                   href="https://www.datenschutz-berlin.de"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-olive hover:text-charcoal"
+                  className="text-teal underline underline-offset-4 hover:text-charcoal"
                 >
                   www.datenschutz-berlin.de
                 </a>
@@ -958,7 +941,7 @@ export default function Privacy() {
 
           {/* FOOT NOTE */}
           <div className="pt-1">
-            <p className="text-xs text-charcoal/45 leading-relaxed">
+            <p className="text-[13px] text-charcoal/75 leading-relaxed">
               Stand: 29. August 2026. Die englischen Erläuterungen
               dienen ausschließlich der besseren Verständlichkeit.
               Im Zweifel ist die deutsche Fassung maßgeblich.

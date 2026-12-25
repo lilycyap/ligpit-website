@@ -12,6 +12,9 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
+import { Hero } from "../components/Design";
+import { HELLO, STATUS, wa } from "../data/site";
+import { getLang } from "../i18n";
 
 const FORM_NAME = "ligpit-inquiry";
 const TOTAL_STEPS = 10;
@@ -20,38 +23,52 @@ const WHATSAPP_URL = "https://wa.me/4915158845018";
 
 const serviceOptions = [
   {
-    value: "Ligpit Home Clean",
-    title: "Home Clean",
+    value: "One-time cleaning",
+    title: "One-time cleaning",
     description:
-      "Regular or one-time cleaning for a home that is already reasonably manageable.",
+      "Kitchen, bathroom, floors and surfaces, when you need help once.",
     iconName: "home",
   },
   {
-    value: "Ligpit First Reset Clean",
-    title: "First Reset Clean",
+    value: "Deep cleaning",
+    title: "Deep cleaning",
     description:
-      "For a first visit, catch-up cleaning, or a space that needs extra attention.",
+      "More time for a space that needs catching up.",
     iconName: "sparkles",
   },
   {
-    value: "Ligpit Office Clean",
-    title: "Office Clean",
+    value: "Move-out cleaning",
+    title: "Move-out cleaning",
     description:
-      "Cleaning support for small offices, studios, treatment rooms, and workspaces.",
+      "For empty apartments before the handover. Trash removal and heavy carrying are not included.",
+    iconName: "sparkles",
+  },
+  {
+    value: "Office cleaning",
+    title: "Office cleaning",
+    description:
+      "Desks, kitchen, bathrooms, floors and trash.",
     iconName: "briefcase",
   },
   {
-    value: "Ligpit Light Organizing",
-    title: "Light Organizing",
+    value: "Light organizing",
+    title: "Light organizing",
     description:
-      "Sorting, grouping, folding, arranging, and creating simpler everyday systems.",
+      "Sorting, folding and putting things away in the areas you choose.",
     iconName: "layout-grid",
+  },
+  {
+    value: "Regular cleaning",
+    title: "Regular cleaning",
+    description:
+      "Waiting list: we contact you when a place opens.",
+    iconName: "home",
   },
   {
     value: "Not sure yet",
     title: "I'm not sure",
     description:
-      "Tell Ligpit about the space and your priorities, and a suitable starting point can be suggested.",
+      "Tell us about your space, and we'll suggest what fits.",
     iconName: "question",
   },
 ];
@@ -68,43 +85,41 @@ const sizeOptions = [
 
 const conditionOptions = [
   {
-    value: "Generally maintained",
-    title: "Generally maintained",
+    value: "Cleaned regularly",
+    title: "Cleaned regularly",
     description:
-      "The space mostly needs regular upkeep and routine attention.",
+      "The space needs its usual cleaning.",
   },
   {
-    value: "Needs some catch-up",
-    title: "Needs some catch-up",
+    value: "Needs some catching up",
+    title: "Needs some catching up",
     description:
-      "Some areas need extra attention beyond routine maintenance.",
+      "Some areas have been waiting for a while.",
   },
   {
-    value: "Needs a deeper reset",
-    title: "Needs a deeper reset",
+    value: "Needs deep cleaning",
+    title: "Needs deep cleaning",
     description:
-      "Several areas need more time, detailed cleaning, or catch-up work.",
+      "Several areas need more time.",
   },
   {
     value: "Not sure",
     title: "Not sure",
     description:
-      "That's completely fine. Ligpit can review the other details with you.",
+      "That's fine. We check it with you.",
   },
 ];
 
 const homePriorityOptions = [
   "General cleaning",
-  "Deep cleaning / catch-up cleaning",
   "Bathroom / limescale",
   "Kitchen / grease",
   "Floors / vacuuming and mopping",
   "Dusting and surfaces",
-  "Light organizing / resetting",
-  "Whole-home reset",
+  "Tidying or light organizing",
+  "Deep cleaning everywhere",
   "Preparing for guests",
-  "Move-in / move-out reset",
-  "Recurring maintenance",
+  "Move-in or move-out",
   "Something else",
 ];
 
@@ -114,19 +129,18 @@ const officePriorityOptions = [
   "Kitchen / pantry",
   "Bathrooms",
   "Floors",
-  "Trash / bins",
-  "Catch-up cleaning",
-  "Recurring maintenance",
-  "Light organizing / resetting",
+  "Trash",
+  "Catching up",
+  "Tidying or light organizing",
   "Something else",
 ];
 
 const organizingPriorityOptions = [
   "Sorting and grouping",
   "Folding and arranging",
-  "Everyday reset / tidying",
+  "Everyday tidying",
   "Wardrobe or storage area",
-  "Light decluttering with guidance",
+  "Sorting things out together",
   "Creating simple systems",
   "Combine with cleaning",
   "Something else",
@@ -134,35 +148,37 @@ const organizingPriorityOptions = [
 
 const homeFrequencyOptions = [
   "One-time",
-  "Weekly",
-  "Every two weeks",
-  "Monthly",
+  "Weekly (waiting list)",
+  "Every two weeks (waiting list)",
   "Not sure yet",
 ];
 
+const regularFrequencyOptions = ["Weekly (waiting list)", "Every two weeks (waiting list)", "Not sure yet"];
+
+const oneTimeFrequencyOptions = ["One-time", "Not sure yet"];
+
 const resetFrequencyOptions = [
-  "One-time First Reset",
-  "First Reset, then recurring maintenance",
+  "One-time deep cleaning",
+  "Deep cleaning, then regular cleaning (waiting list)",
   "Not sure yet",
 ];
 
 const officeFrequencyOptions = [
   "One-time",
-  "Weekly",
-  "Every two weeks",
-  "Monthly",
+  "Weekly (waiting list)",
+  "Every two weeks (waiting list)",
   "Not sure yet",
 ];
 
 const organizingFrequencyOptions = [
   "One-time",
-  "Recurring organizing support",
+  "Regular visits (waiting list)",
   "Not sure yet",
 ];
 
 const homePracticalOptions = [
-  "Pets in the home",
-  "Baby or young children at home",
+  "Pets",
+  "Babies or young children",
   "Special access considerations",
   "I can share space photos privately if needed",
 ];
@@ -204,8 +220,8 @@ const suppliesOptions = [
 ];
 
 const sourceOptions = [
-  "Facebook — Ligpit page / post",
-  "Facebook — group / recommendation",
+  "Facebook: Ligpit page or post",
+  "Facebook: group or recommendation",
   "Instagram",
   "Google Search",
   "WhatsApp",
@@ -288,10 +304,10 @@ function ChoiceCard({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`w-full h-full text-left rounded-2xl border px-4 py-4 transition-all ${
+      className={`w-full h-full text-left rounded-md border px-4 py-4 transition-all ${
         selected
           ? "border-olive bg-olive/10 ring-2 ring-olive/15"
-          : "border-olive/15 bg-white hover:border-olive/40 hover:bg-cream/40"
+          : "border-[#d6d1c7] bg-white hover:border-olive/40 hover:bg-cream"
       }`}
     >
       <div className="flex items-start gap-3">
@@ -303,7 +319,7 @@ function ChoiceCard({
           </p>
 
           {description && (
-            <p className="mt-1 text-xs sm:text-sm text-charcoal/60 leading-relaxed">
+            <p className="mt-1 text-[13px] sm:text-sm text-charcoal/75 leading-relaxed">
               {description}
             </p>
           )}
@@ -325,12 +341,12 @@ function SimpleChoice({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={selected}
-      className={`rounded-xl border px-4 py-3.5 text-left text-sm transition ${
+      className={`rounded-md border px-4 py-3.5 text-left text-sm transition ${
         selected
           ? "border-olive bg-olive/10 text-charcoal ring-1 ring-olive/10"
           : disabled
-          ? "border-olive/10 text-charcoal/30 cursor-not-allowed"
-          : "border-olive/15 bg-white text-charcoal/75 hover:border-olive/40"
+          ? "border-[#d6d1c7] text-charcoal/30 cursor-not-allowed"
+          : "border-[#d6d1c7] bg-white text-charcoal/75 hover:border-olive/40"
       }`}
     >
       <span className="flex items-center justify-between gap-3">
@@ -349,8 +365,8 @@ function SimpleChoice({
 
 function SummaryRow({ label, children }) {
   return (
-    <div className="flex items-start justify-between gap-5 py-2.5 border-b border-olive/10 last:border-b-0">
-      <dt className="text-charcoal/50">
+    <div className="flex items-start justify-between gap-5 py-2.5 border-b border-[#d6d1c7] last:border-b-0">
+      <dt className="text-charcoal/75">
         {label}
       </dt>
 
@@ -381,14 +397,14 @@ export default function Contact() {
     useState("");
 
   const isOffice =
-    form.service === "Ligpit Office Clean" ||
+    form.service === "Office cleaning" ||
     (form.service === "Not sure yet" &&
       form.unsureSpaceType ===
-        "Office / workspace");
+        "Office");
 
   const isLightOrganizing =
     form.service ===
-    "Ligpit Light Organizing";
+    "Light organizing";
 
   const progress = Math.round(
     (step / TOTAL_STEPS) * 100
@@ -585,52 +601,62 @@ export default function Contact() {
   }
 
   function getSuggestedService() {
+    if (form.service === "Move-out cleaning") {
+      return "Move-out cleaning";
+    }
+
     if (isOffice) {
-      return "Ligpit Office Clean";
+      return "Office cleaning";
     }
 
     if (
       form.service ===
-      "Ligpit Light Organizing"
+      "Light organizing"
     ) {
-      return "Ligpit Light Organizing";
+      return "Light organizing";
     }
 
     if (
       form.service ===
-      "Ligpit First Reset Clean"
+      "Deep cleaning"
     ) {
-      return "Ligpit First Reset Clean";
+      return "Deep cleaning";
     }
 
     const strongResetSignal =
       form.currentCondition ===
-        "Needs a deeper reset" ||
+        "Needs deep cleaning" ||
       form.mainPriorities.includes(
-        "Deep cleaning / catch-up cleaning"
+        "Deep cleaning"
       ) ||
       form.mainPriorities.includes(
-        "Whole-home reset"
+        "Deep cleaning everywhere"
       ) ||
       form.mainPriorities.includes(
-        "Move-in / move-out reset"
+        "Move-in or move-out"
       );
 
     if (strongResetSignal) {
-      return "Ligpit First Reset Clean";
+      return "Deep cleaning";
     }
 
     if (
       form.service ===
       "Not sure yet" &&
       form.mainPriorities.includes(
-        "Light organizing / resetting"
+        "Tidying or light organizing"
       )
     ) {
-      return "Ligpit Light Organizing";
+      return "Light organizing";
     }
 
-    return "Ligpit Home Clean";
+    if (
+      form.service !== "Regular cleaning" && !form.frequency.includes("waiting list")
+    ) {
+      return "One-time cleaning";
+    }
+
+    return "Regular cleaning";
   }
 
   function getFrequencyOptions(
@@ -638,31 +664,35 @@ export default function Contact() {
   ) {
     if (
       service ===
-      "Ligpit Office Clean"
+      "Office cleaning"
     ) {
       return officeFrequencyOptions;
     }
 
     if (
       service ===
-      "Ligpit First Reset Clean"
+      "Deep cleaning"
     ) {
       return resetFrequencyOptions;
     }
 
     if (
       service ===
-      "Ligpit Light Organizing"
+      "Light organizing"
     ) {
       return organizingFrequencyOptions;
     }
+
+    if (service === "Move-out cleaning") return ["One-time"];
+    if (form.service === "One-time cleaning") return oneTimeFrequencyOptions;
+    if (form.service === "Regular cleaning") return regularFrequencyOptions;
 
     return homeFrequencyOptions;
   }
 
   function getSpaceType() {
     if (isOffice) {
-      return "Office / workspace";
+      return "Office";
     }
 
     return "Home";
@@ -674,7 +704,7 @@ export default function Contact() {
       "I'm flexible"
     ) {
       return form.cleaningTimingNotes
-        ? `Flexible — ${form.cleaningTimingNotes}`
+        ? `Flexible: ${form.cleaningTimingNotes}`
         : "Flexible";
     }
 
@@ -688,7 +718,10 @@ export default function Contact() {
         form.preferredCleaningDate
       ) {
         parts.push(
-          form.preferredCleaningDate
+          new Date(`${form.preferredCleaningDate}T12:00`).toLocaleDateString(
+            getLang() === "de" ? "de-DE" : "en-GB",
+            { day: "numeric", month: "long", year: "numeric" }
+          )
         );
       }
 
@@ -769,7 +802,7 @@ export default function Contact() {
           "Not sure yet" &&
         !form.unsureSpaceType
       ) {
-        return "Please tell Ligpit whether this is mainly for a home or workspace.";
+        return "Please tell us if this is mainly for a home or an office.";
       }
     }
 
@@ -777,7 +810,7 @@ export default function Contact() {
       currentStep === 2 &&
       !form.area.trim()
     ) {
-      return "Please enter the Berlin postcode or neighbourhood.";
+      return "Please enter the Berlin postal code or neighborhood.";
     }
 
     if (
@@ -831,7 +864,7 @@ export default function Contact() {
     if (currentStep === 8) {
       if (!isOffice) {
         if (!form.propertyType) {
-          return "Please tell Ligpit what type of home this is.";
+          return "Please tell us what type of home this is.";
         }
 
         if (
@@ -864,7 +897,7 @@ export default function Contact() {
       if (
         !form.preferredContactMethod
       ) {
-        return "Please choose how you would prefer Ligpit to reply.";
+        return "Please choose how you would like us to reply.";
       }
 
       if (
@@ -952,7 +985,7 @@ export default function Contact() {
 
     if (!form.contactConsent) {
       setConsentError(
-        "Please confirm that Ligpit may contact you about this inquiry."
+        "Please confirm that we may contact you about this request."
       );
 
       scrollToConsent();
@@ -1100,7 +1133,7 @@ export default function Contact() {
       console.error(error);
 
       setErrorMessage(
-        "Something went wrong sending your inquiry. Please try again or contact Ligpit through WhatsApp."
+        "Your request was not sent. Please try again or message us on WhatsApp."
       );
     } finally {
       setSubmitting(false);
@@ -1108,41 +1141,20 @@ export default function Contact() {
   }
 
   return (
-    <div className="bg-cream min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        {/* INTRO */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <p className="text-sm uppercase tracking-[0.2em] text-gold font-medium mb-3">
-            Request availability
-          </p>
-
-          <h1 className="font-serif text-3xl sm:text-4xl text-charcoal">
-            Tell Ligpit about your
-            space
-          </h1>
-
-          <p className="mt-3 text-sm sm:text-base text-charcoal/70 leading-relaxed">
-            Answer a few short
-            questions one at a time.
-            You&apos;ll only see
-            details relevant to your
-            request.
-          </p>
-
-          <p className="mt-2 text-xs text-charcoal/50 leading-relaxed">
-            This is an inquiry, not an
-            instant booking.
-            Availability, scope, and
-            the estimate are reviewed
-            before anything is
-            confirmed.
-          </p>
+    <div className="l-beige">
+      <Hero corner="sofa" loc="Contact form" title="Request a date." sub="A few short questions, one at a time. This is a request, not an instant booking: we confirm tasks, date and price with you first." />
+      <div className="l-wrap l-side l-contact">
+        <div>
+          <h2 className="l-h2">Tell us about your space</h2>
+          <p style={{ marginTop: 18, fontWeight: 600 }}>{STATUS}</p>
+          <p style={{ marginTop: 14 }}>We communicate in English. You're welcome to write in German. We usually reply within 24 hours.</p>
+          <p style={{ marginTop: 14 }}>In a hurry? <a className="l-link" href={wa(HELLO)} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.</p>
         </div>
 
         {/* WIZARD */}
         <div
           ref={wizardRef}
-          className="scroll-mt-24 bg-white rounded-3xl border border-olive/15 shadow-sm overflow-hidden"
+          className="l-form"
         >
           {!submitted ? (
             <form
@@ -1168,13 +1180,13 @@ export default function Contact() {
               </p>
 
               {/* PROGRESS */}
-              <div className="border-b border-olive/10 px-5 sm:px-8 pt-5 pb-4">
+              <div className="border-b border-[#d6d1c7] px-5 sm:px-8 pt-5 pb-4">
                 <div className="flex items-center justify-between gap-4 mb-2">
-                  <p className="text-xs uppercase tracking-[0.14em] text-charcoal/45">
+                  <p className="text-[13px] text-charcoal/75">
                     Your request
                   </p>
 
-                  <p className="text-xs text-charcoal/50">
+                  <p className="text-[13px] text-charcoal/75">
                     {progress}% complete
                   </p>
                 </div>
@@ -1194,7 +1206,7 @@ export default function Contact() {
                   <div
                     role="alert"
                     aria-live="polite"
-                    className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                    className="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                   >
                     {errorMessage}
                   </div>
@@ -1203,20 +1215,16 @@ export default function Contact() {
                 {/* STEP 1 */}
                 {step === 1 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Starting point
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      What can Ligpit
-                      help you with?
+                      What do you need?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
-                      Choose the closest
-                      match. You do not
-                      need to choose
-                      perfectly.
+                    <p className="mt-2 text-sm text-charcoal/75">
+                      Choose the closest match. You don't need to choose perfectly.
                     </p>
 
                     <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1260,17 +1268,15 @@ export default function Contact() {
 
                     {form.service ===
                       "Not sure yet" && (
-                      <div className="mt-6 rounded-2xl border border-olive/15 bg-cream/40 p-5">
+                      <div className="mt-6 rounded-md border border-[#d6d1c7] bg-cream p-5">
                         <p className="text-sm font-medium text-charcoal">
-                          Is this mainly
-                          for a home or a
-                          workspace?
+                          Is this mainly for a home or an office?
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                           {[
                             "Home",
-                            "Office / workspace",
+                            "Office",
                           ].map(
                             (option) => (
                               <SimpleChoice
@@ -1300,7 +1306,7 @@ export default function Contact() {
                 {/* STEP 2 */}
                 {step === 2 && (
                   <section className="max-w-xl">
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Location
                     </p>
 
@@ -1309,9 +1315,9 @@ export default function Contact() {
                       space?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60 leading-relaxed">
-                      A postcode or
-                      neighbourhood is
+                    <p className="mt-2 text-sm text-charcoal/75 leading-relaxed">
+                      A postal code or
+                      neighborhood is
                       enough. Please
                       don&apos;t enter
                       your full private
@@ -1322,8 +1328,8 @@ export default function Contact() {
                       htmlFor="area"
                       className="block text-sm font-medium text-charcoal mt-7 mb-2"
                     >
-                      Berlin postcode or
-                      neighbourhood
+                      Berlin postal code or
+                      neighborhood
                     </label>
 
                     <input
@@ -1341,16 +1347,11 @@ export default function Contact() {
                       }
                       placeholder="e.g. 12043 Neukölln"
                       autoComplete="postal-code"
-                      className="w-full rounded-xl border border-olive/25 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-olive/30"
+                      className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-olive/30"
                     />
 
-                    <p className="mt-3 text-xs text-charcoal/50 leading-relaxed">
-                      Location and travel
-                      practicality are
-                      reviewed before
-                      availability and
-                      the estimate are
-                      confirmed.
+                    <p className="mt-3 text-[13px] text-charcoal/75 leading-relaxed">
+                      Travel is included within 10 km of Hermannplatz. Further away in Berlin, it is €10 per visit.
                     </p>
                   </section>
                 )}
@@ -1358,7 +1359,7 @@ export default function Contact() {
                 {/* STEP 3 */}
                 {step === 3 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Space
                     </p>
 
@@ -1367,7 +1368,7 @@ export default function Contact() {
                       large is it?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
+                    <p className="mt-2 text-sm text-charcoal/75">
                       A rough estimate
                       is completely fine.
                     </p>
@@ -1399,7 +1400,7 @@ export default function Contact() {
                 {/* STEP 4 */}
                 {step === 4 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Current condition
                     </p>
 
@@ -1409,12 +1410,8 @@ export default function Contact() {
                       right now?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
-                      No judgment — this
-                      simply helps
-                      estimate the time
-                      realistically
-                      needed.
+                    <p className="mt-2 text-sm text-charcoal/75">
+                      No judgment. This helps us plan enough time. If things need putting away before we clean, tell us in the next step, because tidying takes extra time.
                     </p>
 
                     <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1460,7 +1457,7 @@ export default function Contact() {
                 {/* STEP 5 */}
                 {step === 5 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Priorities
                     </p>
 
@@ -1469,7 +1466,7 @@ export default function Contact() {
                       right now?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
+                    <p className="mt-2 text-sm text-charcoal/75">
                       Choose up to 3
                       priorities.
                     </p>
@@ -1532,9 +1529,7 @@ export default function Contact() {
                           htmlFor="priorityOther"
                           className="block text-sm font-medium text-charcoal mb-2"
                         >
-                          Tell Ligpit
-                          briefly what
-                          matters most
+                          Tell us what matters most
                         </label>
 
                         <textarea
@@ -1553,12 +1548,12 @@ export default function Contact() {
                             )
                           }
                           placeholder="e.g. hallway, storage area, specific room..."
-                          className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                          className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                         />
                       </div>
                     )}
 
-                    <p className="mt-4 text-xs text-charcoal/50">
+                    <p className="mt-4 text-[13px] text-charcoal/75">
                       {
                         form.mainPriorities
                           .length
@@ -1571,25 +1566,21 @@ export default function Contact() {
                 {/* STEP 6 */}
                 {step === 6 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Frequency
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      How often would
-                      you like support?
+                      How often would you like us to come?
                     </h2>
 
                     {suggestedService ===
-                      "Ligpit First Reset Clean" && (
-                      <p className="mt-2 text-sm text-charcoal/60 leading-relaxed">
+                      "Deep cleaning" && (
+                      <p className="mt-2 text-sm text-charcoal/75 leading-relaxed">
                         Based on the
                         service, condition,
                         or priorities you
-                        selected, a First
-                        Reset may be the
-                        better starting
-                        point.
+                        selected, deep cleaning may fit better.
                       </p>
                     )}
 
@@ -1620,7 +1611,7 @@ export default function Contact() {
                 {/* STEP 7 */}
                 {step === 7 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Timing
                     </p>
 
@@ -1682,7 +1673,7 @@ export default function Contact() {
                                   .value
                               )
                             }
-                            className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                            className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                           />
                         </div>
 
@@ -1693,7 +1684,7 @@ export default function Contact() {
                           >
                             Preferred
                             start time{" "}
-                            <span className="font-normal text-charcoal/40">
+                            <span className="font-normal text-charcoal/75">
                               optional
                             </span>
                           </label>
@@ -1714,7 +1705,7 @@ export default function Contact() {
                                   .value
                               )
                             }
-                            className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                            className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                           />
                         </div>
                       </div>
@@ -1726,7 +1717,7 @@ export default function Contact() {
                         className="block text-sm font-medium text-charcoal mb-2"
                       >
                         Timing note{" "}
-                        <span className="font-normal text-charcoal/40">
+                        <span className="font-normal text-charcoal/75">
                           optional
                         </span>
                       </label>
@@ -1747,7 +1738,7 @@ export default function Contact() {
                           )
                         }
                         placeholder="e.g. weekday mornings, after 18:00, next week"
-                        className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                        className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       />
                     </div>
                   </section>
@@ -1756,22 +1747,17 @@ export default function Contact() {
                 {/* STEP 8 */}
                 {step === 8 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Access &amp;
                       supplies
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      Anything Ligpit
-                      should plan for?
+                      Anything we should plan for?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60 leading-relaxed">
-                      These details help
-                      avoid unnecessary
-                      follow-up and make
-                      the estimate more
-                      realistic.
+                    <p className="mt-2 text-sm text-charcoal/75 leading-relaxed">
+                      These details help us plan the right hours.
                     </p>
 
                     {!isOffice && (
@@ -1809,7 +1795,7 @@ export default function Contact() {
                     {!isOffice &&
                       form.propertyType ===
                         "Apartment" && (
-                        <div className="mt-5 rounded-2xl border border-olive/15 bg-cream/35 p-5">
+                        <div className="mt-5 rounded-md border border-[#d6d1c7] bg-cream p-5">
                           <p className="text-sm font-medium text-charcoal">
                             Apartment
                             access
@@ -1819,7 +1805,7 @@ export default function Contact() {
                             <div>
                               <label
                                 htmlFor="floorLevel"
-                                className="block text-xs text-charcoal/55 mb-2"
+                                className="block text-[13px] text-charcoal/75 mb-2"
                               >
                                 Floor
                                 level
@@ -1840,7 +1826,7 @@ export default function Contact() {
                                       .value
                                   )
                                 }
-                                className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                                className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                               >
                                 <option value="">
                                   Select
@@ -1870,7 +1856,7 @@ export default function Contact() {
                             <div>
                               <label
                                 htmlFor="elevator"
-                                className="block text-xs text-charcoal/55 mb-2"
+                                className="block text-[13px] text-charcoal/75 mb-2"
                               >
                                 Elevator
                               </label>
@@ -1890,7 +1876,7 @@ export default function Contact() {
                                       .value
                                   )
                                 }
-                                className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                                className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                               >
                                 <option value="">
                                   Select
@@ -1921,16 +1907,14 @@ export default function Contact() {
                       )}
 
                     {isOffice && (
-                      <div className="mt-6 rounded-2xl border border-olive/15 bg-cream/35 p-5">
+                      <div className="mt-6 rounded-md border border-[#d6d1c7] bg-cream p-5">
                         <div>
                           <label
                             htmlFor="companyName"
                             className="block text-sm font-medium text-charcoal mb-2"
                           >
-                            Company or
-                            workspace
-                            name{" "}
-                            <span className="font-normal text-charcoal/40">
+                            Company or office name{" "}
+                            <span className="font-normal text-charcoal/75">
                               optional
                             </span>
                           </label>
@@ -1951,7 +1935,7 @@ export default function Contact() {
                                   .value
                               )
                             }
-                            className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                            className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                           />
                         </div>
 
@@ -1964,7 +1948,7 @@ export default function Contact() {
                             office
                             cleaning
                             period{" "}
-                            <span className="font-normal text-charcoal/40">
+                            <span className="font-normal text-charcoal/75">
                               optional
                             </span>
                           </label>
@@ -1984,7 +1968,7 @@ export default function Contact() {
                                   .value
                               )
                             }
-                            className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                            className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                           >
                             <option value="">
                               No
@@ -2022,11 +2006,11 @@ export default function Contact() {
                           <div>
                             <label
                               htmlFor="officeFloorLevel"
-                              className="block text-xs text-charcoal/55 mb-2"
+                              className="block text-[13px] text-charcoal/75 mb-2"
                             >
                               Floor
                               level{" "}
-                              <span className="text-charcoal/35">
+                              <span className="text-charcoal/75">
                                 optional
                               </span>
                             </label>
@@ -2046,7 +2030,7 @@ export default function Contact() {
                                     .value
                                 )
                               }
-                              className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                              className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                             >
                               <option value="">
                                 Select if
@@ -2077,10 +2061,10 @@ export default function Contact() {
                           <div>
                             <label
                               htmlFor="officeElevator"
-                              className="block text-xs text-charcoal/55 mb-2"
+                              className="block text-[13px] text-charcoal/75 mb-2"
                             >
                               Elevator{" "}
-                              <span className="text-charcoal/35">
+                              <span className="text-charcoal/75">
                                 optional
                               </span>
                             </label>
@@ -2100,7 +2084,7 @@ export default function Contact() {
                                     .value
                                 )
                               }
-                              className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                              className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                             >
                               <option value="">
                                 Select if
@@ -2169,7 +2153,7 @@ export default function Contact() {
                       <p className="text-sm font-medium text-charcoal mb-3">
                         Anything else
                         relevant?{" "}
-                        <span className="font-normal text-charcoal/40">
+                        <span className="font-normal text-charcoal/75">
                           optional
                         </span>
                       </p>
@@ -2206,7 +2190,7 @@ export default function Contact() {
                         Anything else
                         about access or
                         the space?{" "}
-                        <span className="font-normal text-charcoal/40">
+                        <span className="font-normal text-charcoal/75">
                           optional
                         </span>
                       </label>
@@ -2227,10 +2211,10 @@ export default function Contact() {
                           )
                         }
                         placeholder="e.g. call on arrival, quiet hours, special building access..."
-                        className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                        className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       />
 
-                      <p className="mt-2 text-xs text-charcoal/45 leading-relaxed">
+                      <p className="mt-2 text-[13px] text-charcoal/75 leading-relaxed">
                         Please
                         don&apos;t enter
                         door codes, key
@@ -2247,16 +2231,15 @@ export default function Contact() {
                 {/* STEP 9 */}
                 {step === 9 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Contact
                     </p>
 
                     <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                      How should Ligpit
-                      reply?
+                      How should we reply?
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
+                    <p className="mt-2 text-sm text-charcoal/75">
                       Only the contact
                       detail needed for
                       your preferred
@@ -2285,7 +2268,7 @@ export default function Contact() {
                               .value
                           )
                         }
-                        className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                        className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       />
                     </div>
 
@@ -2337,7 +2320,7 @@ export default function Contact() {
                           number
                           {form.preferredContactMethod ===
                             "Either is fine" && (
-                            <span className="font-normal text-charcoal/40">
+                            <span className="font-normal text-charcoal/75">
                               {" "}
                               optional
                               if email
@@ -2364,7 +2347,7 @@ export default function Contact() {
                             )
                           }
                           placeholder="+49..."
-                          className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                          className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                         />
                       </div>
                     )}
@@ -2382,7 +2365,7 @@ export default function Contact() {
                           address
                           {form.preferredContactMethod ===
                             "Either is fine" && (
-                            <span className="font-normal text-charcoal/40">
+                            <span className="font-normal text-charcoal/75">
                               {" "}
                               optional
                               if
@@ -2409,7 +2392,7 @@ export default function Contact() {
                                 .value
                             )
                           }
-                          className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                          className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                         />
                       </div>
                     )}
@@ -2419,7 +2402,7 @@ export default function Contact() {
                 {/* STEP 10 */}
                 {step === 10 && (
                   <section>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
+                    <p className="text-[13px] text-charcoal/75 font-medium mb-2">
                       Review
                     </p>
 
@@ -2427,20 +2410,14 @@ export default function Contact() {
                       Check your request
                     </h2>
 
-                    <p className="mt-2 text-sm text-charcoal/60">
-                      Nothing is booked
-                      yet. Ligpit will
-                      review this before
-                      confirming
-                      availability or an
-                      estimate.
+                    <p className="mt-2 text-sm text-charcoal/75">
+                      Nothing is booked yet. We confirm tasks, date and price with you first.
                     </p>
 
                     {/* SUGGESTION */}
-                    <div className="mt-6 rounded-2xl border border-olive/20 bg-cream/50 p-5">
-                      <p className="text-xs uppercase tracking-[0.14em] text-olive font-medium">
-                        Suggested
-                        starting point
+                    <div className="mt-6 rounded-md border border-[#a9a397] bg-cream p-5">
+                      <p className="text-[13px] text-olive font-medium">
+                        Our suggestion
                       </p>
 
                       <p className="mt-1 font-serif text-xl text-charcoal">
@@ -2451,7 +2428,7 @@ export default function Contact() {
                         "Not sure yet" &&
                         suggestedService !==
                           form.service && (
-                          <p className="mt-2 text-sm text-charcoal/65 leading-relaxed">
+                          <p className="mt-2 text-sm text-charcoal/75 leading-relaxed">
                             You initially
                             selected{" "}
                             <strong>
@@ -2464,8 +2441,7 @@ export default function Contact() {
                             and
                             priorities
                             you shared,
-                            Ligpit may
-                            recommend{" "}
+                            we may suggest{" "}
                             <strong>
                               {
                                 suggestedService
@@ -2478,22 +2454,15 @@ export default function Contact() {
                           </p>
                         )}
 
-                      <p className="mt-2 text-xs text-charcoal/55 leading-relaxed">
-                        This is an
-                        initial guide
-                        based on your
-                        answers. Final
-                        scope, timing,
-                        and estimate are
-                        confirmed after
-                        review.
+                      <p className="mt-2 text-[13px] text-charcoal/75 leading-relaxed">
+                        We confirm tasks, hours and price before you book.
                       </p>
                     </div>
 
                     {/* SUMMARY */}
-                    <div className="mt-5 rounded-2xl border border-olive/15 p-5">
+                    <div className="mt-5 rounded-md border border-[#d6d1c7] p-5">
                       <p className="text-sm font-medium text-charcoal mb-2">
-                        Your inquiry
+                        Your request
                       </p>
 
                       <dl className="text-sm">
@@ -2566,7 +2535,7 @@ export default function Contact() {
                       >
                         Will you need an
                         invoice?{" "}
-                        <span className="font-normal text-charcoal/40">
+                        <span className="font-normal text-charcoal/75">
                           optional
                         </span>
                       </label>
@@ -2585,7 +2554,7 @@ export default function Contact() {
                               .value
                           )
                         }
-                        className="w-full rounded-xl border border-olive/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                        className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       >
                         <option value="">
                           Choose if
@@ -2605,24 +2574,13 @@ export default function Contact() {
                         </option>
                       </select>
 
-                      <p className="mt-2 text-xs text-charcoal/50 leading-relaxed">
-                        Ligpit can issue
-                        invoices.
-                        Information
-                        about possible
-                        tax benefits for
-                        qualifying
-                        private
-                        household
-                        services is
-                        available on
-                        the{" "}
+                      <p className="mt-2 text-[13px] text-charcoal/75 leading-relaxed">
+                        You always get an invoice. You can read about a possible tax reduction for private homes on the{" "}
                         <Link
                           to="/pricing"
                           className="text-olive font-medium hover:text-charcoal"
                         >
-                          Pricing &amp;
-                          Estimates
+                          Prices
                         </Link>{" "}
                         page.
                       </p>
@@ -2634,10 +2592,8 @@ export default function Contact() {
                         htmlFor="message"
                         className="block text-sm font-medium text-charcoal mb-2"
                       >
-                        Anything else
-                        Ligpit should
-                        know?{" "}
-                        <span className="font-normal text-charcoal/40">
+                        Anything else we should know?{" "}
+                        <span className="font-normal text-charcoal/75">
                           optional
                         </span>
                       </label>
@@ -2658,7 +2614,7 @@ export default function Contact() {
                           )
                         }
                         placeholder="Add anything that wasn't covered in the questions above."
-                        className="w-full rounded-xl border border-olive/25 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                        className="w-full rounded-md border border-[#a9a397] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                       />
                     </div>
 
@@ -2666,11 +2622,10 @@ export default function Contact() {
                     <div className="mt-5 max-w-md">
                       <label
                         htmlFor="leadSource"
-                        className="block text-xs font-medium text-charcoal/65 mb-2"
+                        className="block text-[13px] font-medium text-charcoal/75 mb-2"
                       >
-                        How did you find
-                        Ligpit?{" "}
-                        <span className="font-normal text-charcoal/40">
+                        How did you find us?{" "}
+                        <span className="font-normal text-charcoal/75">
                           optional
                         </span>
                       </label>
@@ -2689,7 +2644,7 @@ export default function Contact() {
                               .value
                           )
                         }
-                        className="w-full rounded-xl border border-olive/20 bg-white px-4 py-2.5 text-sm text-charcoal/70 focus:outline-none focus:ring-2 focus:ring-olive/30"
+                        className="w-full rounded-md border border-[#a9a397] bg-white px-4 py-2.5 text-sm text-charcoal/75 focus:outline-none focus:ring-2 focus:ring-olive/30"
                       >
                         <option value="">
                           Choose one
@@ -2717,11 +2672,11 @@ export default function Contact() {
                       <div className="mt-4 max-w-md">
                         <label
                           htmlFor="referredBy"
-                          className="block text-xs font-medium text-charcoal/65 mb-2"
+                          className="block text-[13px] font-medium text-charcoal/75 mb-2"
                         >
                           Who referred
                           you?{" "}
-                          <span className="font-normal text-charcoal/40">
+                          <span className="font-normal text-charcoal/75">
                             optional
                           </span>
                         </label>
@@ -2741,7 +2696,7 @@ export default function Contact() {
                                 .value
                             )
                           }
-                          className="w-full rounded-xl border border-olive/20 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
+                          className="w-full rounded-md border border-[#a9a397] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-olive/30"
                         />
                       </div>
                     )}
@@ -2771,18 +2726,14 @@ export default function Contact() {
                         />
 
                         <span>
-                          I agree that
-                          Ligpit may
-                          contact me
-                          about this
-                          inquiry.
+                          I agree that Ligpit may contact me about this request.
                         </span>
                       </label>
 
                       {consentError && (
                         <p
                           role="alert"
-                          className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                          className="mt-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                         >
                           {consentError}
                         </p>
@@ -2792,16 +2743,16 @@ export default function Contact() {
                 )}
 
                 {/* NAVIGATION */}
-                <div className="mt-9 pt-6 border-t border-olive/10 flex items-center justify-between gap-3">
+                <div className="mt-9 pt-6 border-t border-[#d6d1c7] flex items-center justify-between gap-3">
                   {step > 1 ? (
                     <button
                       type="button"
                       onClick={
                         previousStep
                       }
-                      className="rounded-full border border-olive/25 px-5 py-2.5 text-sm font-medium text-charcoal/70 hover:border-olive hover:text-olive transition"
+                      className="rounded-full border border-[#a9a397] px-5 py-2.5 text-sm font-medium text-charcoal/75 hover:border-olive hover:text-olive transition"
                     >
-                      ← Back
+                      Back
                     </button>
                   ) : (
                     <span />
@@ -2812,9 +2763,9 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={nextStep}
-                      className="rounded-full bg-charcoal text-cream px-6 py-3 text-sm font-medium hover:bg-olive transition-colors"
+                      className="rounded-full bg-teal text-white min-h-[50px] px-7 py-3 text-[15px] font-semibold hover:bg-tealdark transition-colors"
                     >
-                      Continue →
+                      Continue
                     </button>
                   ) : (
                     <button
@@ -2822,11 +2773,11 @@ export default function Contact() {
                       disabled={
                         submitting
                       }
-                      className="rounded-full bg-charcoal text-cream px-6 py-3 text-sm font-medium hover:bg-olive transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="rounded-full bg-teal text-white min-h-[50px] px-7 py-3 text-[15px] font-semibold hover:bg-tealdark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting
                         ? "Sending..."
-                        : "Send inquiry"}
+                        : "Send request"}
                     </button>
                   )}
                 </div>
@@ -2842,42 +2793,29 @@ export default function Contact() {
                 />
               </div>
 
-              <p className="text-xs uppercase tracking-[0.16em] text-gold font-medium mb-2">
-                Inquiry received
+              <p className="text-[13px] text-charcoal/75 font-medium mb-2">
+                Request received
               </p>
 
               <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
                 Thank you, {form.name}
               </h2>
 
-              <p className="mt-3 max-w-lg mx-auto text-sm sm:text-base text-charcoal/65 leading-relaxed">
-                Ligpit will review the
-                space, condition,
-                priorities, timing,
-                travel practicality,
-                access, supplies, and
-                other details you
-                shared before replying
-                through your preferred
-                contact method.
+              <p className="mt-3 max-w-lg mx-auto text-sm sm:text-base text-charcoal/75 leading-relaxed">
+                We usually reply within 24 hours. Then we agree on the tasks, hours and price with you.
               </p>
 
-              <div className="mt-6 max-w-md mx-auto rounded-2xl border border-olive/15 bg-cream/40 p-5 text-left">
-                <p className="text-xs uppercase tracking-wide text-charcoal/40">
-                  Suggested starting
-                  point
+              <div className="mt-6 max-w-md mx-auto rounded-md border border-[#d6d1c7] bg-cream p-5 text-left">
+                <p className="text-[13px] text-charcoal/75">
+                  Our suggestion
                 </p>
 
                 <p className="font-serif text-lg text-charcoal mt-1">
                   {suggestedService}
                 </p>
 
-                <p className="mt-2 text-xs text-charcoal/55 leading-relaxed">
-                  Final scope,
-                  availability,
-                  timing, and estimate
-                  will be confirmed
-                  after review.
+                <p className="mt-2 text-[13px] text-charcoal/75 leading-relaxed">
+                  We confirm tasks, hours and price before you book.
                 </p>
               </div>
             </div>
@@ -2885,8 +2823,8 @@ export default function Contact() {
         </div>
 
         {/* DIRECT CONTACT */}
-        <div className="text-center mt-8">
-          <p className="text-sm text-charcoal/55 mb-3">
+        <div className="mt-6">
+          <p className="text-sm text-charcoal/75 mb-3">
             Prefer to ask something
             directly?
           </p>
@@ -2895,20 +2833,20 @@ export default function Contact() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-olive text-olive px-6 py-2.5 text-sm font-medium hover:bg-olive hover:text-cream transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-teal text-teal px-6 py-2.5 text-sm font-medium hover:bg-teal hover:text-white transition-colors"
           >
             <Icon
               name="whatsapp"
               className="h-4 w-4"
             />
-            Message Ligpit
+            Message on WhatsApp
           </a>
 
-          <p className="mt-4 text-xs text-charcoal/45">
+          <p className="mt-4 text-[13px] text-charcoal/75">
             Or email{" "}
             <a
               href="mailto:hello@ligpit.com"
-              className="text-olive hover:text-charcoal font-medium"
+              className="text-teal underline underline-offset-4 hover:text-charcoal font-medium"
             >
               hello@ligpit.com
             </a>

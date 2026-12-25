@@ -1,0 +1,3 @@
+# Lets Netlify deliver the two Unsplash photos on the homepage from ligpit.com itself
+[images]
+  remote_images = ["https://images\\.unsplash\\.com/.*"]

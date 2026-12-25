@@ -10,11 +10,14 @@ export default {
         charcoal: "#2B2B2B",
         olive: "#6F7A63",
         gold: "#B8965A",
-        cream: "#FAF7F2",
+        cream: "#F2EFEA",
+        teal: "#47756A",
+        tealdark: "#386057",
       },
       fontFamily: {
-        serif: ["Georgia", "'Iowan Old Style'", "'Times New Roman'", "serif"],
+        serif: ["Cormorant", "Georgia", "'Iowan Old Style'", "'Times New Roman'", "serif"],
         sans: [
+          "Montserrat",
           "-apple-system",
           "'Segoe UI'",
           "Roboto",
