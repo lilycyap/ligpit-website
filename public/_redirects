@@ -4,6 +4,12 @@ https://ligpit.de/*        https://ligpit.com/:splat    301!
 http://www.ligpit.de/*     https://ligpit.com/:splat    301!
 https://www.ligpit.de/*    https://ligpit.com/:splat    301!
 
+# The one-time and recurring pages are now one page: Standard cleaning
+/services/one-time-clean      /services/standard-clean       301!
+/services/home-clean          /services/standard-clean       301!
+/de/services/one-time-clean   /de/services/standard-clean    301!
+/de/services/home-clean       /de/services/standard-clean    301!
+
 /christmas    /    301!
 /christmas/*  /    301!
 /*    /app.html   200

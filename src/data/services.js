@@ -4,15 +4,14 @@
 
 export const coreServices = [
   {
-    id: "one-time-clean",
-    shortName: "One-time cleaning",
-    tagline: "A hand when you need it",
-    summary: "Kitchen, bathroom, floors and surfaces, when you need help once. No fixed schedule.",
-    fullDescription: "We agree with you on what matters most and start there. After the visit there is nothing to cancel.",
-    includes: [
-      "Kitchen surfaces and sink",
-      "Bathroom, toilet, shower or bathtub",
-      "Dusting, vacuuming and mopping",
+    id: "standard-clean",
+    shortName: "Standard cleaning",
+    tagline: "Once, or on a schedule",
+    summary: "For spaces that are already well kept. One-time or recurring.",
+    fullDescription: "We agree with you on what matters most and start there.",
+    howOften: [
+      ["One-time", "One visit. Nothing to cancel afterwards."],
+      ["Recurring", "Every week or every two weeks. There is a waiting list right now, and joining it is free."],
     ],
     notIncluded: [
       "Tidying before we clean. Tell us if you want it, and we'll plan extra time",
@@ -25,12 +24,18 @@ export const coreServices = [
     id: "first-reset-clean",
     shortName: "Deep cleaning",
     tagline: "A fresh start for your space",
-    summary: "More time for a space that needs catching up.",
+    summary: "For spaces that need catching up. Standard cleaning, plus the details.",
     fullDescription: "A longer visit with more time for the areas that have been waiting. We agree on what comes first, so the most important things get done.",
     goodFitFor: [
       "Areas that have not been cleaned for a while",
       "Catching up after a busy time",
       "Getting ready for guests or visitors",
+    ],
+    notIncluded: [
+      "Mold. We clean small spots on grout and seals only if we agree on it first",
+      "A guarantee that old stains and limescale come off completely",
+      "Moving heavy furniture",
+      "Special machines, or removing and renewing floor coatings",
     ],
     oneSessionNote: "Sometimes not everything fits into one visit. We tell you early, so you can choose what comes first or plan a second visit.",
     pricingExplanation: "The hours depend on the size of your space and how much catching up it needs. Longer cleans are split into two visits. We confirm the hours and price before you book.",
@@ -66,7 +71,7 @@ export const coreServices = [
       "Timing: before, during or after office hours",
       "Supplies: which products and equipment you have",
     ],
-    pricingExplanation: "Every office is different, so we check your request and then send you a quote. Deep cleaning takes about twice as long as a normal clean and has a separate price. We confirm the hours and price before you book.",
+    pricingExplanation: "Every office is different, so we check your request and then send you a quote. Deep cleaning takes about twice as long and has a separate price. We confirm the hours and price before you book.",
   },
   {
     id: "light-organizing",
@@ -88,15 +93,6 @@ export const coreServices = [
     ],
     combinationNote: "For example, we organize the wardrobe and then clean the bedroom. Tell us what you want, and we'll plan time for both.",
     pricingExplanation: "The hours depend on the areas you choose and how much there is to sort. We confirm the hours and price before you book.",
-  },
-  {
-    id: "home-clean",
-    shortName: "Regular cleaning",
-    tagline: "Weekly or every two weeks",
-    summary: "We have no free regular places right now. Join the waiting list, and we'll contact you when a place opens.",
-    fullDescription: "We only take on as many regular clients as we can look after well. Send us your request, and we'll put you on the list. It costs nothing, and you can say no at any time.",
-    includes: ["Kitchen surfaces and sink", "Bathroom, toilet, shower or bathtub", "Dusting, vacuuming and mopping"],
-    pricingExplanation: "When a place opens, we agree on the tasks, hours and price with you first. Do you need help sooner? Request one-time cleaning.",
   },
 ];
 

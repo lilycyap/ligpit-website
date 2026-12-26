@@ -1,6 +1,7 @@
 // src/pages/Services.jsx
 import { Link } from "react-router-dom";
 import { Ask, Fold, Hero, Section } from "../components/Design";
+import { getLang } from "../i18n";
 import { addOnServices, coreServices } from "../data/services";
 import { PRICE } from "../data/site";
 
@@ -37,7 +38,7 @@ export default function Services() {
           <div>
             <img className="l-photo" style={{ filter: "brightness(1.2) saturate(.72) sepia(.1)" }} src={photo("photo-1529408686214-b48b8532f72c")} alt="Living and dining room in a Berlin apartment" />
             <h2 className="l-h3" style={{ fontSize: 34, margin: "20px 0 10px" }}>Homes</h2>
-            <List ids={["one-time-clean", "first-reset-clean", "move-out-clean", "light-organizing"]} />
+            <List ids={["standard-clean", "first-reset-clean", "move-out-clean", "light-organizing"]} />
           </div>
           <div>
             <img className="l-photo" src={photo("photo-1562664377-709f2c337eb2")} alt="Bright Berlin office with wooden floors and plants" />
@@ -46,15 +47,19 @@ export default function Services() {
           </div>
         </div>
         <p style={{ marginTop: 30, maxWidth: "62ch" }}>
-          <b style={{ fontWeight: 600 }}>Regular cleaning</b> for homes and offices is by waiting list right now.{" "}
-          <Link className="l-link" to="/services/home-clean">Join the waiting list</Link>
+          <b style={{ fontWeight: 600 }}>Recurring cleaning</b> for homes and offices is by waiting list right now.{" "}
+          <Link className="l-link" to="/contact">Join the waiting list</Link>
         </p>
         <p style={{ marginTop: 20, fontSize: 13, color: "var(--soft)" }}>
           Photos: Grant and CoWomen on Unsplash. They show typical Berlin spaces, not client projects.
         </p>
       </Section>
 
-      <Section beige title="Extras you can add" lead="Extras are not part of a normal clean. Tell us which ones you want, and you pay only for the extra time.">
+      <Section beige title="What gets cleaned?" id="rooms">
+        <l-rooms lang={getLang()} />
+      </Section>
+
+      <Section title="Extras you can add" lead="Extras are not included in the price. Tell us which ones you want, and you pay only for the extra time.">
         <div className="l-two">
           {[addOnServices.slice(0, 4), addOnServices.slice(4)].map((half, i) => (
             <div className="l-list" key={i}>

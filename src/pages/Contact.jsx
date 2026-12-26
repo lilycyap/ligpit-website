@@ -23,17 +23,17 @@ const WHATSAPP_URL = "https://wa.me/4915158845018";
 
 const serviceOptions = [
   {
-    value: "One-time cleaning",
-    title: "One-time cleaning",
+    value: "Standard cleaning",
+    title: "Standard cleaning",
     description:
-      "Kitchen, bathroom, floors and surfaces, when you need help once.",
+      "For spaces that are already well kept. One-time or recurring.",
     iconName: "home",
   },
   {
     value: "Deep cleaning",
     title: "Deep cleaning",
     description:
-      "More time for a space that needs catching up.",
+      "For spaces that need catching up. Standard cleaning, plus the details.",
     iconName: "sparkles",
   },
   {
@@ -56,13 +56,6 @@ const serviceOptions = [
     description:
       "Sorting, folding and putting things away in the areas you choose.",
     iconName: "layout-grid",
-  },
-  {
-    value: "Regular cleaning",
-    title: "Regular cleaning",
-    description:
-      "Waiting list: we contact you when a place opens.",
-    iconName: "home",
   },
   {
     value: "Not sure yet",
@@ -153,13 +146,9 @@ const homeFrequencyOptions = [
   "Not sure yet",
 ];
 
-const regularFrequencyOptions = ["Weekly (waiting list)", "Every two weeks (waiting list)", "Not sure yet"];
-
-const oneTimeFrequencyOptions = ["One-time", "Not sure yet"];
-
 const resetFrequencyOptions = [
   "One-time deep cleaning",
-  "Deep cleaning, then regular cleaning (waiting list)",
+  "Deep cleaning, then recurring cleaning (waiting list)",
   "Not sure yet",
 ];
 
@@ -172,7 +161,7 @@ const officeFrequencyOptions = [
 
 const organizingFrequencyOptions = [
   "One-time",
-  "Regular visits (waiting list)",
+  "Recurring visits (waiting list)",
   "Not sure yet",
 ];
 
@@ -650,13 +639,7 @@ export default function Contact() {
       return "Light organizing";
     }
 
-    if (
-      form.service !== "Regular cleaning" && !form.frequency.includes("waiting list")
-    ) {
-      return "One-time cleaning";
-    }
-
-    return "Regular cleaning";
+    return "Standard cleaning";
   }
 
   function getFrequencyOptions(
@@ -684,8 +667,6 @@ export default function Contact() {
     }
 
     if (service === "Move-out cleaning") return ["One-time"];
-    if (form.service === "One-time cleaning") return oneTimeFrequencyOptions;
-    if (form.service === "Regular cleaning") return regularFrequencyOptions;
 
     return homeFrequencyOptions;
   }

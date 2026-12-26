@@ -21,7 +21,7 @@ const pageMeta = {
   "/services": {
     title: "Cleaning Services Berlin | Home, Office & Organizing | Ligpit",
     description:
-      "One-time, deep, move-out and office cleaning and light organizing in Berlin, with optional extras and clear prices.",
+      "Standard, deep, move-out and office cleaning and light organizing in Berlin, with optional extras and clear prices.",
   },
 
   "/pricing": {
@@ -74,10 +74,10 @@ const pageMeta = {
 };
 
 const serviceMeta = {
-  "home-clean": {
-    title: "Regular Cleaning Berlin | Homes & Offices | Ligpit",
+  "standard-clean": {
+    title: "Standard Cleaning Berlin | Homes & Offices | Ligpit",
     description:
-      "Regular cleaning for homes and offices in Berlin. Currently by waiting list.",
+      "Standard cleaning in Berlin for spaces that are already well kept. One-time or recurring.",
   },
 
   "first-reset-clean": {

@@ -15,14 +15,13 @@ export const HOME_SIZES = ["Studio / 1 room", "2 rooms", "3 rooms"];
 export const OFFICE_SIZES = ["Up to 100 m²", "100–200 m²", "200–400 m²"];
 // hours: [from, to] for small, medium and large. One number means "from".
 export const RATES = [
-  { id: "one-time-clean", name: "One-time", rate: 30, hours: [[3, 3], [3, 4], [4, 5]] },
+  { id: "standard-clean", name: "Standard", rate: 30, hours: [[3, 3], [3, 4], [4, 5]] },
   { id: "first-reset-clean", name: "Deep", rate: 35, hours: [[4, 6], [6, 8], [8]] },
   { id: "move-out-clean", name: "Move-out", rate: 35, hours: [[5, 6], [6, 8], [8, 10]] },
   { id: "office-clean", name: "Office", rate: 30, hours: [[3, 3], [3, 4], [5, 8]], office: true },
 ];
 export const PRICE = {
-  "home-clean": "waiting list",
-  "one-time-clean": "€30 per hour",
+  "standard-clean": "€30 per hour",
   "first-reset-clean": "€35 per hour",
   "move-out-clean": "€35 per hour",
   "office-clean": "from €30 per hour",
@@ -33,8 +32,8 @@ export const KNOW = [
   ["Minimum", "3 hours per visit"],
   ["Travel", "Included within 10 km of Hermannplatz. Further away in Berlin, it is €10 per visit."],
   ["Supplies", "You provide products and equipment, unless we agree otherwise."],
-  ["Extras", "Oven, fridge, inside windows and balcony are not part of a normal clean. Want one? Tell us, and you pay only for the extra time. Example: 30 minutes more is €15 with one-time cleaning."],
-  ["Tidying", "Not part of a normal clean. Tell us if you want it, and we'll include it in your price."],
+  ["Extras", "Oven, fridge, inside windows and balcony are not included. Want one? Tell us, and you pay only for the extra time. Example: 30 minutes more is €15 with standard cleaning."],
+  ["Tidying", "Not included. Tell us if you want it, and we'll add it to your price."],
   ["Extra time", "We ask you first. The hourly rate stays the same."],
   ["Cancellation", "Cancel or change your visit for free up to 24 hours before it starts. Cancelling later costs up to 50% of the agreed price."],
   ["VAT", "Not charged at the moment (small business, §19 UStG). If this changes, we'll tell you the new total before you book. You get an invoice."],

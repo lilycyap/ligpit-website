@@ -29,18 +29,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services"/>
   </url>
   <url>
-    <loc>https://ligpit.com/services/one-time-clean</loc>
+    <loc>https://ligpit.com/services/standard-clean</loc>
     <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/one-time-clean"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/one-time-clean"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/one-time-clean"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/standard-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/standard-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/standard-clean"/>
   </url>
   <url>
-    <loc>https://ligpit.com/de/services/one-time-clean</loc>
+    <loc>https://ligpit.com/de/services/standard-clean</loc>
     <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/one-time-clean"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/one-time-clean"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/one-time-clean"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/standard-clean"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/standard-clean"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/standard-clean"/>
   </url>
   <url>
     <loc>https://ligpit.com/services/first-reset-clean</loc>
@@ -97,20 +97,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/light-organizing"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/light-organizing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/light-organizing"/>
-  </url>
-  <url>
-    <loc>https://ligpit.com/services/home-clean</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/home-clean"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/home-clean"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/home-clean"/>
-  </url>
-  <url>
-    <loc>https://ligpit.com/de/services/home-clean</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ligpit.com/services/home-clean"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ligpit.com/de/services/home-clean"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ligpit.com/services/home-clean"/>
   </url>
   <url>
     <loc>https://ligpit.com/pricing</loc>

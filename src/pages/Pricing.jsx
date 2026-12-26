@@ -34,7 +34,7 @@ function Calculator() {
         <b>{total}</b>
         <span>
           {time} <i>The time depends on size, condition and tasks.</i>{" "}
-          {r.office && <i>This is for a normal clean. Deep cleaning takes about twice as long, and we quote it separately. </i>}
+          {r.office && <i>Deep cleaning is not included. It takes about twice as long, and we quote it separately. </i>}
           {(!hi || hi > 6) && <i>Longer cleans are split into two visits. </i>}
           <i>We confirm the price before you book.</i>
         </span>
