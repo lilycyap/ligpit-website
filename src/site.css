@@ -86,3 +86,18 @@ body{background:#fff;color:var(--ink);font:400 16px/1.65 Montserrat,system-ui,sa
 .l-quotes blockquote{margin:0;font:500 clamp(23px,2.1vw,28px)/1.3 var(--serif)}
 .l-quotes figcaption{margin-top:14px;font-size:15px;color:var(--soft)}
 @media(max-width:860px){.l-quotes{grid-template-columns:1fr;gap:34px}}
+
+/* drawings on the "Our story" page */
+.l-art{display:block;width:100%;height:auto;border-radius:6px}
+.l-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);margin-top:32px}
+.l-duo .l-h2{margin-top:20px;font-size:clamp(28px,2.9vw,38px);line-height:1.1}
+.l-mean{margin-top:clamp(30px,4vw,48px);padding-top:22px;border-top:1px solid var(--line);color:var(--soft)}
+.l-three .l-art{margin-bottom:18px}
+.l-door{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(28px,4vw,64px);align-items:center;margin-top:32px}
+.l-door ol{list-style:none;padding:0;margin:0;counter-reset:d}
+.l-door li{counter-increment:d;display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.l-door li::before{content:counter(d);flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:600;line-height:32px;text-align:center}
+.l-door h3{font:600 16px/1.4 Montserrat,sans-serif}.l-door p{font-size:15px;line-height:1.5;color:var(--soft)}
+@media(max-width:860px){.l-door{grid-template-columns:1fr}}
+@media(max-width:600px){.l-duo{grid-template-columns:1fr;gap:34px}}
+@media(max-width:860px){.l-cards>div{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:16px;align-items:center}.l-cards .l-art{margin-bottom:0}.l-cards .l-h3{font-size:23px}}
