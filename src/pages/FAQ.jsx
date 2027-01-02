@@ -8,7 +8,8 @@ export default function FAQ() {
   const [topic, setTopic] = useState(faqCategories[0]);
   const [search, setSearch] = useState("");
   const q = search.trim().toLowerCase();
-  const list = faqs.filter((f) => (q ? [f.question, f.answer, f.category].map(t).join(" ").toLowerCase().includes(q) : f.category === topic));
+  const shows = (f) => (q ? [f.question, f.answer, f.category].map(t).join(" ").toLowerCase().includes(q) : f.category === topic);
+  const list = faqs.filter(shows);
 
   return (
     <>
@@ -26,11 +27,13 @@ export default function FAQ() {
           </div>
           <div>
             <h2 className="l-h2" style={{ marginBottom: 20 }}>{q ? (list.length ? "What we found" : "No answer found yet") : topic}</h2>
-            {list.length ? (
-              <div className="l-list">{list.map((f) => <Fold key={f.question} title={f.question}>{f.answer}</Fold>)}</div>
-            ) : (
-              <p>Try another word, or ask us directly below.</p>
-            )}
+            {/* All answers are in the page, so search engines and AI tools can read them. Only the chosen ones are shown. */}
+            {[true, false].map((shown) => (
+              <div className="l-list" key={shown} hidden={!shown || !list.length}>
+                {faqs.filter((f) => shows(f) === shown).map((f) => <Fold key={f.question} title={f.question}>{f.answer}</Fold>)}
+              </div>
+            ))}
+            {!list.length && <p>Try another word, or ask us directly below.</p>}
           </div>
         </div>
       </section>

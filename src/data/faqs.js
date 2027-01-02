@@ -14,11 +14,11 @@ export const faqCategories = [B, S, P, O, U, T, C];
 const q = (category, question, answer) => ({ category, question, answer });
 
 export const faqs = [
-  q(B, "Do you speak German?", "You're welcome to write to us in German. We currently communicate in English."),
+  q(B, "Do you speak German?", "You're welcome to write to us in German. We currently communicate in English, so we're a good fit if you want an English-speaking cleaner in Berlin."),
   q(B, "How do I request a date?", "Use the contact form or WhatsApp. Tell us your postal code, the size of the space, what you need and a day that suits you."),
   q(B, "Is my request a booking?", "Not yet. We first agree on the tasks, hours, price and date with you. Nothing is booked until you say yes."),
   q(B, "How quickly do you reply?", "We usually reply within 24 hours."),
-  q(B, "Which areas of Berlin do you serve?", "Homes and offices within 10 km of Hermannplatz, with travel included. Further away in Berlin, it is €10 per visit."),
+  q(B, "Which areas of Berlin do you serve?", "Homes and offices within 10 km of Hermannplatz, with travel included. That covers areas such as Neukölln, Kreuzberg, Friedrichshain, Mitte, Schöneberg and Treptow. Further away in Berlin, it is €10 per visit."),
   q(B, "Do you offer recurring cleaning?", "We have no free places for recurring cleaning right now. Join the waiting list, and we'll contact you when a place opens."),
   q(B, "Can we talk on the phone?", "Yes. Send your request first, and we can arrange a short call in English. Writing is fine too."),
   q(B, "Can you come at short notice?", "Sometimes. Message us on WhatsApp, and we'll tell you if we have time. The price stays the same."),

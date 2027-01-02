@@ -44,7 +44,7 @@ export const coreServices = [
     id: "move-out-clean",
     shortName: "Move-out cleaning",
     tagline: "Before you hand back the keys",
-    summary: "For empty apartments before the handover. Trash removal and heavy carrying are not included.",
+    summary: "Move-out or end-of-tenancy cleaning for empty apartments before the handover. Trash removal and heavy carrying are not included.",
     fullDescription: "We agree on the tasks with you first, so you know what will be done.",
     includes: [
       "Kitchen surfaces and sink",
@@ -78,7 +78,7 @@ export const coreServices = [
     shortName: "Light organizing",
     tagline: "A place for everyday things",
     summary: "Sorting, folding and putting things away in the areas you choose. On its own or together with cleaning.",
-    fullDescription: "We sort, group and put away everyday things with you, so they are easier to find and easier to keep in order.",
+    fullDescription: "Looking for a home organizer in Berlin? We sort, group and put away everyday things with you, so they are easier to find and easier to keep in order.",
     whatItIncludes: [
       "Sorting everyday things into groups",
       "Arranging drawers, shelves and cabinets",

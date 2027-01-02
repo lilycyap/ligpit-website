@@ -34,7 +34,7 @@ const pages = [
   ["/*", NotFound],
 ];
 
-function Site() {
+export function Site() {
   // Pages that start with /de are German, all others English
   const lang = langOf(useLocation().pathname);
   setLang(lang);

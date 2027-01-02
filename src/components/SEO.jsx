@@ -75,15 +75,21 @@ const pageMeta = {
 
 const serviceMeta = {
   "standard-clean": {
-    title: "Standard Cleaning Berlin | Homes & Offices | Ligpit",
+    title: "Home Cleaning Berlin | Standard Cleaning | Ligpit",
     description:
-      "Standard cleaning in Berlin for spaces that are already well kept. One-time or recurring.",
+      "English-speaking home cleaning in Berlin for spaces that are already well kept. €30 per hour, 3 hours minimum. See what is cleaned in each room.",
   },
 
   "first-reset-clean": {
-    title: "Deep Cleaning Berlin | Homes & Offices | Ligpit",
+    title: "Deep Cleaning Berlin | Apartments & Offices | Ligpit",
     description:
-      "Deep cleaning in Berlin for spaces that need catching up.",
+      "English-speaking deep cleaning in Berlin for apartments and offices that need catching up. €35 per hour. See what is cleaned in each room.",
+  },
+
+  "move-out-clean": {
+    title: "Move-Out Cleaning Berlin | Before the Key Handover | Ligpit",
+    description:
+      "English-speaking move-out and end-of-tenancy cleaning in Berlin for empty apartments before the handover. €35 per hour. Trash removal is not included.",
   },
 
   "office-clean": {
@@ -93,9 +99,9 @@ const serviceMeta = {
   },
 
   "light-organizing": {
-    title: "Light Organizing Berlin | Homes & Offices | Ligpit",
+    title: "Home Organizer Berlin | Light Organizing | Ligpit",
     description:
-      "Light organizing in Berlin for sorting, grouping, folding and practical everyday systems. Book alone or combine with cleaning.",
+      "English-speaking home organizer in Berlin. Light organizing for wardrobes, drawers, shelves and desks. €35 per hour, alone or together with cleaning.",
   },
 };
 
@@ -246,42 +252,56 @@ function setHomepageStructuredData(enabled) {
   }
 }
 
+// Title, description and addresses of a page. Used in the browser (below)
+// and when the ready-made pages are written (src/prerender.jsx).
+export function headFor(pathname) {
+  const lang = langOf(pathname);
+  const path = normalizePath(plain(pathname));
+  const english = getMetaForPath(path);
+  const urls = { en: SITE_URL + path, de: `${SITE_URL}/de${path}` };
+
+  return {
+    lang,
+    path,
+    urls,
+    canonical: urls[lang],
+    title: t(english.title),
+    description: t(english.description),
+    robots: english.missing ? "noindex" : "index, follow",
+    locale: lang === "de" ? "de_DE" : "en_US",
+    image: `${SITE_URL}/share-2027.jpg`,
+  };
+}
+
 export default function SEO() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const lang = langOf(pathname);
-    const normalizedPath = normalizePath(plain(pathname));
-    const english = getMetaForPath(normalizedPath);
-    const meta = { title: t(english.title), description: t(english.description) };
-    const urls = { en: SITE_URL + normalizedPath, de: `${SITE_URL}/de${normalizedPath}` };
+    const head = headFor(pathname);
 
-    const canonicalUrl = urls[lang];
+    document.documentElement.lang = head.lang;
+    document.title = head.title;
 
-    document.documentElement.lang = lang;
-    document.title = meta.title;
+    setMetaByName("description", head.description);
+    setMetaByName("robots", head.robots);
 
-    setMetaByName("description", meta.description);
-    setMetaByName("robots", english.missing ? "noindex" : "index, follow");
-
-    setCanonical(canonicalUrl);
-    setAlternates(urls);
+    setCanonical(head.canonical);
+    setAlternates(head.urls);
 
     setMetaByProperty("og:type", "website");
     setMetaByProperty("og:site_name", "Ligpit");
-    setMetaByProperty("og:title", meta.title);
-    setMetaByProperty("og:description", meta.description);
-    setMetaByProperty("og:url", canonicalUrl);
-    setMetaByProperty("og:locale", lang === "de" ? "de_DE" : "en_US");
-
-    setMetaByProperty("og:image", `${SITE_URL}/share-2027.jpg`);
+    setMetaByProperty("og:title", head.title);
+    setMetaByProperty("og:description", head.description);
+    setMetaByProperty("og:url", head.canonical);
+    setMetaByProperty("og:locale", head.locale);
+    setMetaByProperty("og:image", head.image);
 
     setMetaByName("twitter:card", "summary_large_image");
-    setMetaByName("twitter:image", `${SITE_URL}/share-2027.jpg`);
-    setMetaByName("twitter:title", meta.title);
-    setMetaByName("twitter:description", meta.description);
+    setMetaByName("twitter:image", head.image);
+    setMetaByName("twitter:title", head.title);
+    setMetaByName("twitter:description", head.description);
 
-    setHomepageStructuredData(normalizedPath === "/");
+    setHomepageStructuredData(head.path === "/");
   }, [pathname]);
 
   return null;

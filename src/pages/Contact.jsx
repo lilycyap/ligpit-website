@@ -40,7 +40,7 @@ const serviceOptions = [
     value: "Move-out cleaning",
     title: "Move-out cleaning",
     description:
-      "For empty apartments before the handover. Trash removal and heavy carrying are not included.",
+      "Move-out or end-of-tenancy cleaning for empty apartments before the handover. Trash removal and heavy carrying are not included.",
     iconName: "sparkles",
   },
   {

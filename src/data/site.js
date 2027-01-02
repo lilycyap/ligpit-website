@@ -30,7 +30,7 @@ export const PRICE = {
 export const KNOW = [
   ...(new Date() < new Date("2027-04-01") ? [["Welcome extra", "Until 31 March 2027, cleaning the microwave is included in your first visit."]] : []),
   ["Minimum", "3 hours per visit"],
-  ["Travel", "Included within 10 km of Hermannplatz. Further away in Berlin, it is €10 per visit."],
+  ["Travel", "Included within 10 km of Hermannplatz, such as Neukölln, Kreuzberg, Friedrichshain and Mitte. Further away in Berlin, it is €10 per visit."],
   ["Supplies", "You provide products and equipment, unless we agree otherwise."],
   ["Extras", "Oven, fridge, inside windows and balcony are not included. Want one? Tell us, and you pay only for the extra time. Example: 30 minutes more is €15 with standard cleaning."],
   ["Tidying", "Not included. Tell us if you want it, and we'll add it to your price."],
